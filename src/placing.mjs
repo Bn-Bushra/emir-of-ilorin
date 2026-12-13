@@ -8,8 +8,8 @@ export const BESIDE = {
     'Imam Gambari Mosque': 'imam-gambari-mosque', 'The Sardauna is turbaned': 'emir-76', 'The first Sarauniya': 'shagaya',
   },
   guests: {
-    'President Goodluck Jonathan': 'jonathan', 'Muhammadu Buhari': 'buhari', 'Vice President Namadi Sambo': 'sambo', 'General Abdulsalami Abubakar': 'abdulsalami',
-    'Vice President Kashim Shettima': 'emir-76', 'Aisha Buhari, wife of the President': 'aisha-buhari', 'Aminu Ado Bayero, Emir of Kano': 'kano-crowd', 'Jay-Z': 'jay-z',
+    'President Goodluck Jonathan': 'jonathan', 'Vice President Namadi Sambo': 'sambo', 'General Abdulsalami Abubakar': 'abdulsalami',
+    'Aisha Buhari, wife of the President': 'aisha-buhari', 'Aminu Ado Bayero, Emir of Kano': 'kano-crowd', 'Jay-Z': 'jay-z',
   },
   story: {
     'Court of Appeal': 'appeal', 'Chancellor at Awka': 'unizik', 'The mosque renewed': 'central-mosque',

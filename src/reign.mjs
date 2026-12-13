@@ -2,6 +2,9 @@
 // Facts were last checked on 13 December 2026. Re-check the living chiefs before editing.
 
 export const SOURCES_2 = {
+  ntaP: ['NTA Network, 8 November 2014 (video)', 'https://www.youtube.com/watch?v=Emq4CwUvByA'],
+  ntaS: ['NTA Network, 23 June 2015 (video)', 'https://www.youtube.com/watch?v=jZAu4Vx5vv4'],
+  alaV: ['African Content TV, 23 December 2025 (video)', 'https://www.youtube.com/watch?v=oFT0X1JKGBI'],
   sar25: ['Bukola Saraki on X, 12 April 2025', 'https://x.com/bukolasaraki/status/1911053263534690381'],
   cor: ['PRNigeria, 11 November 2024', 'https://prnigeria.com/2024/11/11/ibrahim-sulu-gambari-reign/'],
   durE: ['Ilorin Emirate Durbar, Emir profile (archived)', 'https://web.archive.org/web/2024/https://ilorinemiratedurbar.com/emir-of-ilorin/'],
@@ -221,6 +224,8 @@ export const GUESTS = [
   ['Sept 2026', 'Vice President Kashim Shettima', 'Led the guests at the Sardauna turbaning.', ['sa26']],
   ['May 2019', 'King Mohammed VI of Morocco', 'The Emir travelled at the King’s invitation for the Ramadan lectures. The reports do not say whether the two met in person.', ['mor19', 'defn'], 'emir-65'],
   ['Jan 2025', 'Oluremi Tinubu, First Lady', 'Called at the palace with the Governor.', ['fl25'], 'emir-66'],
+  ['Nov 2014', 'Dame Patience Jonathan, First Lady', 'Called on the Emir during a women’s empowerment programme in Kwara.', ['ntaP']],
+  ['Dec 2025', 'Oba Akeem Owoade, Alaafin of Oyo', 'Visited the palace. The film was posted on 23 December.', ['alaV']],
   ['Dec 2017', 'Aisha Buhari, wife of the President', 'Visited the palace.', ['ai17']],
   ['Aug 2020', 'Aminu Ado Bayero, Emir of Kano', 'Came to his mother’s home town soon after taking the throne.', ['kn20']],
   ['Date not given', 'Sa’ad Abubakar, Sultan of Sokoto', 'Pictured with the Emir in a message for the Sultan’s twentieth anniversary, October 2026.', ['su26'], 'emir-59'],
@@ -250,6 +255,7 @@ export const GOVERNORS = [
     ['June 2009', 'event', 'Presents the Emir with an official car.', ['car09']],
     ['Nov 2009', 'house', 'Receives the Emir and other chiefs at Sallah.', ['s09']],
     ['Sept 2010', 'house', 'Receives the Emir’s Sallah homage.', ['s10']],
+    ['June 2015', 'palace', 'Visits as the new Senate President.', ['ntaS']],
     ['Apr 2025', 'palace', 'Visits as a former governor and Senate president.', ['sar25']] ]],
   ['Mohammed Lawal', '1999 to 2003', '', []],
 ];

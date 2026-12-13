@@ -55,6 +55,31 @@ $$('[data-photo]').forEach(fig => fig.addEventListener('click', () => {
 }));
 $('.box__close').addEventListener('click', () => box.close());
 
+// Films: the poster becomes the player. One marked data-live starts silently when it comes into view.
+function play(fig, silent) {
+  const id = fig.dataset.film, frame = $('.film__frame', fig), player = document.createElement('iframe');
+  player.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1${silent ? `&mute=1&loop=1&playlist=${id}` : ''}`;
+  player.title = $('a', frame).getAttribute('aria-label').replace('Play the film: ', '');
+  player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  player.referrerPolicy = 'strict-origin-when-cross-origin';
+  // The still stays up until the player has loaded
+  player.addEventListener('load', () => setTimeout(() => { player.classList.add('on'); $('a', frame)?.remove(); if (!silent) player.focus(); }, 900), { once: true });
+  frame.append(player);
+}
+$$('.film__frame a').forEach(a => a.addEventListener('click', e => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  if (!$('iframe', a.parentElement)) play(a.closest('.film'), false);
+}));
+if (!calm && !navigator.connection?.saveData) {
+  const near = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
+    if (!isIntersecting) return;
+    near.unobserve(target);
+    if (!$('iframe', target)) play(target, true);
+  }), { threshold: .5 });
+  $$('[data-live]').forEach(f => near.observe(f));
+}
+
 // Picture filter
 const filter = $('.filter');
 if (filter) {

@@ -1,6 +1,7 @@
 // Zero-dependency static build:  node build.mjs  ->  dist/
 import { readFileSync, writeFileSync, rmSync, mkdirSync, cpSync } from 'node:fs';
 import * as C from './src/content.mjs';
+import { FILMS, FILM_BESIDE } from './src/films.mjs';
 import { BESIDE, GOVERNOR_PICTURES, ROWS, TURBANED } from './src/placing.mjs';
 
 const credits = JSON.parse(readFileSync(new URL('./src/photos.json', import.meta.url)));
@@ -47,7 +48,7 @@ ${info ? `<button type="button" class="photo__info" aria-label="About this photo
 const GROUPS = [
   ['The man', [['story', 'Story', 'market'], ['reign', 'The reign', 'emir-44'], ['visits', 'Visits', 'emir-05'], ['offices', 'Offices', 'sword']]],
   ['The emirate', [['emirate', 'The Emirate', 'aerial'], ['chiefs', 'Chiefs and titles', 'guards']]],
-  ['The record', [['media', 'Pictures', 'riders'], ['voices', 'Voices', 'trumpet'], ['questions', 'Questions', 'greeting'], ['sources', 'Sources', 'abdulkadir']]],
+  ['The record', [['media', 'Films and pictures', 'riders'], ['voices', 'Voices', 'trumpet'], ['questions', 'Questions', 'greeting'], ['sources', 'Sources', 'abdulkadir']]],
 ];
 const NAV = GROUPS.flatMap(g => g[1]);
 
@@ -62,7 +63,7 @@ function page(file, title, desc, body, { dark = false } = {}) {
 <meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website">
 <meta property="og:url" content="${BASE}${file === 'index' ? '' : file + '.html'}"><meta property="og:image" content="${BASE}media/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b0b0b"><link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/reem-kufi-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/oswald-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css"><script>document.documentElement.classList.add('js')</script><script src="js/site.js" defer></script>
 </head>
 <body class="${dark ? 'ink' : 'paper'}">
@@ -87,6 +88,14 @@ const shot = (key, opts) => `<div class="shot">${photo(key, opts)}<p class="unde
 // Looks up the picture for an entry, and remembers it so that a misspelt title stops the build.
 const placed = new Set();
 const beside = (list, title) => { const k = BESIDE[list][title]; if (k) placed.add(list + title); return k; };
+// A film is a poster that links to its maker's YouTube page; site.js swaps in the player on click.
+const watch = id => `https://www.youtube.com/watch?v=${id}`;
+const film = (key, { live = false, text = true } = {}) => {
+  if (!FILMS[key]) throw new Error(`Missing film "${key}"`);
+  const [id, title, by, date, length, about] = FILMS[key];
+  return `<figure class="film" data-film="${id}"${live ? ' data-live' : ''}><div class="film__frame"><a href="${watch(id)}" target="_blank" rel="noopener" aria-label="Play the film: ${esc(title)}, ${length}"><img src="media/films/${key}.webp" width="960" height="540" alt="" loading="lazy" decoding="async"><span class="film__play" aria-hidden="true"></span><span class="film__time" aria-hidden="true">${length}</span></a></div><figcaption>${text ? `<strong class="display">${esc(title)}</strong><span>${esc(about)}</span>` : ''}<span class="credit mist">Film: <a class="link" href="${watch(id)}" target="_blank" rel="noopener">${esc(by)}</a>, ${esc(day(date))}</span></figcaption></figure>`;
+};
+const filmFor = (list, title) => { const k = FILM_BESIDE[list][title]; if (k) placed.add('film' + list + title); return k ? film(k) : ''; };
 const strip = (name, cls = 'r32') => `<div class="grid3 strip strip--${ROWS[name].length}">${ROWS[name].map(k => shot(k, { cls, sizes: '(min-width:768px) 32vw, 92vw' })).join('')}</div>`;
 const face = (key, opts) => C.PICTURED[key] ? `<div class="pictured">${photo(key, opts)}<span>${esc(C.PICTURED[key])}</span></div>` : photo(key, opts);
 const event = list => ([when, title, text, src]) => `<li class="hairline event" data-reveal><p class="numeral mist">${esc(when)}</p><div><h3 class="display">${esc(title)}</h3><p class="prose">${esc(text)}</p>${mustCite(src, title)}${beside(list, title) ? shot(beside(list, title), { sizes: '(min-width:768px) 30vw, 92vw' }) : ''}</div></li>`;
@@ -94,7 +103,7 @@ const tribute = t => `<li class="hairline tribute"><p class="tribute__text${t.qu
 
 const index = `
 <section class="hero ink"><div class="hero__text"><p class="hero__name">Alhaji (Dr) Ibrahim Kolapo Sulu-Gambari, CFR</p><h1 class="display" data-reveal>Emir of<br>Ilorin</h1>
-<div class="hero__foot"><p>${LINE}</p><p><a class="btn" href="reign.html">See his ${reign} years</a></p></div></div>${photo('hero', { cls: 'hero__pic', eager: true, sizes: '(min-width:768px) 48vw, 100vw' })}</section>
+<div class="hero__foot"><p>${LINE}</p><p><a class="btn" href="reign.html">See his ${reign} years</a> <a class="btn btn--line" href="media.html#films">Watch the films</a></p></div></div>${photo('hero', { cls: 'hero__pic', eager: true, sizes: '(min-width:768px) 48vw, 100vw' })}</section>
 
 <section class="band"><div class="split split--75"><div><h2 class="display h-xl">He gave up the bench to take the throne</h2>
 <div class="prose" data-reveal><p>Born in Ilorin in 1940, grandson of one Emir and son of another, he went to London for the law and came home to practise it. By 1995 he was presiding over the Court of Appeal in Lagos. That August, Ilorin called him home.</p>
@@ -119,6 +128,10 @@ ${shot('emir-04', { cls: 'tall', sizes: '(min-width:768px) 40vw, 92vw' })}</div>
 <section class="wide ink">${photo('aerial', { cls: 'fill' })}<div class="veil"></div><div class="scrim"></div><div class="wide__text"><h2 class="display h-md">Mosque and palace, side by side</h2></div></section>
 
 <section class="band ink"><div class="split"><div><h2 class="display h-lg">Where north<br>and south<br>meet</h2></div><div class="prose low" data-reveal><p>Yoruba, Fulani, Hausa, Bariba: Ilorin was built by people who came from somewhere else and stayed. The emirate that holds them together is two centuries old.</p><p>Eleven men have led it, all of them descended from one scholar.</p><p><a href="emirate.html">How it began</a></p><p><a href="emirate.html#rulers">The eleven Emirs</a></p><p><a href="chiefs.html">The chiefs, the Baloguns and their lines</a></p></div></div></section>
+
+<section class="band"><div class="split split--75 split--film"><div>${film('interview')}</div><div><h2 class="display h-lg">In his own<br>words</h2><div class="prose"><p>Channels Television posted this long conversation with the Emir in October 2016.</p><p><a href="voices.html#watch">Watch the rest of it</a></p></div></div></div></section>
+
+<section class="band ink"><div class="row"><h2 class="display h-xl">The horses<br>of Bareke</h2><p class="prose">The day after Eid, the Emir rides out to greet the Governor.</p></div>${film('bareke', { live: true, text: false })}</section>
 
 <section class="band"><div class="split"><div><h2 class="display h-lg">Three universities, one chancellor</h2></div><div class="prose low" data-reveal><p>Awka in the east, Makurdi in the middle belt, Kano in the north. Through a reign that began with a law degree, he has put on the chancellor’s gown in three corners of the country.</p><p><a href="offices.html">Every office he has held</a></p></div></div>${photo('gate', { cls: 'r219 gap', sizes: '94vw' })}</section>
 
@@ -152,7 +165,8 @@ const emirate = head('The Emirate', 'Two centuries,<br>eleven Emirs', 'Ilorin si
 <section class="band ink" id="scholars"><div class="row"><h2 class="display h-lg">The scholars</h2><p class="prose">The Chief Imam leads the Friday prayer at the Central Mosque. Two imams stand next to him, and the Emir appoints all three.</p></div><ul class="people">${[['emir-39', 'Chief Imam', 'Sheikh Muhammad Bashir Dasuki', 'The thirteenth, turbaned in July 2026.'], ...C.IMAMS].map(([k, t, n, x]) => `<li>${face(k, { cls: 'r11', sizes: '(min-width:768px) 18vw, 46vw' })}<h3 class="display">${esc(t)}</h3><p>${esc(n)}</p><p class="mist small">${esc(x)}</p></li>`).join('')}</ul>${mustCite(['durC', 'mosq', 'mb20', 'ci26'], 'scholars')}</section>
 <section class="band" id="stakeholders"><h2 class="display h-lg">Who has a say</h2><div class="gap-s">${shot('emir-32', { cls: 'r219', sizes: '94vw' })}</div><ul class="cards cards--3">${C.STAKEHOLDERS.map(([t, x, h]) => `<li class="hairline"><a href="${h}"><h3 class="display">${esc(t)}</h3><p>${esc(x)}</p></a></li>`).join('')}</ul></section>
 <section class="band ink" id="associations"><div class="split split--57"><div class="stick"><h2 class="display h-lg">Sons and daughters, organised</h2><p class="prose">Groups that work in the emirate’s name. Political groups are left out.</p></div><div><ul class="plain">${C.ASSOCIATIONS.map(([t, x, s]) => `<li class="hairline"><h3 class="display">${esc(t)}</h3><p class="prose">${esc(x)}</p>${mustCite(s, t)}${beside('associations', t) ? shot(beside('associations', t), { sizes: '(min-width:768px) 50vw, 92vw' }) : ''}</li>`).join('')}</ul><h3 class="display h-sub">Institutions</h3><ul class="plain">${C.INSTITUTIONS.map(([t, x, s]) => `<li class="hairline"><h4 class="display">${esc(t)}</h4><p class="prose">${esc(x)}</p>${mustCite(s, t)}</li>`).join('')}</ul></div></div></section>
-<section class="band"><h2 class="display h-lg">Drum, trumpet, seat</h2><div class="grid3 gap-s">${['tambari', 'kakaki', 'seat'].map(k => `<div>${photo(k, { cls: 'r45', sizes: '(min-width:768px) 32vw, 92vw' })}<p class="small mist under">${esc(C.PHOTOS[k][2])}</p></div>`).join('')}</div></section>`;
+<section class="band"><h2 class="display h-lg">The Durbar on film</h2><div class="films films--3">${['durbar', 'cinematic', 'palace'].map(k => film(k)).join('')}</div></section>
+<section class="band ink"><h2 class="display h-lg">Drum, trumpet, seat</h2><div class="grid3 gap-s">${['tambari', 'kakaki', 'seat'].map(k => `<div>${photo(k, { cls: 'r45', sizes: '(min-width:768px) 32vw, 92vw' })}<p class="small mist under">${esc(C.PHOTOS[k][2])}</p></div>`).join('')}</div></section>`;
 
 // Runs of years with nothing dated are folded into one line.
 const runs = C.REIGN.reduce((out, [y, ev]) => {
@@ -164,14 +178,14 @@ const reignPage = head('The reign', `${reign} years,<br>one by one`, 'What each 
   + `<nav class="pad years__nav" aria-label="Years"><ol>${C.REIGN.map(([y, ev]) => ev.length ? `<li><a href="#y${y}">${y}</a></li>` : `<li class="mist">${y}</li>`).join('')}</ol></nav>
 <section class="pad"><ol class="years">${runs.map(({ from, to, ev }) => !ev.length
     ? `<li class="hairline year year--quiet"><h2 class="numeral">${from === to ? from : `${from} to ${to}`}</h2><p class="prose">We found nothing with a date from ${from === to ? 'this year' : 'these years'}. <a href="${ISSUES}" target="_blank" rel="noopener">Do you have a picture or a story?</a></p></li>`
-    : `<li class="hairline year" id="y${from}"><h2 class="numeral">${from}</h2><div class="year__events">${ev.map(([t, x, s]) => `<div><h3 class="display">${esc(t)}</h3><p class="prose">${esc(x)}</p>${mustCite(s, `${from} ${t}`)}</div>`).join('')}</div><div class="year__pics">${ev.map(e => beside('reign', e[0]) ?? e[3]).filter(Boolean).map(k => shot(k, { cls: credits[k].group === 'guest' && credits[k].h > credits[k].w ? 'r11' : '', sizes: '(min-width:768px) 26vw, 92vw' })).join('')}</div></li>`).join('')}</ol></section>
+    : `<li class="hairline year" id="y${from}"><h2 class="numeral">${from}</h2><div class="year__events">${ev.map(([t, x, s]) => `<div><h3 class="display">${esc(t)}</h3><p class="prose">${esc(x)}</p>${mustCite(s, `${from} ${t}`)}</div>`).join('')}</div><div class="year__pics">${ev.map(e => beside('reign', e[0]) ?? e[3]).filter(Boolean).map(k => shot(k, { cls: credits[k].group === 'guest' && credits[k].h > credits[k].w ? 'r11' : '', sizes: '(min-width:768px) 26vw, 92vw' })).join('')}${ev.map(e => filmFor('reign', e[0])).join('')}</div></li>`).join('')}</ol></section>
 <section class="band ink"><h2 class="display h-xl">What he did</h2><ul class="cards cards--3">${C.ACHIEVEMENTS.map(([t, x, s]) => `<li>${photo(beside('achievements', t), { cls: 'r32', sizes: '(min-width:768px) 30vw, 92vw' })}<p class="credit mist">${esc(look(beside('achievements', t))[0])}</p><h3 class="display">${esc(t)}</h3><p>${esc(x)}</p>${mustCite(s, t)}</li>`).join('')}</ul></section>
 <section class="band"><div class="split split--57"><div><h2 class="display h-lg">What Ilorin did in his time</h2><p class="prose">These belong to many people. The sources credit them to his reign, not to him alone.</p>${strip('universities')}</div><ul class="plain">${C.IN_HIS_TIME.map(([t, x, s]) => `<li class="hairline"><h3 class="display">${esc(t)}</h3><p class="prose">${esc(x)}</p>${mustCite(s, t)}</li>`).join('')}</ul></div></section>`;
 
 const WHERE = { palace: 'At the palace', house: 'At Government House', event: 'Elsewhere' };
 const visits = head('Visits', 'The road to<br>the palace', 'Presidents, kings, governors and a rapper. These are the visits we could confirm, not every visit there has been. Where we found no picture of the meeting, a portrait of the guest is shown and dated.')
-  + `<section class="band ink"><h2 class="display h-lg">Heads of state and guests</h2><ol class="guests">${C.GUESTS.map(([d, w, x, s, own]) => { const k = beside('guests', w) ?? own; return `<li class="hairline${k ? ' has-pic' : ''}"><p class="numeral mist">${esc(d)}</p><div><h3 class="display">${esc(w)}</h3><p class="prose">${esc(x)}</p>${mustCite(s, w)}</div>${k ? shot(k, { cls: credits[k].h > credits[k].w ? 'r11' : '', sizes: '(min-width:768px) 26vw, 92vw' }) : ''}</li>`; }).join('')}</ol></section>
-<section class="band" id="governors"><div class="row"><h2 class="display h-xl">The governors</h2><p class="prose">Visits go both ways. At Sallah the Emir usually goes to Government House, a homage called Bareke.</p></div>${C.GOVERNORS.map(([n, t, , v]) => `<section class="gov hairline"><div><h3 class="display h-sub">${esc(n)}</h3><p class="mist">Governor ${esc(t)}</p>${(GOVERNOR_PICTURES[n] ?? []).map(k => shot(k, { cls: credits[k].h > credits[k].w ? 'r11' : '', sizes: '(min-width:768px) 30vw, 92vw' })).join('')}</div>${v.length ? `<ol class="plain">${v.map(([d, p, x, s]) => `<li class="hairline gov__row"><span class="numeral mist">${esc(d)}</span><div><p>${esc(x)}</p><p class="small where where--${p}">${WHERE[p]}</p></div>${mustCite(s, `${n} ${d}`)}</li>`).join('')}</ol>` : '<p class="prose">No dated visit found. Very little news from these years is online.</p>'}</section>`).join('')}
+  + `<section class="band ink"><h2 class="display h-lg">Heads of state and guests</h2><ol class="guests">${C.GUESTS.map(([d, w, x, s, own]) => { const k = beside('guests', w) ?? own, f = filmFor('guests', w); return `<li class="hairline${k || f ? ' has-pic' : ''}"><p class="numeral mist">${esc(d)}</p><div><h3 class="display">${esc(w)}</h3><p class="prose">${esc(x)}</p>${mustCite(s, w)}</div>${k || f ? `<div class="guest__pics">${f}${k ? shot(k, { cls: credits[k].h > credits[k].w ? 'r11' : '', sizes: '(min-width:768px) 26vw, 92vw' }) : ''}</div>` : ''}</li>`; }).join('')}</ol></section>
+<section class="band" id="governors"><div class="row"><h2 class="display h-xl">The governors</h2><p class="prose">Visits go both ways. At Sallah the Emir usually goes to Government House, a homage called Bareke.</p></div>${C.GOVERNORS.map(([n, t, , v]) => `<section class="gov hairline"><div><h3 class="display h-sub">${esc(n)}</h3><p class="mist">Governor ${esc(t)}</p>${(GOVERNOR_PICTURES[n] ?? []).map(k => shot(k, { cls: credits[k].h > credits[k].w ? 'r11' : '', sizes: '(min-width:768px) 30vw, 92vw' })).join('')}${filmFor('governors', n)}</div>${v.length ? `<ol class="plain">${v.map(([d, p, x, s]) => `<li class="hairline gov__row"><span class="numeral mist">${esc(d)}</span><div><p>${esc(x)}</p><p class="small where where--${p}">${WHERE[p]}</p></div>${mustCite(s, `${n} ${d}`)}</li>`).join('')}</ol>` : '<p class="prose">No dated visit found. Very little news from these years is online.</p>'}</section>`).join('')}
 <section class="gov hairline"><div><h3 class="display h-sub">From other states</h3></div><div><p class="prose">${esc(C.VISITING_GOVERNORS[0])}</p>${mustCite(C.VISITING_GOVERNORS[1], 'visiting governors')}${shot('imam-gambari-guests', { sizes: '(min-width:768px) 55vw, 92vw' })}</div></section></section>
 <section class="band ink" id="commissionings"><h2 class="display h-lg">What he opened</h2>${strip('opened')}${rows(C.COMMISSIONINGS.map(([d, t, x, s]) => li(d, t, x, s)).join(''), 'table--off')}</section>`;
 
@@ -188,12 +202,15 @@ const offices = head('Offices & honours', 'Wig, gown<br>and turban', 'The posts 
 const FILTERS = [['portrait', 'Portraits'], ['people', 'People he met'], ['faith', 'Faith'], ['travel', 'Travel'], ['chief', 'The chiefs'], ['guest', 'Guests and titleholders'], ['city', 'City and Durbar']];
 const gallery = [...Object.keys(credits).filter(k => credits[k].group && credits[k].group !== 'crop'), ...Object.keys(C.PHOTOS)];
 const ofEmir = gallery.filter(k => k.startsWith('emir-')).length;
-const media = head('Pictures', 'The Emir<br>in pictures', `${ofEmir} pictures of him, from 1966 to 2026, with his guests, his chiefs, his city and the Durbar. Open any picture to see who published it, and when.`)
-  + `<section class="pad"><div class="filter" role="group" aria-label="Show" hidden><button type="button" aria-pressed="true" data-show="">All</button>${FILTERS.map(([k, t]) => `<button type="button" aria-pressed="false" data-show="${k}">${t}</button>`).join('')}<span class="mist" role="status" data-count-shown></span></div>
+const media = head('Pictures', 'The Emir on<br>film and in pictures', `${ofEmir} pictures of him, from 1966 to 2026, with his guests, his chiefs, his city and the Durbar. Open any picture to see who published it, and when.`)
+  + `<nav class="pad" aria-label="On this page"><ul class="jump jump--top"><li><a class="link" href="#films">Films</a></li><li><a class="link" href="#pictures">Pictures</a></li></ul></nav>
+<section class="band ink" id="films"><div class="row"><h2 class="display h-xl">Films</h2><p class="prose">Each film plays from its maker’s own YouTube page.</p></div><div class="films">${Object.keys(FILMS).map(k => film(k)).join('')}</div></section>
+<section class="band" id="pictures"><h2 class="display h-xl">Pictures</h2><div class="filter" role="group" aria-label="Show" hidden><button type="button" aria-pressed="true" data-show="">All</button>${FILTERS.map(([k, t]) => `<button type="button" aria-pressed="false" data-show="${k}">${t}</button>`).join('')}<span class="mist" role="status" data-count-shown></span></div>
 <div class="masonry">${gallery.map(k => `<div data-group="${credits[k].group ?? 'city'}">${photo(k, { sizes: '(min-width:1100px) 32vw, (min-width:700px) 48vw, 92vw' })}<p class="under small">${esc(look(k)[0])} <span class="mist">${esc(credits[k].artist)}</span></p></div>`).join('')}</div></section>`;
 
 const voices = head('Voices', 'Said of him,<br>and by him', 'What others have said about the Emir, and what he has said in public. Most of it is summarised; follow the link for the full words.')
-  + `<section class="band ink"><h2 class="display h-lg">Tributes</h2>${strip('tributes')}<ol class="tributes">${C.TRIBUTES.map(tribute).join('')}</ol></section>
+  + `<section class="pad" id="watch"><h2 class="display h-lg">Hear him speak</h2><div class="films films--3">${['interview', 'interview2', 'nation'].map(k => film(k)).join('')}</div></section>
+<section class="band ink"><h2 class="display h-lg">Tributes</h2>${strip('tributes')}<ol class="tributes">${C.TRIBUTES.map(tribute).join('')}</ol></section>
 <section class="band"><div class="split split--57"><div class="stick"><h2 class="display h-ch">His messages</h2><p class="prose">As reported, through his spokesman or at the palace.</p></div><ol>${C.MESSAGES.map(event('messages')).join('')}</ol></div></section>`;
 
 const questions = head('Questions', 'Ask anything', 'Type a word or a whole question. Every factual answer carries its source.')
@@ -203,7 +220,7 @@ const questions = head('Questions', 'Ask anything', 'Type a word or a whole ques
 const sources = head('Sources', 'How we<br>know', 'This is an independent website. It was written from published sources, listed here, and not by or for the palace.')
   + `<section class="band ink"><h2 class="display h-lg">Reading</h2><ol class="table table--src">${Object.values(C.SOURCES).map(([n, u]) => `<li class="hairline"><a class="link" href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join('')}</ol></section>
 <section class="band"><div class="split"><h2 class="display h-lg">Where they disagree</h2><div class="prose"><p><strong>Law studies.</strong> The Biographical Legacy and Research Foundation has him at the Nigerian Law School in 1967 to 1968. Wikipedia says 1969 to 1971. The story page gives the decade only.</p><p><strong>Court of Appeal.</strong> The Foundation dates his appointment to 1983; Wikipedia says 1978. We follow the Foundation, which also accounts for his years at the High Court of Borno.</p><p><strong>Appeal divisions.</strong> Ibadan and Lagos both appear. A 2024 tribute explains it: he sat in Ibadan first, then presided in Lagos.</p><p><strong>The accession.</strong> The Durbar committee’s profile dates it to 1996 in one line and 1995 in another. Every other source says 1995.</p><p><strong>The kingmakers.</strong> The Durbar committee counts the Magajin Gari among the seven. Wikipedia has the Baba Isale instead.</p><p><strong>The Baloguns.</strong> Newspapers and the Durbar committee number the holders differently, and one list of the Alanamu line starts a generation later.</p><p><strong>The Sardauna turbaning.</strong> Most reports say Wednesday 16 September 2026. One says the 17th.</p></div></div></section>
-<section class="band ink" id="photographs"><h2 class="display h-lg">Photographs</h2><p class="prose">Pictures of the Emir and his chiefs were published by newspapers, broadcasters, universities and people online. They are shown with credit; the rights stay with their owners. Pictures of the city and the Durbar are from Wikimedia Commons, under the licences named. All have been resized, some are cropped, and some are shown in black and white. <a href="${ISSUES}" target="_blank" rel="noopener">Ask us to credit or remove a picture</a>.</p><ol class="table table--src">${gallery.map(k => { const c = credits[k], p = look(k); return `<li class="hairline"><a class="link" href="${esc(c.source)}" target="_blank" rel="noopener">${esc(p[0])}</a> <span class="mist">${esc(c.artist)} · ${c.group ? esc(day(c.date)) : c.licenseUrl ? `<a class="link" href="${esc(c.licenseUrl)}" target="_blank" rel="noopener">${esc(c.license)}</a>` : esc(c.license)}</span></li>`; }).join('')}</ol></section>`;
+<section class="band ink" id="photographs"><h2 class="display h-lg">Photographs</h2><p class="prose">Pictures of the Emir and his chiefs were published by newspapers, broadcasters, universities and people online. They are shown with credit; the rights stay with their owners. Pictures of the city and the Durbar are from Wikimedia Commons, under the licences named. All have been resized, some are cropped, and some are shown in black and white. <a href="${ISSUES}" target="_blank" rel="noopener">Ask us to credit or remove a picture</a>. Films play from YouTube and belong to their makers; nothing is copied here but a small still.</p><ol class="table table--src">${gallery.map(k => { const c = credits[k], p = look(k); return `<li class="hairline"><a class="link" href="${esc(c.source)}" target="_blank" rel="noopener">${esc(p[0])}</a> <span class="mist">${esc(c.artist)} · ${c.group ? esc(day(c.date)) : c.licenseUrl ? `<a class="link" href="${esc(c.licenseUrl)}" target="_blank" rel="noopener">${esc(c.license)}</a>` : esc(c.license)}</span></li>`; }).join('')}</ol></section>`;
 
 rmSync(out, { recursive: true, force: true }); mkdirSync(out, { recursive: true });
 cpSync(new URL('./public/', import.meta.url), out, { recursive: true });
@@ -215,11 +232,12 @@ const pages = {
   emirate: page('emirate', 'The Emirate', 'The history of the Ilorin Emirate, its districts, Emirs, scholars and associations.', emirate),
   chiefs: page('chiefs', 'Chiefs and titles', 'The Ilorin Emirate Council, the four Baloguns and their lines, and the titles given in this reign.', chiefs),
   offices: page('offices', 'Offices and honours', 'The offices held by Ibrahim Sulu-Gambari in law, learning and the palace.', offices),
-  media: page('media', 'Pictures', 'Pictures of the Emir of Ilorin, his chiefs, his city and the Durbar.', media),
+  media: page('media', 'Films and pictures', 'Films and pictures of the Emir of Ilorin, his chiefs, his city and the Durbar.', media),
   voices: page('voices', 'Voices', 'Tributes to the Emir of Ilorin, and his own public messages.', voices),
   questions: page('questions', 'Questions', 'Questions and sourced answers about the Emir of Ilorin.', questions),
   sources: page('sources', 'Sources', 'Sources and photo credits for this website.', sources),
 };
+for (const [list, entries] of Object.entries(FILM_BESIDE)) for (const title of Object.keys(entries)) if (!placed.has('film' + list + title)) throw new Error(`No ${list} entry called "${title}" for its film`);
 for (const [list, entries] of Object.entries(BESIDE)) for (const title of Object.keys(entries)) if (!placed.has(list + title)) throw new Error(`No ${list} entry called "${title}" for its picture`);
 for (const [f, html] of Object.entries(pages)) writeFileSync(new URL(`${f}.html`, out), html);
 console.log(`Built ${Object.keys(pages).length} pages into dist/`);
