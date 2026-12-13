@@ -7,9 +7,23 @@ Live: https://bn-bushra.github.io/emir-of-ilorin/
 - `node build.mjs` writes the site to `dist/`. It needs no packages. An entry without a source, or a picture without a credit, stops the build.
 - `src/content.mjs` holds his life, offices, questions and sources. `src/reign.mjs` holds the years, visits, openings, turbanings, council, Baloguns and associations.
 - `src/photos.json` holds the credit, date and link for every picture.
-- `src/tour.mjs` holds the stops of the palace tour. `src/palace3d.mjs` is the 3D model, shaped by eye from photographs.
+- `src/tour.mjs` holds the stops of the palace tour. `src/palace3d.mjs` is the 3D model, traced from satellite pictures, photographs and film. `src/town3d.mjs` holds the roofs and trees of the town around it, traced by program from a satellite picture. `public/media/model/` holds the wall lettering and medallion it uses, cut from CC0 photographs on Wikimedia Commons.
 - `public/` holds styles, scripts, fonts and pictures.
 - Pushing to `main` publishes the site.
+
+## Rendering the 3D model in Blender
+
+`blender/export.mjs` saves the web model as `palace.glb`; `blender/scene.py` adds relief, wear, leaves, sun and sky, and renders it with no window. After `node build.mjs`, add the export page to `dist/`, open `export.html` there through a local server and press the link:
+
+```bash
+npx esbuild blender/export.mjs --bundle --format=esm --outfile=dist/export.js && cp blender/export.html dist/
+```
+
+```bash
+blender --background --python-exit-code 1 --python blender/scene.py -- palace.glb out --size 1920x1080 --samples 128 front=22.1,3.6,80.9,45.8,5,66.1
+```
+
+Add `--clay` to judge the shapes alone. The pictures on the tour page are in `public/media/renders/`.
 
 ## Changing the 3D model
 

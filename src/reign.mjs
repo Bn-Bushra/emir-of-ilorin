@@ -101,6 +101,7 @@ export const SOURCES_2 = {
   asa20: ['Royal News, 15 September 2020', 'https://royalnews.com.ng/we-are-part-of-ilorin-emirate-asa-community-debunks-establishing-traditional-council/'],
   mo17: ['Royal News, 24 June 2017', 'https://royalnews.com.ng/just-text-press-conference-indegradable-irreducible-ilorin-emirate-held-ilorin-emirate-magaji-alangua-forum/'],
   lib: ['Nigerian Tribune, 1 August 2020', 'https://tribuneonlineng.com/emir-commissions-ilorin-central-mosques-library/'],
+  fourp: ['Daily Trust, 4 February 2018', 'https://dailytrust.com/ilorin-the-emirs-palace-its-rich-history-memories/'],
   rec25: ['Nigerian Tribune, 11 November 2025', 'https://tribuneonlineng.com/sulu-gambari-hailed-for-reconstructing-ilorin-mosque/'],
   defn: ['The Defender, 14 September 2023', 'https://thedefenderngr.com/morocco-earthquake-emir-of-ilorin-sends-condolence-message-to-king-mohammed-vi/'],
   aj25: ['SolaceBase, 19 September 2025', 'https://solacebase.com/emir-sulu-gambari-appoints-new-balogun-ajikobi/'],

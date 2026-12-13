@@ -1967,6 +1967,23 @@
   "caption": "The palace gate, with gold Arabic lettering",
   "alt": "White gatehouse of the palace with green-trimmed arches, battlements and gold Arabic lettering over the entrance"
  },
+ "tour-pillars": {
+  "w": 4993,
+  "h": 3329,
+  "widths": [
+   700,
+   1400,
+   1920
+  ],
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "artist": "Akintundedaniel",
+  "date": "2025-03-15",
+  "source": "https://commons.wikimedia.org/wiki/File:Emir%27s_Palace,_Ilorin_068.jpg",
+  "group": "city",
+  "caption": "The round wall and the carved pillars before the palace",
+  "alt": "Visitors leaning on a round green wall, with green and white carved posts inside it"
+ },
  "tour-hall": {
   "w": 4939,
   "h": 3293,

@@ -129,6 +129,7 @@ dl{margin:0}dl>div{padding:1.1rem 0 1.4rem}dt{font-size:1.5rem;margin-bottom:.35
 .film__play{position:absolute;left:50%;top:50%;width:4.25rem;height:4.25rem;margin:-2.125rem;border-radius:50%;background:#0b0b0bcc;border:1px solid #fff;transition:background .3s}.film__play::after{content:"";position:absolute;left:54%;top:50%;transform:translate(-50%,-50%);border-left:1.1rem solid #fff;border-block:.7rem solid transparent}.film__frame a:hover .film__play{background:#0c7352}
 .film__time{position:absolute;right:.6rem;bottom:.6rem;background:#0b0b0bcc;color:#fff;font-size:.875rem;line-height:1;padding:.35rem .5rem}
 .film figcaption{display:grid;gap:.35rem;margin-top:.8rem}.film .display{font-size:1.375rem;line-height:1.15}.film .credit{margin:0}
+.renders{display:grid;gap:2.5rem 1.5rem;margin-top:2.5rem;list-style:none;padding:0}.renders img{width:100%;height:auto;display:block;margin-bottom:.9rem}
 .films{display:grid;gap:2.5rem 1.5rem;margin-top:2.5rem}.jump--top{margin:0}.guest__pics{display:grid;gap:1.5rem;align-content:start}.gov .film{margin-top:1.5rem}
 
 /* Palace tour */
@@ -175,14 +176,14 @@ dl{margin:0}dl>div{padding:1.1rem 0 1.4rem}dt{font-size:1.5rem;margin-bottom:.35
 .box__text{grid-template-columns:auto 1fr auto;align-items:baseline;gap:2rem}
 }
 @media(min-width:768px){
-.cards{grid-template-columns:repeat(2,1fr)}.cards--3{grid-template-columns:repeat(3,1fr)}.films{grid-template-columns:repeat(2,1fr)}.films--3{grid-template-columns:repeat(3,1fr)}.walk{grid-template-columns:repeat(2,1fr)}.tour__title{top:2.5rem}.tour__title h1{font-size:min(6vw,13svh)}.tour__panel{right:auto;bottom:2.5rem;left:var(--gut);width:25rem;padding:1.5rem}.tour__panel h2{font-size:2.5rem}.split--film{align-items:center}.people{grid-template-columns:repeat(5,1fr);gap:2.5rem 1.5rem}.people--3{grid-template-columns:repeat(3,1fr);gap:3.5rem 2rem}.people--4{grid-template-columns:repeat(4,1fr);margin-bottom:3.5rem}.strip--2{grid-template-columns:repeat(2,1fr)}
+.cards{grid-template-columns:repeat(2,1fr)}.cards--3{grid-template-columns:repeat(3,1fr)}.films{grid-template-columns:repeat(2,1fr)}.films--3{grid-template-columns:repeat(3,1fr)}.renders{grid-template-columns:repeat(2,1fr)}.renders li:first-child{grid-column:1/-1}.walk{grid-template-columns:repeat(2,1fr)}.tour__title{top:2.5rem}.tour__title h1{font-size:min(6vw,13svh)}.tour__panel{right:auto;bottom:2.5rem;left:var(--gut);width:25rem;padding:1.5rem}.tour__panel h2{font-size:2.5rem}.split--film{align-items:center}.people{grid-template-columns:repeat(5,1fr);gap:2.5rem 1.5rem}.people--3{grid-template-columns:repeat(3,1fr);gap:3.5rem 2rem}.people--4{grid-template-columns:repeat(4,1fr);margin-bottom:3.5rem}.strip--2{grid-template-columns:repeat(2,1fr)}
 .year{grid-template-columns:9rem minmax(0,1fr) 26vw;gap:2.5rem}.year--quiet{grid-template-columns:9rem 1fr;align-items:baseline}
 .guests>li{grid-template-columns:11rem minmax(0,1fr) 26vw;gap:2.5rem}
 .gov{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:4rem}.plain .gov__row{grid-template-columns:7rem 1fr 13rem;gap:1.5rem;align-items:baseline}
 .balogun summary .display{font-size:4.6vw}.balogun__in{grid-template-columns:22vw minmax(0,1fr) 19rem;gap:3rem}
 .pair{width:72%;margin-inline:auto;gap:2rem}.row>.prose{max-width:30em;font-size:1.1875rem}
 }
-@media(min-width:1100px){.walk{grid-template-columns:repeat(3,1fr)}.films{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1100px){.walk{grid-template-columns:repeat(3,1fr)}.films{grid-template-columns:repeat(3,1fr)}.films--2{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:1100px){.masonry{columns:3}}
 @media(min-width:1280px){.numbers{grid-template-columns:repeat(3,1fr)}.numbers .numeral{font-size:5.5vw}}
 /* Names, dates and other small headings stay in the text face. */
