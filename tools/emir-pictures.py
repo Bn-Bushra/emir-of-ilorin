@@ -47,7 +47,7 @@ E = {
  22: ("people", PR, "2018-04-09", "https://prnigeria.com/2018/04/09/2019-emirs-banker-kwara-race/", "On a visit to a banker's home, 2018", "The Emir on a cream sofa with his hosts seated beside him"),
  23: ("people", "Daily Trust", "2024-08-29", "https://dailytrust.com/emir-names-kwara-gov-sardaunan-ilorin/", "With Governor AbdulRazaq, published when he was named Sardauna", "The Governor bends to take the Emir's hands at the palace"),
  24: ("people", LD, "2025-11-27", "https://leadership.ng/emir-wants-university-of-ilorin-renamed-after-sheikh-alimi-varsity-inaugurates-space-research-centre/", "The University of Ilorin delegation at the palace", "A large delegation sits before the Emir in the palace reception room"),
- 25: ("people", LD, "2025-11-12", "https://leadership.ng/30th-anniversary-abdulrazaq-celebrates-emir-of-ilorins-peaceful-reign/", "With Governor AbdulRazaq, published for the 30th anniversary", "The Governor greets the Emir with a raised fist"),
+ 25: ("people", "Emirate Radio", "2025-06-17", "https://www.emirateradio.ng/2025/06/17/governor-abdulrazaq-pays-homage-to-emir-after-hajj/", "Governor AbdulRazaq at the palace after Hajj, June 2025", "The Governor bends with a raised fist to greet the seated Emir"),
  26: ("people", LD, "2026-09-22", "https://leadership.ng/abdulrazaq-family-associates-thank-emir-over-sardauna-title/", "The AbdulRazaq family says thank you for the Sardauna title", "Members of the AbdulRazaq family with the Emir at the palace"),
  28: ("people", LD, "2026-07-09", "https://leadership.ng/my-blessings-are-with-candidates-backed-by-gov-abdulrazaq-says-emir-of-ilorin/", "At the palace with a visitor, July 2026", "The Emir in blue and gold with a smiling visitor seated beside him"),
  29: ("people", LD, "2025-09-03", "https://leadership.ng/emir-of-ilorin-tasks-aat-varsity-on-innovation/", "Visitors from AAT University", "Visitors present a framed certificate to the Emir"),
@@ -103,6 +103,43 @@ C = {  # file: (key, crop, caption)
  "alfarabana": ("alfa-rabana", (120, 105, 500, 485), "Sheikh Yahaya Obansola, Alfa Rabana"),
 }
 
+# Pictures added later: key: (group, poster, posted, link, caption, alt text[, licence, licence link])
+# Run on their own with:  python3 tools/emir-pictures.py --more <folder of key.png files>
+M = {'emir-69': ('faith', 'Nigerian Tribune', '2020-08-01', 'https://tribuneonlineng.com/emir-commissions-ilorin-central-mosques-library/', 'Opening the Central Mosque library, August 2020', 'The Emir in a face covering reaches for a ribbon on a door, beside white and gold balloons'),
+ 'emir-70': ('people', 'PRNigeria', '2023-06-29', 'https://prnigeria.com/2023/06/29/emir-ilorin-emirate-durbar/', 'In his carriage at the Durbar, June 2023', 'The Emir rides in an open carriage under a large yellow umbrella, with crowds filling the street'),
+ 'emir-72': ('portrait', 'Daily Trust', '2015-11-12', 'https://dailytrust.com/emir-of-ilorin-celebrates-20th-anniversary/', 'Published for his 20th anniversary', 'The Emir in a gold lace turban at his desk'),
+ 'emir-73': ('portrait', 'PRNigeria', '2024-11-11', 'https://prnigeria.com/2024/11/11/ibrahim-sulu-gambari-reign/', 'Published for his 29th anniversary', 'The Emir in white and gold robes, looking to one side'),
+ 'emir-74': ('portrait', 'Solacebase', '2025-09-19', 'https://solacebase.com/emir-sulu-gambari-appoints-new-balogun-ajikobi/', 'Published when a new Balogun Ajikobi was named, September 2025', 'The Emir in a white turban and gold robe in front of a red leather fan'),
+ 'emir-75': ('portrait', 'Factual Naija', '2022-03-16', 'https://www.factualnaija.com/2022/03/emir-of-ilorin-appoints-new-balogun-two.html', 'Published in March 2022', 'The Emir in a face mask on a gilded throne, with Durbar cushions on both sides'),
+ 'emir-76': ('people', 'Leadership', '2026-09-17', 'https://leadership.ng/ilorin-stands-still-as-shettima-governors-others-grace-turbaning-of-kwara-governor-as-sardauna-of-ilorin/', 'The turbaning of the Sardauna, with Vice President Shettima, September 2026', 'Four pictures of the Emir, the Vice President and guests at the turbaning of the Sardauna'),
+ 'mosque-2012': ('city', 'Ilorin.info', '2012-12', 'https://www.ilorin.info/fullnews.php?id=3186', 'The rebuilt Central Mosque, as published at its opening', 'The Central Mosque with a gold dome and four minarets'),
+ 'imam-gambari-mosque': ('city', 'Daily Trust', '2025-11-12', 'https://dailytrust.com/zulum-abdulrazaq-attend-opening-of-217-year-old-renovated-mosque-in-ilorin/', 'The rebuilt Imam Gambari Mosque, November 2025', 'A dark stone mosque with gold domes and two minarets'),
+ 'imam-gambari-guests': ('guest', 'Daily Trust', '2025-11-12', 'https://dailytrust.com/zulum-abdulrazaq-attend-opening-of-217-year-old-renovated-mosque-in-ilorin/', 'Governors AbdulRazaq and Zulum at the opening of Imam Gambari Mosque', 'Two governors and other dignitaries stand in a row inside the mosque'),
+ 'sarkin-gobir': ('guest', 'Blueprint', '2025-03-14', 'https://blueprint.ng/the-making-of-10th-sarkin-gobir-ilorin/', 'Published with a report on the 10th Sarkin Gobir', 'A titleholder in a white turban on a decorated horse outside the palace'),
+ 'shagaya': ('guest', 'ThisDay', '2026-12-04', 'https://www.thisdaylive.com/2026/12/04/tinubu-felicitates-hajia-bola-shagaya-on-turbanning-as-first-sarauniya-of-ilorin/', 'Hajiya Bola Shagaya, first Sarauniya of Ilorin', 'Portrait of Hajiya Bola Shagaya in a gold headtie'),
+ 'baraje': ('guest', 'Solacebase', '2022-02-18', 'https://solacebase.com/emir-turbans-ex-pdp-chairman-baraje-as-tafida-of-ilorin/', 'Abubakar Kawu Baraje, Tafida of Ilorin', 'Portrait of Abubakar Baraje in a yellow turban'),
+ 'nagode': ('guest', 'Daily Trust', '2025-01-25', 'https://dailytrust.com/emir-turbans-first-dan-amana-in-ilorin-emirate/', 'Published with the report on the first Dan Amana', 'A titleholder in a black turban and a gold embroidered robe'),
+ 'olohunoje': ('guest', 'Blueprint', '2024-08-26', 'https://blueprint.ng/emir-of-ilorin-turbans-ajimobi-as-11th-magaji-olohuonje-family-worldwide/', 'The turbaning of the Magaji of the Olohunoje family, August 2024', 'The new Magaji seated among family and guests at the ceremony'),
+ 'jay-z': ('guest', 'Premium Times', '2026-03-21', 'https://www.premiumtimesng.com/entertainment/music/865681-flashback-when-beyonce-jay-z-shut-down-nigeria-in-iconic-2006-visit.html', 'Jay-Z and Beyoncé in Nigeria, 2006', 'Jay-Z in sunglasses and Beyoncé seated at a table with drinks'),
+ 'kano-crowd': ('guest', 'Ismail Adebayo, Daily Trust', '2020-08-27', 'https://dailytrust.com/crowds-welcome-emir-of-kano-in-ilorin/', 'The crowd waiting for the Emir of Kano at Ilorin airport, August 2020', 'A large crowd in robes and caps, seen from behind, at the airport'),
+ 'school-project': ('guest', 'Just Event Online, through PRNigeria', '2019-09-04', 'https://prnigeria.com/2019/09/04/abdulrazaq-commends-emirate-stakeholders/', 'Governor AbdulRazaq opens the Forum’s school classrooms, September 2019', 'The Governor cuts a ribbon with a pupil and members of the Forum'),
+ 'students-union': ('guest', 'Daily Trust', '2025-07-10', 'https://dailytrust.com/kwara-senator-saliu-mustapha-named-grand-patron-of-ilorin-emirate-students-union/', 'The Students’ Union names Senator Saliu Mustapha grand patron, July 2025', 'A framed portrait is presented to a turbaned guest on a stage'),
+ 'jonathan': ('guest', 'Amanda Lucidon / White House', '2014-08-05', 'https://commons.wikimedia.org/wiki/File:Goodluck_Jonathan_2014.jpg', 'Goodluck Jonathan, portrait from August 2014', 'Goodluck Jonathan in a black hat, smiling', 'Public domain', ''),
+ 'buhari': ('guest', 'Bayo Omoboriowo', '2015-05-29', 'https://commons.wikimedia.org/wiki/File:Muhammadu_Buhari,_President_of_the_Federal_Republic_of_Nigeria_(3x4_cropped).jpg', 'Muhammadu Buhari, official portrait, 2015', 'Official portrait of Muhammadu Buhari beside the Nigerian flag', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0'),
+ 'sambo': ('guest', 'Elza Fiúza / Agência Brasil', '2013-11-26', 'https://commons.wikimedia.org/wiki/File:Namadi_Sambo.jpg', 'Namadi Sambo, portrait from 2013', 'Namadi Sambo speaking into a microphone', 'CC BY 3.0 br', 'https://creativecommons.org/licenses/by/3.0/br/deed.en'),
+ 'abdulsalami': ('guest', 'SSGT Karen L. Sanders, USAF', '1998-09-23', 'https://commons.wikimedia.org/wiki/File:Abdulsalami_Abubakar_detail_DF-SC-02-04323.jpg', 'Abdulsalami Abubakar, portrait from 1998', 'Abdulsalami Abubakar in a white robe and cap', 'Public domain', ''),
+ 'aisha-buhari': ('guest', 'photographer695', '2019-07-26', 'https://commons.wikimedia.org/wiki/File:The_First_Lady_of_Nigeria_Her_Excellency_Aisha_Buhari.jpg', 'Aisha Buhari, portrait from 2019', 'Aisha Buhari in a green patterned dress and headtie', 'CC BY 2.0', 'https://creativecommons.org/licenses/by/2.0'),
+ 'ahmed': ('guest', 'Wikiregina', '2014-07-20', 'https://commons.wikimedia.org/wiki/File:Abdulfatah_Ahmed_at_PGLS_2.jpg', 'Abdulfatah Ahmed, portrait from 2014', 'Abdulfatah Ahmed seated, reading a programme', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0'),
+ 'unizik': ('city', 'MediaMOF', '2021-03-16', 'https://commons.wikimedia.org/wiki/File:Nnamdi_Azikiwe_University_main_gate_Awka.jpg', 'Nnamdi Azikiwe University, Awka', 'The main gate of Nnamdi Azikiwe University', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0'),
+ 'buk': ('city', 'Abike25', '2023-08-03', 'https://commons.wikimedia.org/wiki/File:Bayero_University_Kano_New_campus_entrance_gate.jpg', 'Bayero University, Kano', 'The entrance gate of the new campus of Bayero University', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0'),
+ 'appeal': ('city', 'King ChristLike', '2024-12-13', 'https://commons.wikimedia.org/wiki/File:Court_of_Appeal,_Lagos_State,_Nigeria.jpg', 'The Court of Appeal, Lagos', 'The white Court of Appeal building in Lagos', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0'),
+ 'offa': ('city', 'AYOOLA,B.F', '2023-04-11', 'https://commons.wikimedia.org/wiki/File:Olofa_of_Offa_Palace._Offa,_Kwara_State.jpg', 'The Olofa’s palace, Offa', 'The arcaded front of the palace at Offa', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0'),
+ 'kwasu': ('city', 'Iffy kay', '2022-09-26', 'https://commons.wikimedia.org/wiki/File:Kwara_State_University_Entrance.jpg', 'Kwara State University, Malete', 'The entrance gate of Kwara State University', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0'),
+ 'alhikmah': ('city', 'Micheal Oluwaseun Fatade', '2022-07-26', 'https://commons.wikimedia.org/wiki/File:ALHIKMAH_UNIVERSITY.jpg', 'Al-Hikmah University, Ilorin', 'A garden and trees at Al-Hikmah University', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0'),
+ 'central-mosque': ('city', 'Albakry028', '2021-09-25', 'https://commons.wikimedia.org/wiki/File:Ilorin_Centre_Mosque.jpg', 'Ilorin Central Mosque, 2021', 'The Central Mosque with its gold domes against a blue sky', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0'),
+ 'district-map': ('city', 'Abass Ademola Olugunna', '2025-11-29', 'https://commons.wikimedia.org/wiki/File:Map_of_districts_in_Ilorin_Emirate.jpg', 'The union’s map of the districts', 'A framed green map naming the districts of the Ilorin Emirate', 'CC0', 'http://creativecommons.org/publicdomain/zero/1.0/deed.en'),
+ 'four-drums': ('city', 'Abass Ademola Olugunna', '2025-11-29', 'https://commons.wikimedia.org/wiki/File:Tambari_m%E1%BA%B9rin.jpg', 'Four drums for the four Baloguns', 'Four white and green royal drums standing in a round enclosure', 'CC0', 'http://creativecommons.org/publicdomain/zero/1.0/deed.en')}
+
 def trim(im):
     """Cut a plain white frame off, if the poster added one."""
     d = ImageChops.difference(im, Image.new("RGB", im.size, "white")).convert("L").point(lambda v: 255 if v > 24 else 0)
@@ -120,6 +157,14 @@ def save(im, key, rec, db):
     db[key] = {"w": im.width, "h": im.height, "widths": widths, "license": "Shown with credit, not an open licence", "licenseUrl": "", **rec}
 
 if __name__ == "__main__":
+    if sys.argv[1] == "--more":
+        db = json.loads(DB.read_text())
+        for key, (group, by, date, link, cap, alt, *lic) in M.items():
+            rec = dict(artist=by, date=date, source=link, group=group, caption=cap, alt=alt)
+            if lic: rec.update(license=lic[0], licenseUrl=lic[1])
+            save(Image.open(Path(sys.argv[2]) / f"{key}.png").convert("RGB"), key, rec, db)
+        DB.write_text(json.dumps(db, indent=1, ensure_ascii=False))
+        sys.exit(f"{len(M)} added, {len(db)} in all")
     src, chiefs = map(Path, sys.argv[1:3])
     db = json.loads(DB.read_text())
     for n, (group, by, date, link, cap, alt) in E.items():

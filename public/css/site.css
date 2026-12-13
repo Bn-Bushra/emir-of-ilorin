@@ -119,6 +119,13 @@ dl{margin:0}dl>div{padding:1.1rem 0 1.4rem}dt{font-size:1.5rem;margin-bottom:.35
 .jump{display:flex;flex-wrap:wrap;gap:.6rem 1.75rem;margin-top:2rem}
 .filter{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:2rem}.filter button{min-height:44px;padding:.5rem 1.1rem;border:1px solid var(--line);border-radius:99px;font-family:var(--disp)}.filter button:hover{border-color:currentColor}.filter [aria-pressed=true]{background:var(--fg);color:var(--bg)}.filter .mist{margin-left:.5rem}
 
+/* Pictures beside entries */
+.shot .under{margin-top:.6rem}.shot .credit{margin-top:.15rem}
+.event .shot,.plain .shot,.gov>div>.shot{margin-top:1.5rem}.event .shot{max-width:26rem}.shot .photo:not([class*=r]) img,.event .shot img{max-height:30rem}
+.strip{margin:2rem 0 2.5rem;gap:1.75rem 1rem}.strip--2{grid-template-columns:1fr}
+.cards .photo,.lately .photo{margin-bottom:.9rem}.cards .credit{margin:-.4rem 0 1rem}
+.shot .photo.map-photo{max-width:15rem;aspect-ratio:9/16}.shot .map-photo img{object-fit:contain;max-height:none}.shot+.cards,.gap-s+.cards{margin-top:2rem}.split .shot:has(.map-photo){margin-top:2rem}
+
 .box{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--ink);color:#fff;--mist:#a3a3a3;--accent:#2fae85}
 .box[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}.box img{width:100%;height:100%;object-fit:scale-down;padding:3.75rem 1rem 0}.box__text{padding:1.25rem var(--gut) 2rem;display:grid;gap:.5rem}.box .display{font-size:1.5rem}.box__close{position:absolute;top:0;right:var(--gut);height:var(--bar)}
 
@@ -152,7 +159,7 @@ dl{margin:0}dl>div{padding:1.1rem 0 1.4rem}dt{font-size:1.5rem;margin-bottom:.35
 .box__text{grid-template-columns:auto 1fr auto;align-items:baseline;gap:2rem}
 }
 @media(min-width:768px){
-.cards{grid-template-columns:repeat(2,1fr)}.cards--3{grid-template-columns:repeat(3,1fr)}.people{grid-template-columns:repeat(5,1fr);gap:2.5rem 1.5rem}.people--3{grid-template-columns:repeat(3,1fr);gap:3.5rem 2rem}
+.cards{grid-template-columns:repeat(2,1fr)}.cards--3{grid-template-columns:repeat(3,1fr)}.people{grid-template-columns:repeat(5,1fr);gap:2.5rem 1.5rem}.people--3{grid-template-columns:repeat(3,1fr);gap:3.5rem 2rem}.people--4{grid-template-columns:repeat(4,1fr);margin-bottom:3.5rem}.strip--2{grid-template-columns:repeat(2,1fr)}
 .year{grid-template-columns:9rem minmax(0,1fr) 26vw;gap:2.5rem}.year--quiet{grid-template-columns:9rem 1fr;align-items:baseline}
 .guests>li{grid-template-columns:11rem minmax(0,1fr) 26vw;gap:2.5rem}
 .gov{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:4rem}.plain .gov__row{grid-template-columns:7rem 1fr 13rem;gap:1.5rem;align-items:baseline}
