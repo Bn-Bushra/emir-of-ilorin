@@ -1,11 +1,15 @@
 // Zero-dependency static build:  node build.mjs  ->  dist/
-import { readFileSync, writeFileSync, rmSync, mkdirSync, cpSync } from 'node:fs';
+import { readFileSync, writeFileSync, appendFileSync, existsSync, rmSync, mkdirSync, cpSync } from 'node:fs';
 import * as C from './src/content.mjs';
 import { FILMS, FILM_BESIDE } from './src/films.mjs';
+import { STOPS } from './src/tour.mjs';
 import { BESIDE, GOVERNOR_PICTURES, ROWS, TURBANED } from './src/placing.mjs';
 
 const credits = JSON.parse(readFileSync(new URL('./src/photos.json', import.meta.url)));
 const out = new URL('./dist/', import.meta.url);
+// The unlicensed headline font stays in private/, which git ignores. `OSWALD=1 node build.mjs` builds what the public gets.
+const hidden = new URL('./private/', import.meta.url);
+const MUSTOPHA = !process.env.OSWALD && existsSync(new URL('mustopha.otf', hidden));
 const SITE = 'Ibrahim Sulu-Gambari';
 const LINE = 'Judge. Scholar. Emir.';
 const BASE = 'https://bn-bushra.github.io/emir-of-ilorin/';
@@ -47,7 +51,7 @@ ${info ? `<button type="button" class="photo__info" aria-label="About this photo
 // Menu groups: [heading, [[file, label, menu picture], ...]]
 const GROUPS = [
   ['The man', [['story', 'Story', 'market'], ['reign', 'The reign', 'emir-44'], ['visits', 'Visits', 'emir-05'], ['offices', 'Offices', 'sword']]],
-  ['The emirate', [['emirate', 'The Emirate', 'aerial'], ['chiefs', 'Chiefs and titles', 'guards']]],
+  ['The emirate', [['emirate', 'The Emirate', 'aerial'], ['tour', 'Palace tour', 'palace'], ['chiefs', 'Chiefs and titles', 'guards']]],
   ['The record', [['media', 'Films and pictures', 'riders'], ['voices', 'Voices', 'trumpet'], ['questions', 'Questions', 'greeting'], ['sources', 'Sources', 'abdulkadir']]],
 ];
 const NAV = GROUPS.flatMap(g => g[1]);
@@ -62,13 +66,13 @@ function page(file, title, desc, body, { dark = false } = {}) {
 <title>${esc(full)}</title><meta name="description" content="${esc(desc)}">
 <meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website">
 <meta property="og:url" content="${BASE}${file === 'index' ? '' : file + '.html'}"><meta property="og:image" content="${BASE}media/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b0b0b"><link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/oswald-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#0b0b0b"><link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="${MUSTOPHA ? 'fonts/mustopha.otf' : 'fonts/oswald-latin.woff2'}" as="font" type="font/${MUSTOPHA ? 'otf' : 'woff2'}" crossorigin>
 <link rel="stylesheet" href="css/site.css"><script>document.documentElement.classList.add('js')</script><script src="js/site.js" defer></script>
 </head>
 <body class="${dark ? 'ink' : 'paper'}">
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar ink"><a href="index.html" class="bar__home" aria-label="${SITE}, home"><img class="bar__mark" src="favicon.svg" width="32" height="32" alt=""><span class="display">Sulu-Gambari</span></a>
+<header class="bar ink"><a href="index.html" class="bar__home" aria-label="${SITE}, home"><img class="bar__mark" src="media/mark.webp" width="32" height="32" alt=""><span class="display">Sulu-Gambari</span></a>
 <div class="bar__end"><a class="link bar__extra" href="reign.html">The reign</a><a class="link bar__extra" href="emirate.html">The Emirate</a><button type="button" class="kicker bar__menu" aria-controls="nav" aria-expanded="false"><span data-label>Menu</span><span class="bars" aria-hidden="true"></span></button></div></header>
 <nav id="nav" class="nav ink" aria-label="Site" hidden><div class="nav__frames" aria-hidden="true">${NAV.map(n => photo(n[2], { cls: 'fill', sizes: '42vw', info: false, decorative: true })).join('')}</div>
 <div class="nav__groups">${GROUPS.map(([g, items]) => `<section><h2 class="kicker">${g}</h2><ol>${items.map(([h, t]) => `<li><a class="display" href="${h}.html"${file === h ? ' aria-current="page"' : ''}>${t}</a></li>`).join('')}</ol></section>`).join('')}</div>
@@ -102,8 +106,8 @@ const event = list => ([when, title, text, src]) => `<li class="hairline event" 
 const tribute = t => `<li class="hairline tribute"><p class="tribute__text${t.quote ? ' is-quote' : ''}">${esc(t.text)}</p><p class="small mist"><strong>${esc(t.who)}</strong>, ${esc(t.role)} · ${esc(t.date)}</p>${mustCite([t.src], t.who)}</li>`;
 
 const index = `
-<section class="hero ink"><div class="hero__text"><p class="hero__name">Alhaji (Dr) Ibrahim Kolapo Sulu-Gambari, CFR</p><h1 class="display" data-reveal>Emir of<br>Ilorin</h1>
-<div class="hero__foot"><p>${LINE}</p><p><a class="btn" href="reign.html">See his ${reign} years</a> <a class="btn btn--line" href="media.html#films">Watch the films</a></p></div></div>${photo('hero', { cls: 'hero__pic', eager: true, sizes: '(min-width:768px) 48vw, 100vw' })}</section>
+<section class="hero ink">${photo('emir-36', { cls: 'hero__pic', eager: true })}<div class="hero__text"><p class="hero__name">Alhaji (Dr) Ibrahim Kolapo Sulu-Gambari, CFR</p><h1 class="display" data-reveal>Emir of <br>Ilorin</h1>
+<div class="hero__foot"><p>${LINE}</p><span aria-hidden="true"></span></div></div></section>
 
 <section class="band"><div class="split split--75"><div><h2 class="display h-xl">He gave up the bench to take the throne</h2>
 <div class="prose" data-reveal><p>Born in Ilorin in 1940, grandson of one Emir and son of another, he went to London for the law and came home to practise it. By 1995 he was presiding over the Court of Appeal in Lagos. That August, Ilorin called him home.</p>
@@ -125,7 +129,7 @@ ${shot('emir-04', { cls: 'tall', sizes: '(min-width:768px) 40vw, 92vw' })}</div>
 
 <section class="band"><div class="row"><div><h2 class="display h-lg">What people<br>said of him</h2></div><a class="link" href="voices.html">Read all the tributes</a></div><ol class="tributes">${C.TRIBUTES.slice(0, 3).map(tribute).join('')}</ol></section>
 
-<section class="wide ink">${photo('aerial', { cls: 'fill' })}<div class="veil"></div><div class="scrim"></div><div class="wide__text"><h2 class="display h-md">Mosque and palace, side by side</h2></div></section>
+<section class="wide ink">${photo('aerial', { cls: 'fill' })}<div class="veil"></div><div class="scrim"></div><div class="wide__text"><h2 class="display h-md">Mosque and palace, side by side</h2><a class="btn" href="tour.html">Take the 3D tour</a></div></section>
 
 <section class="band ink"><div class="split"><div><h2 class="display h-lg">Where north<br>and south<br>meet</h2></div><div class="prose low" data-reveal><p>Yoruba, Fulani, Hausa, Bariba: Ilorin was built by people who came from somewhere else and stayed. The emirate that holds them together is two centuries old.</p><p>Eleven men have led it, all of them descended from one scholar.</p><p><a href="emirate.html">How it began</a></p><p><a href="emirate.html#rulers">The eleven Emirs</a></p><p><a href="chiefs.html">The chiefs, the Baloguns and their lines</a></p></div></div></section>
 
@@ -156,7 +160,8 @@ const districts = `<svg class="map" viewBox="0 0 640 640" role="img" aria-label=
 
 const emirate = head('The Emirate', 'Two centuries,<br>eleven Emirs', 'Ilorin sits where the savannah meets the forest and the north meets the south. Its history is one of alliance, war, scholarship and trade.')
   + `<section class="pad">${photo('palace', { cls: 'r219', sizes: '94vw' })}
-<ul class="jump">${[['history', 'History'], ['districts', 'What it comprises'], ['rulers', 'The eleven Emirs'], ['wards', 'The four wards'], ['scholars', 'The scholars'], ['stakeholders', 'Who has a say'], ['associations', 'Associations']].map(([h, t]) => `<li><a class="link" href="#${h}">${t}</a></li>`).join('')}</ul></section>
+<ul class="jump">${[['history', 'History'], ['districts', 'What it comprises'], ['rulers', 'The eleven Emirs'], ['wards', 'The four wards'], ['scholars', 'The scholars'], ['stakeholders', 'Who has a say'], ['associations', 'Associations']].map(([h, t]) => `<li><a class="link" href="#${h}">${t}</a></li>`).join('')}</ul>
+<p><a class="btn" href="tour.html">Walk round the palace in 3D</a></p></section>
 <section class="band ink" id="history"><div class="split split--57"><div class="stick"><h2 class="display h-ch">History</h2><p class="prose">A stone, a scholar and a warlord.</p></div><ol>${C.HISTORY.map(event('history')).join('')}</ol></div></section>
 <section class="band" id="districts"><div class="split"><div><h2 class="display h-lg">One town,<br>ten districts</h2><div class="prose"><p>The constitution of the descendants’ union names Ilorin town and ten districts. Today they fall within five local governments: ${C.LGAS.slice(0, -1).join(', ')} and ${C.LGAS.at(-1)}.</p><p>The diagram shows names only, not borders. Some people in Moro have contested the emirate’s claim there, and the council and Afon community leaders have answered in its favour.</p></div>${mustCite(['iedC', 'iedU', 'ti24', 'mo17', 'asa20'], 'districts')}${shot('district-map', { cls: 'map-photo', sizes: '(min-width:768px) 22vw, 60vw' })}</div>${districts}</div>
 <div id="daudu" class="gap"><h2 class="display h-md">The district heads</h2><p class="prose">Each is called Daudu. These are the names the Durbar committee listed about 2022, with the changes we found since. Others may have changed too.</p>${rows(C.DAUDU.map(([d, n, x, s = ['durC']]) => li(d, n, x, s, d)).join(''), 'table--off')}</div></section>
@@ -208,6 +213,19 @@ const media = head('Pictures', 'The Emir on<br>film and in pictures', `${ofEmir}
 <section class="band" id="pictures"><h2 class="display h-xl">Pictures</h2><div class="filter" role="group" aria-label="Show" hidden><button type="button" aria-pressed="true" data-show="">All</button>${FILTERS.map(([k, t]) => `<button type="button" aria-pressed="false" data-show="${k}">${t}</button>`).join('')}<span class="mist" role="status" data-count-shown></span></div>
 <div class="masonry">${gallery.map(k => `<div data-group="${credits[k].group ?? 'city'}">${photo(k, { sizes: '(min-width:1100px) 32vw, (min-width:700px) 48vw, 92vw' })}<p class="under small">${esc(look(k)[0])} <span class="mist">${esc(credits[k].artist)}</span></p></div>`).join('')}</div></section>`;
 
+// The 3D model starts in site.js. Without it, or without JavaScript, the walk in pictures below carries the whole tour.
+const views = Object.fromEntries(STOPS.map(([id, , , , , view, indoors]) => [id, { view, indoors: !!indoors }]));
+const tour = `<section class="tour ink" data-tour='${JSON.stringify(views)}' aria-label="The palace and mosque in 3D">
+<div class="tour__stage"><img class="tour__still" src="media/tour-still.webp" width="1600" height="900" alt=""><div class="tour__model" aria-hidden="true"></div></div>
+<div class="tour__title"><h1 class="display">The palace tour</h1></div>
+<div class="tour__tools" hidden><button type="button" data-tour-turn="1" aria-label="Turn left">←</button><button type="button" data-tour-turn="-1" aria-label="Turn right">→</button><button type="button" data-tour-zoom=".75" aria-label="Move closer">+</button><button type="button" data-tour-zoom="1.33" aria-label="Move back">−</button></div>
+<div class="tour__panel" aria-live="polite">${STOPS.map(([id, place, title, text, pic], i) => `<article data-stop="${id}"${i ? ' hidden' : ''}><p class="mist small">${place === 'Both' ? 'Palace and mosque' : place}, stop ${i + 1} of ${STOPS.length}</p><h2 class="display">${esc(title)}</h2><p>${esc(text)}</p>${credit(pic)}</article>`).join('')}
+<div class="tour__go" hidden><button type="button" class="tour__step" data-tour-step="-1">Back</button><button type="button" class="tour__step tour__next" data-tour-step="1">Next</button><button type="button" class="link" data-tour-photo aria-pressed="false">See the photograph</button></div></div>
+<div class="tour__photos" aria-hidden="true">${STOPS.map(([id, , , , pic]) => { const c = credits[pic]; return `<img data-for="${id}" data-src="media/photos/${pic}-${c.widths.find(w => w >= 1400) ?? c.widths.at(-1)}.webp" alt="" style="object-position:${look(pic)[3]}">`; }).join('')}</div></section>
+<section class="pad tour__note"><p class="prose">Drag to look round. This model was shaped by eye from photographs, so sizes and positions are approximate. The indoor stops show real photographs.</p></section>
+${['Palace', 'Mosque'].map((p, n) => `<section class="band${n ? ' ink' : ''}"><h2 class="display h-xl">The ${p.toLowerCase()}<br>in pictures</h2><ol class="walk">${STOPS.filter(s => s[1] === p).map(([, , title, text, pic]) => `<li>${photo(pic, { cls: 'r32', sizes: '(min-width:1100px) 32vw, (min-width:768px) 46vw, 92vw' })}<h3 class="display">${esc(title)}</h3><p>${esc(text)}</p>${credit(pic)}${pic === 'tour-library' ? mustCite(['lib'], title) : ''}</li>`).join('')}</ol></section>`).join('\n')}
+<section class="band"><h2 class="display h-lg">Walk it on film</h2><div class="films films--3">${['palace', 'walls', 'mosquefilm'].map(k => film(k)).join('')}</div></section>`;
+
 const voices = head('Voices', 'Said of him,<br>and by him', 'What others have said about the Emir, and what he has said in public. Most of it is summarised; follow the link for the full words.')
   + `<section class="pad" id="watch"><h2 class="display h-lg">Hear him speak</h2><div class="films films--3">${['interview', 'interview2', 'nation'].map(k => film(k)).join('')}</div></section>
 <section class="band ink"><h2 class="display h-lg">Tributes</h2>${strip('tributes')}<ol class="tributes">${C.TRIBUTES.map(tribute).join('')}</ol></section>
@@ -224,12 +242,18 @@ const sources = head('Sources', 'How we<br>know', 'This is an independent websit
 
 rmSync(out, { recursive: true, force: true }); mkdirSync(out, { recursive: true });
 cpSync(new URL('./public/', import.meta.url), out, { recursive: true });
+if (MUSTOPHA) {
+  cpSync(new URL('mustopha.otf', hidden), new URL('fonts/mustopha.otf', out));
+  cpSync(new URL('share.jpg', hidden), new URL('media/share.jpg', out));
+  appendFileSync(new URL('css/site.css', out), readFileSync(new URL('./src/mustopha.css', import.meta.url)));
+}
 const pages = {
   index: page('index', SITE, `${LINE} The life and reign of Ibrahim Sulu-Gambari, eleventh Emir of Ilorin.`, index, { dark: false }),
   story: page('story', 'Story', 'The life of Ibrahim Sulu-Gambari in seven chapters, from 1940 to today.', story),
   reign: page('reign', 'The reign', 'The reign of Ibrahim Sulu-Gambari year by year, from his coronation in 1995 to today, and what he has achieved.', reignPage),
   visits: page('visits', 'Visits', 'Presidents, governors and guests who met the Emir of Ilorin, and the places he opened.', visits),
   emirate: page('emirate', 'The Emirate', 'The history of the Ilorin Emirate, its districts, Emirs, scholars and associations.', emirate),
+  tour: page('tour', 'Palace tour', 'Walk round the Emir’s palace and Ilorin Central Mosque in 3D, with a photograph at every stop.', tour),
   chiefs: page('chiefs', 'Chiefs and titles', 'The Ilorin Emirate Council, the four Baloguns and their lines, and the titles given in this reign.', chiefs),
   offices: page('offices', 'Offices and honours', 'The offices held by Ibrahim Sulu-Gambari in law, learning and the palace.', offices),
   media: page('media', 'Films and pictures', 'Films and pictures of the Emir of Ilorin, his chiefs, his city and the Durbar.', media),
@@ -240,4 +264,4 @@ const pages = {
 for (const [list, entries] of Object.entries(FILM_BESIDE)) for (const title of Object.keys(entries)) if (!placed.has('film' + list + title)) throw new Error(`No ${list} entry called "${title}" for its film`);
 for (const [list, entries] of Object.entries(BESIDE)) for (const title of Object.keys(entries)) if (!placed.has(list + title)) throw new Error(`No ${list} entry called "${title}" for its picture`);
 for (const [f, html] of Object.entries(pages)) writeFileSync(new URL(`${f}.html`, out), html);
-console.log(`Built ${Object.keys(pages).length} pages into dist/`);
+console.log(`Built ${Object.keys(pages).length} pages into dist/ with ${MUSTOPHA ? 'Mustopha' : 'Oswald'} headlines`);

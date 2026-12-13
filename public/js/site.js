@@ -80,6 +80,52 @@ if (!calm && !navigator.connection?.saveData) {
   $$('[data-live]').forEach(f => near.observe(f));
 }
 
+// Palace tour: buttons and photographs here, the model itself in palace3d.js
+const tour = $('[data-tour]');
+if (tour) {
+  const stops = JSON.parse(tour.dataset.tour), ids = Object.keys(stops);
+  const photos = $('.tour__photos', tour), button = $('[data-tour-photo]', tour), arrive = { timer: 0 };
+  let at = 0, model = null;
+  const showPhoto = on => {
+    const img = $(`[data-for=${ids[at]}]`, photos);
+    if (on && !img.src) img.src = img.dataset.src;
+    $$('img', photos).forEach(i => i.classList.toggle('on', on && i === img));
+    tour.classList.toggle('is-photo', on);
+    button.setAttribute('aria-pressed', on);
+    button.textContent = on && model ? 'Back to the model' : 'See the photograph';
+    button.hidden = !model;
+  };
+  const visit = (n, still) => {
+    at = (n + ids.length) % ids.length;
+    const { view, indoors } = stops[ids[at]];
+    $$('[data-stop]', tour).forEach(a => { a.hidden = a.dataset.stop !== ids[at]; });
+    tour.classList.toggle('is-moved', at > 0);
+    clearTimeout(arrive.timer);
+    showPhoto(!model && at > 0);
+    if (!model) return;
+    model.go(view, { still, drifting: at === 0 });
+    const next = $(`[data-for=${ids[(at + 1) % ids.length]}]`, photos);
+    if (!next.src) next.src = next.dataset.src;
+    if (indoors) arrive.timer = setTimeout(() => showPhoto(true), calm ? 0 : 1500);
+  };
+  $('.tour__go', tour).hidden = false;
+  tour.addEventListener('click', e => {
+    const d = e.target.closest('button')?.dataset;
+    if (!d) return;
+    if (d.tourStep) visit(at + Number(d.tourStep));
+    if (d.tourTurn) model.turn(d.tourTurn * Math.PI / 10);
+    if (d.tourZoom) model.zoom(Number(d.tourZoom));
+    if ('tourPhoto' in d) { clearTimeout(arrive.timer); showPhoto(button.getAttribute('aria-pressed') !== 'true'); }
+  });
+  showPhoto(false);
+  import('./palace3d.js').then(({ start }) => {
+    model = start($('.tour__model', tour), { calm, onTouch: () => tour.classList.add('is-moved') });
+    tour.classList.add('is-live');
+    $('.tour__tools', tour).hidden = false;
+    visit(at, true);
+  }).catch(() => { /* No WebGL: the still and the photographs remain */ });
+}
+
 // Picture filter
 const filter = $('.filter');
 if (filter) {

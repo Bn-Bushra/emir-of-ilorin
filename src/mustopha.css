@@ -1,0 +1,7 @@
+/* Added after site.css only where private/mustopha.otf exists. The font needs a licence before it can be published.
+   Its lowercase is small, so size-adjust brings it level with the layout. */
+@font-face{font-family:Mustopha;src:url(../fonts/mustopha.otf) format("opentype");font-display:swap;size-adjust:150%}
+:root{--disp:Mustopha,"Instrument Sans","Snell Roundhand",cursive}
+.display{font-weight:400;font-synthesis:none;text-transform:none;letter-spacing:0;line-height:1.3;word-spacing:-.08em}.numeral{font-weight:400}
+.hero h1{font-size:24vw;line-height:1.15}.bar__home .display{font-size:1.5rem}.tour__title h1{font-size:11vw}
+@media(min-width:768px){.hero h1{font-size:min(15.5vw,26svh)}.tour__title h1{font-size:min(6vw,13svh)}}

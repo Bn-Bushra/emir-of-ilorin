@@ -1949,5 +1949,192 @@
   "group": "city",
   "caption": "Four drums for the four Baloguns",
   "alt": "Four white and green royal drums standing in a round enclosure"
+ },
+ "tour-front": {
+  "w": 4985,
+  "h": 3323,
+  "widths": [
+   700,
+   1400,
+   2000
+  ],
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "artist": "Akintundedaniel",
+  "date": "2025-03-15",
+  "source": "https://commons.wikimedia.org/wiki/File:Emir%27s_Palace,_Ilorin_004.jpg",
+  "group": "city",
+  "caption": "The palace gate, with gold Arabic lettering",
+  "alt": "White gatehouse of the palace with green-trimmed arches, battlements and gold Arabic lettering over the entrance"
+ },
+ "tour-hall": {
+  "w": 4939,
+  "h": 3293,
+  "widths": [
+   700,
+   1400,
+   2000
+  ],
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "artist": "Akintundedaniel",
+  "date": "2025-03-15",
+  "source": "https://commons.wikimedia.org/wiki/File:Emir%27s_Palace,_Ilorin_076.jpg",
+  "group": "city",
+  "caption": "Shehu Abdulkadir Hall",
+  "alt": "White hall front with scalloped eaves, Arabic lettering and the name Shehu Abdulkadir Hall"
+ },
+ "tour-throne": {
+  "w": 5184,
+  "h": 3456,
+  "widths": [
+   700,
+   1400,
+   2000
+  ],
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "artist": "Akintundedaniel",
+  "date": "2025-03-15",
+  "source": "https://commons.wikimedia.org/wiki/File:Emir%27s_Palace,_Ilorin_107.jpg",
+  "group": "city",
+  "caption": "Carved chairs before a painted arch",
+  "alt": "Man in blue walking past carved chairs and a painted pink and gold arch inside the palace"
+ },
+ "tour-chandelier": {
+  "w": 5184,
+  "h": 3456,
+  "widths": [
+   700,
+   1400,
+   2000
+  ],
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "artist": "Akintundedaniel",
+  "date": "2025-03-15",
+  "source": "https://commons.wikimedia.org/wiki/File:Emir%27s_Palace,_Ilorin_128.jpg",
+  "group": "city",
+  "caption": "A chandelier in the palace",
+  "alt": "Large tiered crystal chandelier under a yellow ceiling edged in red"
+ },
+ "tour-stable": {
+  "w": 5184,
+  "h": 3456,
+  "widths": [
+   700,
+   1400,
+   2000
+  ],
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "artist": "Akintundedaniel",
+  "date": "2025-03-15",
+  "source": "https://commons.wikimedia.org/wiki/File:Emir%27s_Palace,_Ilorin_136.jpg",
+  "group": "city",
+  "caption": "In the palace stables",
+  "alt": "Brown horse standing in a block-walled stable"
+ },
+ "tour-gate": {
+  "w": 5184,
+  "h": 3456,
+  "widths": [
+   700,
+   1400,
+   2000
+  ],
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "artist": "Akintundedaniel",
+  "date": "2025-03-15",
+  "source": "https://commons.wikimedia.org/wiki/File:Emir%27s_Palace,_Ilorin_006.jpg",
+  "group": "city",
+  "caption": "Sheikh Alimi Gate, Gate 1 of the mosque",
+  "alt": "Mosque gate with a gold dome, striped red and white arch and the name Sheikh Alimi Gate"
+ },
+ "tour-court": {
+  "w": 5184,
+  "h": 3456,
+  "widths": [
+   700,
+   1400,
+   2000
+  ],
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "artist": "Akintundedaniel",
+  "date": "2025-03-15",
+  "source": "https://commons.wikimedia.org/wiki/File:Emir%27s_Palace,_Ilorin_023.jpg",
+  "group": "city",
+  "caption": "The mosque court",
+  "alt": "Gold dome and minarets of Ilorin Central Mosque above palms and hedges"
+ },
+ "tour-arcade": {
+  "w": 4032,
+  "h": 3024,
+  "widths": [
+   700,
+   1400,
+   2000
+  ],
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "artist": "Adunni12",
+  "date": "2025-03-15",
+  "source": "https://commons.wikimedia.org/wiki/File:East_side_of_the_Ilorin_mosque.jpg",
+  "group": "city",
+  "caption": "The east side of the mosque",
+  "alt": "Arcade of red and white striped arches with small sago palms in square beds"
+ },
+ "tour-door": {
+  "w": 4449,
+  "h": 3290,
+  "widths": [
+   700,
+   1400,
+   2000
+  ],
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "artist": "Akintundedaniel",
+  "date": "2025-03-15",
+  "source": "https://commons.wikimedia.org/wiki/File:Emir%27s_Palace,_Ilorin_040.jpg",
+  "group": "city",
+  "caption": "A carved door at the mosque",
+  "alt": "Dark wooden double door carved with stars, under a panel of gold Arabic lettering"
+ },
+ "tour-lantern": {
+  "w": 5184,
+  "h": 3456,
+  "widths": [
+   700,
+   1400,
+   2000
+  ],
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "artist": "Akintundedaniel",
+  "date": "2025-03-15",
+  "source": "https://commons.wikimedia.org/wiki/File:Emir%27s_Palace,_Ilorin_010.jpg",
+  "group": "city",
+  "caption": "A pierced brass lantern",
+  "alt": "Ornate pierced brass lantern hanging from a ceiling painted with leaf patterns"
+ },
+ "tour-library": {
+  "w": 1920,
+  "h": 1475,
+  "widths": [
+   700,
+   1400,
+   1920
+  ],
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "artist": "Akintundedaniel",
+  "date": "2025-03-15",
+  "source": "https://commons.wikimedia.org/wiki/File:Emir%27s_Palace,_Ilorin_030.jpg",
+  "group": "city",
+  "caption": "In the mosque library",
+  "alt": "Blue panel of white and gold Arabic lettering above bookshelves in the mosque library"
  }
 }

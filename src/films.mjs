@@ -16,6 +16,8 @@ export const FILMS = {
   cinematic: ['a-rlvfSKQ7U', 'The 2024 Durbar on film', 'Teepixel Media', '2024-06-21', '1:40', 'A short film by a maker from Ilorin.'],
   docuseries: ['tB48bu29l1w', 'Ilorin Emirate Durbar, season one', 'Ilorin Emirate Durbar Docu-Series', '2025-11-08', '44:25', 'A documentary on the festival’s history and people.'],
   palace: ['uCMjKG0SuhM', 'The palace from the air', 'AarengaTV', '2020-10-03', '2:00', 'A drone flies over the Emir’s palace.'],
+  walls: ['_X8HnBDya6Q', 'Inside royal walls', 'Lekan Deen', '2025-05-20', '3:03', 'A visitor walks through the palace with a phone.'],
+  mosquefilm: ['A94UHMs7dMA', 'The Central Mosque, its design and meaning', 'TVC News Nigeria', '2022-07-25', '3:47', 'A report on the building, its library and the people who pray there.'],
 };
 // The film beside an entry, by the entry's title
 export const FILM_BESIDE = {
