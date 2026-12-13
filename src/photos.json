@@ -1,0 +1,1409 @@
+{
+ "carriage": {
+  "w": 3840,
+  "h": 2880,
+  "widths": [
+   700,
+   1400,
+   2100
+  ],
+  "artist": "Fortsolace",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Emir%27s_horse_carriage_during_ilorin_durbar_festival.jpg",
+  "desc": "This is an image with the theme \"Rites and Rituals\" from:",
+  "date": "2025-06-08 10:42:30"
+ },
+ "horseman": {
+  "w": 3840,
+  "h": 3119,
+  "widths": [
+   700,
+   1400,
+   2100
+  ],
+  "artist": "Fortsolace",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:The_emir%27s_horseman_during_ilorin_durbar_festival.jpg",
+  "desc": "This is an image with the theme \"Rites and Rituals\" from:",
+  "date": "2025-06-08 10:11:07"
+ },
+ "riders": {
+  "w": 3840,
+  "h": 2880,
+  "widths": [
+   700,
+   1400,
+   2100
+  ],
+  "artist": "Fortsolace",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Horsemen_at_ilorin_Durbar_festival.jpg",
+  "desc": "This is an image with the theme \"Rites and Rituals\" from:",
+  "date": "2025-06-08 09:21:02"
+ },
+ "guards": {
+  "w": 3840,
+  "h": 3436,
+  "widths": [
+   700,
+   1400,
+   2100
+  ],
+  "artist": "Fortsolace",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Old_palace_guards_during_ilorin_durbar_festival.jpg",
+  "desc": "This is an image with the theme \"Rites and Rituals\" from:",
+  "date": "2025-06-08 10:51:33"
+ },
+ "greeting": {
+  "w": 2848,
+  "h": 4288,
+  "widths": [
+   700,
+   1400,
+   2100
+  ],
+  "artist": "Braimah Abdulrasak",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Greeting_to_the_king.jpg",
+  "desc": "a Durban horse rider in ilorin",
+  "date": "2019-08-12 02:58:10"
+ },
+ "drum": {
+  "w": 3840,
+  "h": 2880,
+  "widths": [
+   700,
+   1400,
+   2100
+  ],
+  "artist": "Fortsolace",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Drummers_group_during_ilorin_durbar_festival.jpg",
+  "desc": "This is an image with the theme \"Rites and Rituals\" from:",
+  "date": "2025-06-08 11:08:12"
+ },
+ "durbar-street": {
+  "w": 1080,
+  "h": 1805,
+  "widths": [
+   700,
+   1080
+  ],
+  "artist": "Damgeo lambert",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ilorin_Emirate_Durbar.jpg",
+  "desc": "Held annually where over 500 horses come to pay homage to the king, the emir of Ilorin.",
+  "date": "2025-06-15"
+ },
+ "sword": {
+  "w": 3840,
+  "h": 2880,
+  "widths": [
+   700,
+   1400,
+   2100
+  ],
+  "artist": "Fortsolace",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Man_holding_on_to_sword_on_his_horse_during_ilorin_durbar_festival.jpg",
+  "desc": "This is an image with the theme \"Rites and Rituals\" from:",
+  "date": "2025-06-08 09:42:10"
+ },
+ "aerial": {
+  "w": 1080,
+  "h": 1108,
+  "widths": [
+   700,
+   1080
+  ],
+  "artist": "Damgeo lambert",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Ilorin_Central_Mosque_and_the_Emir%27s_palace.jpg",
+  "desc": "This beautiful palace and the mosque houses the horsemen for Durbar every June annually.",
+  "date": "2025-06-09"
+ },
+ "palace": {
+  "w": 1000,
+  "h": 667,
+  "widths": [
+   700,
+   1000
+  ],
+  "artist": "Eukoha",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Emir_of_Ilorin_Palace.jpg",
+  "desc": "Emir of Ilorin Palace.",
+  "date": "2019-09-26 10:12:51"
+ },
+ "mosque": {
+  "w": 2521,
+  "h": 3406,
+  "widths": [
+   700,
+   1400,
+   2100
+  ],
+  "artist": "Mr Nox",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ilorin_Central_Mosque.jpg",
+  "desc": "",
+  "date": "2021-04-11 11:35:51"
+ },
+ "seat": {
+  "w": 3840,
+  "h": 2880,
+  "widths": [
+   700,
+   1400,
+   2100
+  ],
+  "artist": "Albakry028",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ilorin_Emirate_Royal_Seat_(Covered_in_the_absence_of_the_emir).jpg",
+  "desc": "Ilorin Emirate Emir Seat",
+  "date": "2025-11-29 12:06:27"
+ },
+ "kakaki": {
+  "w": 3120,
+  "h": 4160,
+  "widths": [
+   700,
+   1400,
+   2100
+  ],
+  "artist": "Faridat Oniye",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Kakaaki_a_Trumpet.jpg",
+  "desc": "Kakaaki a metal trumpet used in the Ilorin Emirate. It is often blown to signal the beginning and end of important occasions.",
+  "date": "2025-11-29 11:54:33"
+ },
+ "tambari": {
+  "w": 2929,
+  "h": 3355,
+  "widths": [
+   700,
+   1400,
+   2100
+  ],
+  "artist": "Albakry028",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tambari_Drum_of_the_Ilorin_Emirate.jpg",
+  "desc": "Tambari Drum of the Ilorin Emirate",
+  "date": "2025-11-29 11:52:44"
+ },
+ "gate": {
+  "w": 3840,
+  "h": 2619,
+  "widths": [
+   700,
+   1400,
+   2100
+  ],
+  "artist": "Taofeeq Abdulkareem",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sheikh_Sulu_Gambari_Gate_at_Ilorin_Central_Mosque_01.jpg",
+  "desc": "Sheikh Sulu Gambari Gate at Ilorin Central Mosque",
+  "date": "2025-11-29 11:32:47"
+ },
+ "market": {
+  "w": 2388,
+  "h": 1624,
+  "widths": [
+   700,
+   1400,
+   2100
+  ],
+  "artist": "Turner, Lorenzo Dow, 1890-1972",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Ilorin_marketplace_with_town_well_in_front_of_a_gate_to_the_Emir%27s_palace.png",
+  "desc": "Ilorin marketplace with town well in front of a gate to the Emir's palace",
+  "date": "1951"
+ },
+ "abdulkadir": {
+  "w": 2508,
+  "h": 3755,
+  "widths": [
+   700,
+   1400,
+   2100
+  ],
+  "artist": "E.H. Duckworth",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Abdulkadir,_8th_Emir_of_Ilorin.png",
+  "desc": "Abdulkadir, 8th Emir of Ilorin",
+  "date": "1930-1959"
+ },
+ "trumpet": {
+  "w": 3840,
+  "h": 2880,
+  "widths": [
+   700,
+   1400,
+   2100
+  ],
+  "artist": "Fortsolace",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:A_trumpet_blower_on_a_moving_vehicle_during_March_to_race_course_for_ilorin_Durbar.jpg",
+  "desc": "This is an image with the theme \"Rites and Rituals\" from:",
+  "date": "2025-06-08 11:01:20"
+ },
+ "young-guards": {
+  "w": 3840,
+  "h": 2880,
+  "widths": [
+   700,
+   1400,
+   2100
+  ],
+  "artist": "Fortsolace",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Young_palace_guards_dressing_up_for_ilorin_Durbar_parade.jpg",
+  "desc": "This is an image with the theme \"Rites and Rituals\" from:",
+  "date": "2025-06-08 09:11:37"
+ },
+ "emir-01": {
+  "w": 1920,
+  "h": 2560,
+  "widths": [
+   700,
+   1400,
+   1920
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Royal News",
+  "date": "2021-05-14",
+  "source": "https://royalnews.com.ng/4-most-amazing-pictures-of-emir-of-ilorin/",
+  "group": "portrait",
+  "caption": "As a barrister, 1967",
+  "alt": "Black and white portrait of the young Ibrahim Sulu-Gambari in a barrister's wig and gown"
+ },
+ "emir-02": {
+  "w": 1889,
+  "h": 2560,
+  "widths": [
+   700,
+   1400,
+   1889
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Royal News",
+  "date": "2021-05-14",
+  "source": "https://royalnews.com.ng/4-most-amazing-pictures-of-emir-of-ilorin/",
+  "group": "portrait",
+  "caption": "As a graduate, 1966",
+  "alt": "Black and white portrait of the young Ibrahim Sulu-Gambari in a graduate's cap and gown"
+ },
+ "emir-03": {
+  "w": 1920,
+  "h": 2560,
+  "widths": [
+   700,
+   1400,
+   1920
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Royal News",
+  "date": "2021-05-14",
+  "source": "https://royalnews.com.ng/4-most-amazing-pictures-of-emir-of-ilorin/",
+  "group": "portrait",
+  "caption": "As a judge",
+  "alt": "Ibrahim Sulu-Gambari in a judge's full-bottomed wig and red robes"
+ },
+ "emir-04": {
+  "w": 1280,
+  "h": 1227,
+  "widths": [
+   700,
+   1280
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "@RealMallamSaliu on X",
+  "date": "2025-04-22",
+  "source": "https://x.com/RealMallamSaliu/status/1914633612017766604",
+  "group": "people",
+  "caption": "On the throne, taking the hand of Senator Saliu Mustapha, the Turaki",
+  "alt": "The Emir on a gilded throne in a blue and gold robe, holding the hand of a kneeling man"
+ },
+ "emir-05": {
+  "w": 2048,
+  "h": 1292,
+  "widths": [
+   700,
+   1400,
+   2000
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "@RealAARahman on X",
+  "date": "2024-11-11",
+  "source": "https://x.com/RealAARahman/status/1856057194761928916",
+  "group": "people",
+  "caption": "Governor AbdulRazaq at the palace on the 29th anniversary",
+  "alt": "The Governor of Kwara State bows to the Emir, who sits on his throne in turquoise"
+ },
+ "emir-06": {
+  "w": 528,
+  "h": 581,
+  "widths": [
+   528
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Royal News",
+  "date": "2026-10-01",
+  "source": "https://royalnews.com.ng/ilorin-emir-urges-nigerians-to-uphold-unity-at-66/",
+  "group": "portrait",
+  "caption": "With his silver staff",
+  "alt": "The Emir speaks into a microphone, holding a silver staff and wearing yellow brocade"
+ },
+ "emir-07": {
+  "w": 572,
+  "h": 536,
+  "widths": [
+   572
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Voice of Nigeria",
+  "date": "2026-11-12",
+  "source": "https://von.gov.ng/president-tinubu-hails-emir-of-ilorins-31-year-peaceful-reign/",
+  "group": "portrait",
+  "caption": "A raised hand",
+  "alt": "The Emir in a white turban raises his right hand"
+ },
+ "emir-08": {
+  "w": 525,
+  "h": 406,
+  "widths": [
+   525
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Leadership",
+  "date": "2026-04-23",
+  "source": "https://leadership.ng/abdulrazaq-rejoices-with-emir-of-ilorin86/",
+  "group": "portrait",
+  "caption": "Published for his 86th birthday",
+  "alt": "Close portrait of the Emir in a white turban outdoors"
+ },
+ "emir-09": {
+  "w": 720,
+  "h": 720,
+  "widths": [
+   720
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "University of Ilorin",
+  "date": "2025-11-10",
+  "source": "https://www.unilorin.edu.ng/egbewole-greets-emir-on-30th-coronation-anniversary/",
+  "group": "portrait",
+  "caption": "Published by the University of Ilorin for his 30th anniversary",
+  "alt": "Portrait of the Emir in a turban"
+ },
+ "emir-10": {
+  "w": 508,
+  "h": 543,
+  "widths": [
+   508
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "University of Ilorin",
+  "date": "2026-11-16",
+  "source": "https://www.unilorin.edu.ng/egbewole-greets-emir-of-ilorin-on-31st-coronation-anniversary/",
+  "group": "portrait",
+  "caption": "Published by the University of Ilorin for his 31st anniversary",
+  "alt": "Portrait of the Emir in a white turban"
+ },
+ "emir-12": {
+  "w": 809,
+  "h": 1080,
+  "widths": [
+   809
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "PRNigeria",
+  "date": "2020-11-11",
+  "source": "https://prnigeria.com/2020/11/11/gov-speaker-extol-emir-ilorin-25th-anniversary/",
+  "group": "portrait",
+  "caption": "Published for his 25th anniversary",
+  "alt": "The Emir at a table, speaking into a microphone"
+ },
+ "emir-13": {
+  "w": 849,
+  "h": 600,
+  "widths": [
+   700,
+   849
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "ThisDay",
+  "date": "2026-12-02",
+  "source": "https://www.thisdaylive.com/2026/12/02/ilorin-emir-ex-minister-sagaya-alapansapa-iedpu-extol-late-ambassador-gobirs-legacies/",
+  "group": "portrait",
+  "caption": "Speaking at an event",
+  "alt": "Close view of the Emir in a white turban in front of a microphone"
+ },
+ "emir-14": {
+  "w": 678,
+  "h": 452,
+  "widths": [
+   678
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Daily Trust",
+  "date": "2024-06-14",
+  "source": "https://dailytrust.com/youre-worthy-ambassadors-emir-tells-kwara-lawmakers/",
+  "group": "portrait",
+  "caption": "Seated among red cushions",
+  "alt": "The Emir in yellow brocade, one hand resting on a leather fan"
+ },
+ "emir-16": {
+  "w": 1080,
+  "h": 720,
+  "widths": [
+   700,
+   1080
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "@bukolasaraki on X",
+  "date": "2025-04-12",
+  "source": "https://x.com/bukolasaraki/status/1911053263534690381",
+  "group": "people",
+  "caption": "Former Governor Bukola Saraki at the palace, April 2025",
+  "alt": "Bukola Saraki with the Emir at the palace"
+ },
+ "emir-17": {
+  "w": 2048,
+  "h": 1366,
+  "widths": [
+   700,
+   1400,
+   2000
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "@bukolasaraki on X",
+  "date": "2025-04-22",
+  "source": "https://x.com/bukolasaraki/status/1914581551163101651",
+  "group": "people",
+  "caption": "With Bukola Saraki, posted for his 85th birthday",
+  "alt": "The Emir and Bukola Saraki together"
+ },
+ "emir-18": {
+  "w": 2048,
+  "h": 1366,
+  "widths": [
+   700,
+   1400,
+   2000
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "@bukolasaraki on X",
+  "date": "2025-11-11",
+  "source": "https://x.com/bukolasaraki/status/1988138308501643422",
+  "group": "people",
+  "caption": "With Bukola Saraki, posted for his 30th anniversary",
+  "alt": "The Emir and Bukola Saraki together"
+ },
+ "emir-19": {
+  "w": 551,
+  "h": 729,
+  "widths": [
+   551
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "University of Ilorin",
+  "date": "2025-12-01",
+  "source": "https://www.unilorin.edu.ng/50th-anniversary-emir-of-ilorin-praises-unilorins-quiet-achievements/",
+  "group": "people",
+  "caption": "The University of Ilorin at 50",
+  "alt": "The Emir with a gift marking the university's fiftieth anniversary"
+ },
+ "emir-20": {
+  "w": 1600,
+  "h": 1432,
+  "widths": [
+   700,
+   1600
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "PRNigeria",
+  "date": "2026-09-08",
+  "source": "https://prnigeria.com/2026/09/08/emir-ilorin-hails-fellows/",
+  "group": "people",
+  "caption": "Receiving a book from a PRNigeria visitor",
+  "alt": "The Emir receives a book from a visitor at the palace"
+ },
+ "emir-21": {
+  "w": 696,
+  "h": 403,
+  "widths": [
+   696
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "PRNigeria",
+  "date": "2026-09-08",
+  "source": "https://prnigeria.com/2026/09/08/emir-ilorin-hails-fellows/",
+  "group": "people",
+  "caption": "With the PRNigeria fellows",
+  "alt": "The Emir seated with a group of young journalists"
+ },
+ "emir-22": {
+  "w": 1080,
+  "h": 810,
+  "widths": [
+   700,
+   1080
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "PRNigeria",
+  "date": "2018-04-09",
+  "source": "https://prnigeria.com/2018/04/09/2019-emirs-banker-kwara-race/",
+  "group": "people",
+  "caption": "On a visit to a banker's home, 2018",
+  "alt": "The Emir on a cream sofa with his hosts seated beside him"
+ },
+ "emir-23": {
+  "w": 2256,
+  "h": 1500,
+  "widths": [
+   700,
+   1400,
+   2000
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Daily Trust",
+  "date": "2024-08-29",
+  "source": "https://dailytrust.com/emir-names-kwara-gov-sardaunan-ilorin/",
+  "group": "people",
+  "caption": "With Governor AbdulRazaq, published when he was named Sardauna",
+  "alt": "The Governor bends to take the Emir's hands at the palace"
+ },
+ "emir-24": {
+  "w": 706,
+  "h": 392,
+  "widths": [
+   706
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Leadership",
+  "date": "2025-11-27",
+  "source": "https://leadership.ng/emir-wants-university-of-ilorin-renamed-after-sheikh-alimi-varsity-inaugurates-space-research-centre/",
+  "group": "people",
+  "caption": "The University of Ilorin delegation at the palace",
+  "alt": "A large delegation sits before the Emir in the palace reception room"
+ },
+ "emir-25": {
+  "w": 855,
+  "h": 595,
+  "widths": [
+   700,
+   855
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Leadership",
+  "date": "2025-11-12",
+  "source": "https://leadership.ng/30th-anniversary-abdulrazaq-celebrates-emir-of-ilorins-peaceful-reign/",
+  "group": "people",
+  "caption": "With Governor AbdulRazaq, published for the 30th anniversary",
+  "alt": "The Governor greets the Emir with a raised fist"
+ },
+ "emir-26": {
+  "w": 672,
+  "h": 437,
+  "widths": [
+   672
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Leadership",
+  "date": "2026-09-22",
+  "source": "https://leadership.ng/abdulrazaq-family-associates-thank-emir-over-sardauna-title/",
+  "group": "people",
+  "caption": "The AbdulRazaq family says thank you for the Sardauna title",
+  "alt": "Members of the AbdulRazaq family with the Emir at the palace"
+ },
+ "emir-28": {
+  "w": 864,
+  "h": 613,
+  "widths": [
+   700,
+   864
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Leadership",
+  "date": "2026-07-09",
+  "source": "https://leadership.ng/my-blessings-are-with-candidates-backed-by-gov-abdulrazaq-says-emir-of-ilorin/",
+  "group": "people",
+  "caption": "At the palace with a visitor, July 2026",
+  "alt": "The Emir in blue and gold with a smiling visitor seated beside him"
+ },
+ "emir-29": {
+  "w": 859,
+  "h": 583,
+  "widths": [
+   700,
+   859
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Leadership",
+  "date": "2025-09-03",
+  "source": "https://leadership.ng/emir-of-ilorin-tasks-aat-varsity-on-innovation/",
+  "group": "people",
+  "caption": "Visitors from AAT University",
+  "alt": "Visitors present a framed certificate to the Emir"
+ },
+ "emir-30": {
+  "w": 933,
+  "h": 700,
+  "widths": [
+   700,
+   933
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Leadership",
+  "date": "2025-09-11",
+  "source": "https://leadership.ng/at-special-prayer-ilorin-emir-islamic-scholars-hail-abdulrazaqs-strides-at-making-kwara-safe/",
+  "group": "faith",
+  "caption": "Special prayers at the palace",
+  "alt": "Scholars and chiefs fill the palace hall, the Emir seated at the far end"
+ },
+ "emir-31": {
+  "w": 678,
+  "h": 452,
+  "widths": [
+   678
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Royal News",
+  "date": "2026-09-25",
+  "source": "https://royalnews.com.ng/emir-sulu-gambari-greets-turaki-of-ilorin-at-54/",
+  "group": "people",
+  "caption": "With the Turaki of Ilorin, Senator Saliu Mustapha",
+  "alt": "The Emir and the Turaki sit together, smiling"
+ },
+ "emir-32": {
+  "w": 1148,
+  "h": 504,
+  "widths": [
+   700,
+   1148
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Royal News",
+  "date": "2021-08-17",
+  "source": "https://royalnews.com.ng/emir-sulu-gambari-receives-2021-annual-durbar-report/",
+  "group": "people",
+  "caption": "Receiving the 2021 Durbar report",
+  "alt": "The Emir receives a report from the Durbar committee"
+ },
+ "emir-33": {
+  "w": 780,
+  "h": 1040,
+  "widths": [
+   780
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Royal News",
+  "date": "2021-06-21",
+  "source": "https://royalnews.com.ng/just-in-emir-of-ilorin-prays-for-new-olupo-ajasse-ipo/",
+  "group": "people",
+  "caption": "Praying for the new Olupo of Ajasse-Ipo",
+  "alt": "The Emir with the new Olupo of Ajasse-Ipo"
+ },
+ "emir-34": {
+  "w": 780,
+  "h": 1040,
+  "widths": [
+   780
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Royal News",
+  "date": "2021-06-21",
+  "source": "https://royalnews.com.ng/just-in-emir-of-ilorin-prays-for-new-olupo-ajasse-ipo/",
+  "group": "people",
+  "caption": "The Olupo of Ajasse-Ipo at the palace",
+  "alt": "The Emir and the new Olupo of Ajasse-Ipo at the palace"
+ },
+ "emir-35": {
+  "w": 1211,
+  "h": 2560,
+  "widths": [
+   700,
+   1211
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Royal News",
+  "date": "2021-05-11",
+  "source": "https://royalnews.com.ng/ramadan-fasting-continues-tomorrow-emir-of-ilorin/",
+  "group": "faith",
+  "caption": "The evening Ramadan was extended, May 2021",
+  "alt": "The Emir seated at the palace on the evening of the moon sighting"
+ },
+ "emir-36": {
+  "w": 2560,
+  "h": 1211,
+  "widths": [
+   700,
+   1400,
+   2000
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Royal News",
+  "date": "2021-05-11",
+  "source": "https://royalnews.com.ng/ramadan-fasting-continues-tomorrow-emir-of-ilorin/",
+  "group": "faith",
+  "caption": "Announcing that the fast continues, May 2021",
+  "alt": "The Emir with his council on the evening of the moon sighting"
+ },
+ "emir-38": {
+  "w": 1280,
+  "h": 853,
+  "widths": [
+   700,
+   1280
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "@justeventsonlin on X",
+  "date": "2026-07-10",
+  "source": "https://x.com/justeventsonlin/status/2075650408991604755",
+  "group": "faith",
+  "caption": "Turbaning of the 13th Chief Imam, 10 July 2026",
+  "alt": "The Emir at the turbaning of the new Chief Imam of Ilorin"
+ },
+ "emir-39": {
+  "w": 1280,
+  "h": 853,
+  "widths": [
+   700,
+   1280
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "@justeventsonlin on X",
+  "date": "2026-07-10",
+  "source": "https://x.com/justeventsonlin/status/2075650408991604755",
+  "group": "faith",
+  "caption": "The 13th Chief Imam and the Emir",
+  "alt": "The Emir with the new Chief Imam of Ilorin at the turbaning"
+ },
+ "emir-40": {
+  "w": 2560,
+  "h": 1211,
+  "widths": [
+   700,
+   1400,
+   2000
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Royal News",
+  "date": "2021-05-13",
+  "source": "https://royalnews.com.ng/emir-of-ilorin-speaks-to-muslim-faithful-at-eid-praying-ground/",
+  "group": "faith",
+  "caption": "At the Eid praying ground, May 2021",
+  "alt": "The Emir and his chiefs seated at the Eid praying ground"
+ },
+ "emir-42": {
+  "w": 1000,
+  "h": 666,
+  "widths": [
+   700,
+   1000
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "PRNigeria",
+  "date": "2025-11-11",
+  "source": "https://prnigeria.com/2025/11/11/anniversary-third-estate-hails/",
+  "group": "portrait",
+  "caption": "Published for his 30th anniversary",
+  "alt": "The Emir seated outdoors in patterned lace"
+ },
+ "emir-43": {
+  "w": 2048,
+  "h": 1654,
+  "widths": [
+   700,
+   1400,
+   2000
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "@followKWSG on X",
+  "date": "2024-06-17",
+  "source": "https://x.com/followKWSG/status/1802761218551136475",
+  "group": "people",
+  "caption": "Bareke, the Sallah homage, June 2024",
+  "alt": "The Governor speaks at a lectern while the Emir listens from his seat"
+ },
+ "emir-44": {
+  "w": 2048,
+  "h": 1592,
+  "widths": [
+   700,
+   1400,
+   2000
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "@followKWSG on X",
+  "date": "2024-06-17",
+  "source": "https://x.com/followKWSG/status/1802761218551136475",
+  "group": "people",
+  "caption": "Beside the Governor at Bareke, June 2024",
+  "alt": "The Emir and Governor AbdulRazaq sit side by side"
+ },
+ "emir-46": {
+  "w": 1032,
+  "h": 688,
+  "widths": [
+   700,
+   1032
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Voice of Nigeria",
+  "date": "2026-06-16",
+  "source": "https://von.gov.ng/emir-applauds-organisers-as-ilorin-durbar-draws-international-attention/",
+  "group": "people",
+  "caption": "Thanking the Durbar organisers, June 2026",
+  "alt": "The Emir listens to a visitor from the Durbar committee"
+ },
+ "emir-49": {
+  "w": 2560,
+  "h": 1213,
+  "widths": [
+   700,
+   1400,
+   2000
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Royal News",
+  "date": "2021-05-14",
+  "source": "https://royalnews.com.ng/what-emir-of-ilorin-said-during-sallah-homage-to-gov-abdulrazaq/",
+  "group": "people",
+  "caption": "Sallah homage at Government House, May 2021",
+  "alt": "The Emir and the Governor seated side by side in face masks"
+ },
+ "emir-50": {
+  "w": 2560,
+  "h": 1211,
+  "widths": [
+   700,
+   1400,
+   2000
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Royal News",
+  "date": "2021-05-14",
+  "source": "https://royalnews.com.ng/emir-sulu-gambari-departs-for-sallah-homage/",
+  "group": "travel",
+  "caption": "Leaving the palace for Government House, May 2021",
+  "alt": "The Emir in the back of a car, wearing a face mask"
+ },
+ "emir-53": {
+  "w": 756,
+  "h": 1008,
+  "widths": [
+   756
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Royal News",
+  "date": "2021-04-26",
+  "source": "https://royalnews.com.ng/photo-news-emir-sulu-gambari-chief-of-staff-prof-gambari-meet-in-kano-for-condolences/",
+  "group": "travel",
+  "caption": "Arriving in Kano, April 2021",
+  "alt": "The Emir in navy robes walks from a small aircraft"
+ },
+ "emir-54": {
+  "w": 756,
+  "h": 1008,
+  "widths": [
+   756
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Royal News",
+  "date": "2021-04-26",
+  "source": "https://royalnews.com.ng/photo-news-emir-sulu-gambari-chief-of-staff-prof-gambari-meet-in-kano-for-condolences/",
+  "group": "travel",
+  "caption": "On the way to Kano, April 2021",
+  "alt": "The Emir walks with a stick through an airport building"
+ },
+ "emir-55": {
+  "w": 756,
+  "h": 1008,
+  "widths": [
+   756
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Royal News",
+  "date": "2021-04-26",
+  "source": "https://royalnews.com.ng/emir-sulu-gambari-departs-ilorin-to-pay-late-princess-maryam-ado-bayero-last-respect/",
+  "group": "travel",
+  "caption": "Leaving Ilorin for Kano, April 2021",
+  "alt": "The Emir crosses the airport tarmac with his companions"
+ },
+ "emir-56": {
+  "w": 809,
+  "h": 1080,
+  "widths": [
+   809
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Royal News",
+  "date": "2021-04-26",
+  "source": "https://royalnews.com.ng/emir-sulu-gambari-departs-ilorin-to-pay-late-princess-maryam-ado-bayero-last-respect/",
+  "group": "travel",
+  "caption": "At the airport, April 2021",
+  "alt": "The Emir and his companions under a covered walkway"
+ },
+ "emir-57": {
+  "w": 756,
+  "h": 1008,
+  "widths": [
+   756
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Royal News",
+  "date": "2021-04-26",
+  "source": "https://royalnews.com.ng/photo-news-emir-sulu-gambari-chief-of-staff-prof-gambari-meet-in-kano-for-condolences/",
+  "group": "people",
+  "caption": "With Professor Ibrahim Gambari in Kano, April 2021",
+  "alt": "The Emir and Professor Ibrahim Gambari clasp hands"
+ },
+ "emir-58": {
+  "w": 756,
+  "h": 1008,
+  "widths": [
+   756
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Royal News",
+  "date": "2021-04-26",
+  "source": "https://royalnews.com.ng/photo-news-emir-sulu-gambari-chief-of-staff-prof-gambari-meet-in-kano-for-condolences/",
+  "group": "travel",
+  "caption": "In Kano to pay his respects, April 2021",
+  "alt": "The Emir stands beside a car while two men greet him"
+ },
+ "emir-59": {
+  "w": 904,
+  "h": 591,
+  "widths": [
+   700,
+   904
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Royal News",
+  "date": "2026-10-31",
+  "source": "https://royalnews.com.ng/emir-sulu-gambari-hails-sultan-saad-abubakar-on-20th-coronation-anniversary/",
+  "group": "people",
+  "caption": "With the Sultan of Sokoto",
+  "alt": "The Emir and the Sultan of Sokoto seated in a reception room"
+ },
+ "emir-60": {
+  "w": 646,
+  "h": 475,
+  "widths": [
+   646
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Royal News",
+  "date": "2021-05-29",
+  "source": "https://royalnews.com.ng/see-letter-emir-of-ilorin-greets-gov-abdulrazaq-on-2yrs-in-office/",
+  "group": "people",
+  "caption": "With Governor AbdulRazaq, published May 2021",
+  "alt": "The Governor and the Emir talk under a high arcade, both in face masks"
+ },
+ "emir-61": {
+  "w": 640,
+  "h": 480,
+  "widths": [
+   640
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Ilorin.info",
+  "date": "2014-07-20",
+  "source": "https://www.ilorin.info/fullnews.php?id=11129",
+  "group": "travel",
+  "caption": "In Morocco for an Islamic conference, July 2014",
+  "alt": "The Emir with his entourage in Morocco"
+ },
+ "emir-62": {
+  "w": 360,
+  "h": 480,
+  "widths": [
+   360
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Ilorin.info",
+  "date": "2014-07-20",
+  "source": "https://www.ilorin.info/fullnews.php?id=11129",
+  "group": "travel",
+  "caption": "Resting between sessions, Morocco, 2014",
+  "alt": "The Emir on a sofa in Morocco"
+ },
+ "emir-63": {
+  "w": 640,
+  "h": 480,
+  "widths": [
+   640
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Ilorin.info",
+  "date": "2014-07-20",
+  "source": "https://www.ilorin.info/fullnews.php?id=11129",
+  "group": "faith",
+  "caption": "At prayer in Morocco, 2014",
+  "alt": "The Emir at prayer in a Moroccan mosque"
+ },
+ "emir-64": {
+  "w": 640,
+  "h": 480,
+  "widths": [
+   640
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Ilorin.info",
+  "date": "2014-07-20",
+  "source": "https://www.ilorin.info/fullnews.php?id=11129",
+  "group": "travel",
+  "caption": "Under a Moroccan arcade, 2014",
+  "alt": "The Emir in a Moroccan arcade"
+ },
+ "emir-65": {
+  "w": 479,
+  "h": 430,
+  "widths": [
+   479
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "The Defender",
+  "date": "2023-09-14",
+  "source": "https://thedefenderngr.com/morocco-earthquake-emir-of-ilorin-sends-condolence-message-to-king-mohammed-vi/",
+  "group": "travel",
+  "caption": "Past the guard of honour at the Royal Palace, Morocco",
+  "alt": "The Emir in a blue robe walks past a Moroccan guard of honour"
+ },
+ "emir-66": {
+  "w": 1080,
+  "h": 1596,
+  "widths": [
+   700,
+   1080
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Emirate Radio",
+  "date": "2025-01-29",
+  "source": "https://www.emirateradio.ng/2025/01/29/tinubus-wife-visits-emir-sulu-gambari-seeks-royal-blessing/",
+  "group": "people",
+  "caption": "With the First Lady, Oluremi Tinubu, January 2025",
+  "alt": "The Emir, the First Lady of Nigeria and the Governor of Kwara seated on thrones"
+ },
+ "emir-67": {
+  "w": 650,
+  "h": 450,
+  "widths": [
+   650
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Nigerian Tribune",
+  "date": "2025-11-11",
+  "source": "https://tribuneonlineng.com/sulu-gambari-hailed-for-reconstructing-ilorin-mosque/",
+  "group": "portrait",
+  "caption": "Published when the Imam Gambari Mosque reopened",
+  "alt": "Portrait of the Emir"
+ },
+ "emir-68": {
+  "w": 1024,
+  "h": 961,
+  "widths": [
+   700,
+   1024
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Premium Times",
+  "date": "2024-11-27",
+  "source": "https://www.premiumtimesng.com/matchesresults/757183-on-29-years-of-emir-sulu-gambaris-impactful-reign-by-roheemat-hammed.html",
+  "group": "portrait",
+  "caption": "Published for 29 years on the throne",
+  "alt": "Portrait of the Emir"
+ },
+ "balogun-gambari": {
+  "w": 482,
+  "h": 482,
+  "widths": [
+   482
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Ilorin Emirate Durbar Committee",
+  "date": "2022",
+  "source": "https://web.archive.org/web/2024id_/https://ilorinemiratedurbar.com/wp-content/uploads/2022/11/gambari.jpg",
+  "group": "chief",
+  "caption": "Alhaji Muhammed Aliyu Adebayo, Balogun Gambari, who died in November 2026",
+  "alt": "Portrait of Alhaji Muhammed Aliyu Adebayo, Balogun Gambari, who died in November 2026"
+ },
+ "balogun-ajikobi": {
+  "w": 512,
+  "h": 512,
+  "widths": [
+   512
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Ilorin Emirate Durbar Committee",
+  "date": "2022",
+  "source": "https://web.archive.org/web/2024id_/https://ilorinemiratedurbar.com/wp-content/uploads/2022/11/BALOGUNajikobi.jpg",
+  "group": "chief",
+  "caption": "Alhaji Isiaka Yusuf, Balogun Ajikobi from 2019 until his death in 2025",
+  "alt": "Portrait of Alhaji Isiaka Yusuf, Balogun Ajikobi from 2019 until his death in 2025"
+ },
+ "balogun-alanamu": {
+  "w": 512,
+  "h": 512,
+  "widths": [
+   512
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Ilorin Emirate Durbar Committee",
+  "date": "2022",
+  "source": "https://web.archive.org/web/2024id_/https://ilorinemiratedurbar.com/wp-content/uploads/2022/11/ALANAMU.jpg",
+  "group": "chief",
+  "caption": "Dr Usman Abubakar Jos, Balogun Alanamu",
+  "alt": "Portrait of Dr Usman Abubakar Jos, Balogun Alanamu"
+ },
+ "balogun-fulani": {
+  "w": 512,
+  "h": 512,
+  "widths": [
+   512
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Ilorin Emirate Durbar Committee",
+  "date": "2022",
+  "source": "https://web.archive.org/web/2024id_/https://ilorinemiratedurbar.com/wp-content/uploads/2022/11/balogunfulani.jpg",
+  "group": "chief",
+  "caption": "Alhaji Abubakar Sidiq Atiku, Balogun Fulani",
+  "alt": "Portrait of Alhaji Abubakar Sidiq Atiku, Balogun Fulani"
+ },
+ "magaji-aare": {
+  "w": 512,
+  "h": 512,
+  "widths": [
+   512
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Ilorin Emirate Durbar Committee",
+  "date": "2022",
+  "source": "https://web.archive.org/web/2024id_/https://ilorinemiratedurbar.com/wp-content/uploads/2022/11/MAGAJIAAREA.jpg",
+  "group": "chief",
+  "caption": "Alhaji Shuaib Aremu Zubair, Magaji Aare",
+  "alt": "Portrait of Alhaji Shuaib Aremu Zubair, Magaji Aare"
+ },
+ "baba-isale": {
+  "w": 512,
+  "h": 512,
+  "widths": [
+   512
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Ilorin Emirate Durbar Committee",
+  "date": "2022",
+  "source": "https://web.archive.org/web/2024id_/https://ilorinemiratedurbar.com/wp-content/uploads/2022/11/babaisale.jpg",
+  "group": "chief",
+  "caption": "Alhaji Abdullahi Sidiq, Baba Isale",
+  "alt": "Portrait of Alhaji Abdullahi Sidiq, Baba Isale"
+ },
+ "magajin-gari": {
+  "w": 512,
+  "h": 512,
+  "widths": [
+   512
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Ilorin Emirate Durbar Committee",
+  "date": "2022",
+  "source": "https://web.archive.org/web/2024id_/https://ilorinemiratedurbar.com/wp-content/uploads/2022/11/magajingari.jpg",
+  "group": "chief",
+  "caption": "Alhaji Muhammed Jamiu Adebayo, Magajin Gari",
+  "alt": "Portrait of Alhaji Muhammed Jamiu Adebayo, Magajin Gari"
+ },
+ "galadiman-gari": {
+  "w": 512,
+  "h": 512,
+  "widths": [
+   512
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Ilorin Emirate Durbar Committee",
+  "date": "2022",
+  "source": "https://web.archive.org/web/2024id_/https://ilorinemiratedurbar.com/wp-content/uploads/2022/11/GALADIMANGARI.jpg",
+  "group": "chief",
+  "caption": "Alhaji Umar Adelodun, Galadiman Gari",
+  "alt": "Portrait of Alhaji Umar Adelodun, Galadiman Gari"
+ },
+ "imam-salih": {
+  "w": 380,
+  "h": 380,
+  "widths": [
+   380
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Ilorin Emirate Durbar Committee",
+  "date": "2022",
+  "source": "https://web.archive.org/web/2024id_/https://ilorinemiratedurbar.com/wp-content/uploads/2022/11/chiefimamilorin.jpg",
+  "group": "chief",
+  "caption": "Sheikh Muhammad Bashir Salih, 12th Chief Imam, who died in January 2026",
+  "alt": "Portrait of Sheikh Muhammad Bashir Salih, 12th Chief Imam, who died in January 2026"
+ },
+ "imam-imale": {
+  "w": 350,
+  "h": 350,
+  "widths": [
+   350
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Ilorin Emirate Durbar Committee",
+  "date": "2022",
+  "source": "https://web.archive.org/web/2024id_/https://ilorinemiratedurbar.com/wp-content/uploads/2022/11/IMAMIMALE.jpg",
+  "group": "chief",
+  "caption": "Sheikh Abdullahi Abdulhameed, Imam Imale",
+  "alt": "Portrait of Sheikh Abdullahi Abdulhameed, Imam Imale"
+ },
+ "imam-gambari": {
+  "w": 380,
+  "h": 380,
+  "widths": [
+   380
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Ilorin Emirate Durbar Committee",
+  "date": "2022",
+  "source": "https://web.archive.org/web/2024id_/https://ilorinemiratedurbar.com/wp-content/uploads/2022/11/imamgambari.jpg",
+  "group": "chief",
+  "caption": "Sheikh Sulaiman Abdulazeez, Imam Gambari",
+  "alt": "Portrait of Sheikh Sulaiman Abdulazeez, Imam Gambari"
+ },
+ "ajanasi-agba": {
+  "w": 380,
+  "h": 380,
+  "widths": [
+   380
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Ilorin Emirate Durbar Committee",
+  "date": "2022",
+  "source": "https://web.archive.org/web/2024id_/https://ilorinemiratedurbar.com/wp-content/uploads/2022/11/ajanasiagba.jpg",
+  "group": "chief",
+  "caption": "Sheikh Yusuf Mujtaba Bature, Ajanasi Agba",
+  "alt": "Portrait of Sheikh Yusuf Mujtaba Bature, Ajanasi Agba"
+ },
+ "alfa-rabana": {
+  "w": 380,
+  "h": 380,
+  "widths": [
+   380
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "Ilorin Emirate Durbar Committee",
+  "date": "2022",
+  "source": "https://web.archive.org/web/2024id_/https://ilorinemiratedurbar.com/wp-content/uploads/2022/11/alfarabana.jpg",
+  "group": "chief",
+  "caption": "Sheikh Yahaya Obansola, Alfa Rabana",
+  "alt": "Portrait of Sheikh Yahaya Obansola, Alfa Rabana"
+ },
+ "hero": {
+  "w": 872,
+  "h": 1232,
+  "widths": [
+   700,
+   872
+  ],
+  "license": "Shown with credit, not an open licence",
+  "licenseUrl": "",
+  "artist": "@RealAARahman on X",
+  "date": "2024-11-11",
+  "source": "https://x.com/RealAARahman/status/1856057194761928916",
+  "group": "crop",
+  "caption": "The Emir at the palace, November 2024",
+  "alt": "The Emir of Ilorin seated on an ornate throne in turquoise robes and a white turban"
+ }
+}
