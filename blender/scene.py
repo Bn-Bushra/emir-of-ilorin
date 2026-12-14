@@ -71,7 +71,7 @@ def wear(m):
         relief(noise(12), 0.12, 0.015, 0.01)
 
 # Leaves: the web model's smooth puffs and box hedges get small leaf cards over them. Trees share meshes, so this is cheap.
-def leaves(me, n, size, rng):
+def leaves(me, n, size, rng, core=0.93):
     tris = [(Vector(me.vertices[p.vertices[0]].co), Vector(me.vertices[p.vertices[i]].co), Vector(me.vertices[p.vertices[i + 1]].co), p.normal.copy()) for p in me.polygons for i in range(1, len(p.vertices) - 1)]
     area = [((b - a).cross(c - a)).length for a, b, c, _ in tris]; vs, fs = [], []
     for a, b, c, nrm in rng.choices(tris, area, k=n):
@@ -80,13 +80,15 @@ def leaves(me, n, size, rng):
         at = a + (b - a) * u + (c - a) * v + nrm * size * rng.uniform(-0.9, 0.7)
         x = Vector([rng.gauss(0, 1) for _ in range(3)]); x = (x + nrm * 0.5).normalized(); y = x.cross(Vector([rng.gauss(0, 1) for _ in range(3)])).normalized(); L, W = size * rng.uniform(0.7, 1.3), size * 0.32; k = len(vs)
         vs += [at, at + x * L * 0.5 + y * W, at + x * L, at + x * L * 0.5 - y * W]; fs.append((k, k + 1, k + 2, k + 3))
-    base = len(me.vertices); old = [tuple(v.co * 0.93) for v in me.vertices]; faces = [tuple(p.vertices) for p in me.polygons]; mats = list(me.materials)
+    base = len(me.vertices); old = [tuple(v.co * core) for v in me.vertices]; faces = [tuple(p.vertices) for p in me.polygons]; mats = list(me.materials)
     me.clear_geometry(); me.from_pydata(old + [tuple(v) for v in vs], [], faces + [tuple(i + base for i in f) for f in fs]); me.update()
     if not me.materials: [me.materials.append(m) for m in mats]
 import random
 for me in bpy.data.meshes:
     name = me.materials[0].name if me.materials and me.materials[0] else ''
     if name.startswith('tint_') and name[5:11] in ('47702f', '557f38', '3d6329', '658a40'): leaves(me, 1500, 0.17, random.Random(me.name))
+    elif name.startswith('hedge') and max(abs(c) for v in me.vertices for c in v.co) > 5: # the court's hedges, merged into one full-size mesh
+        leaves(me, int(sum(p.area for p in me.polygons) * 170), 0.15, random.Random(me.name), 1)
     elif name.startswith('hedge') and len(me.polygons) < 13: leaves(me, 5000, 0.05, random.Random(me.name))
     elif name.startswith('hedge'): leaves(me, 1400, 0.2, random.Random(me.name))
 

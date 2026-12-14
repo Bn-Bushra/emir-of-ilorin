@@ -32,6 +32,12 @@ const grain = (base, spots, streaks, by) => painted(512, 512, (g, w, h) => {
 }, by);
 
 const mat = (color, o = {}) => new MeshStandardMaterial({ color, roughness: 0.9, ...o });
+// Clipped hedge with its red flowers, court paving with joints, and the seams of the lead domes. None of these touch rnd(), so the town stays put.
+const dice = n => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
+const clipped = () => painted(512, 256, (g, w, h) => { g.fillStyle = '#23401a'; g.fillRect(0, 0, w, h); for (let i = 0; i < 5200; i++) { const x = dice(i) * w, y = dice(i + 0.3) * h; g.fillStyle = ['#3d6b25', '#4f8330', '#2f5720', '#679a3c', '#82ad4a'][Math.floor(dice(i + 0.6) * (y < h * 0.3 ? 5 : 4))]; g.beginPath(); g.ellipse(x, y, 5, 2.6, dice(i + 0.9) * 3.14, 0, 7); g.fill(); } g.fillStyle = '#d3271f'; for (let i = 0; i < 26; i++) { g.beginPath(); g.arc(dice(i + 70.2) * w, dice(i + 80.4) * h, 3.6, 0, 7); g.fill(); } }, 1);
+const tiled = (a, b) => painted(512, 512, (g, w) => { g.fillStyle = a; g.fillRect(0, 0, w, w); for (let j = 0; j < 8; j++) for (let i = 0; i < 4; i++) { g.fillStyle = `rgba(${dice(i + j * 9.1) > 0.5 ? '255,250,240' : '70,58,48'},${dice(i * 3 + j) * 0.1})`; g.fillRect(i * 128 + (j % 2) * 64, j * 64, 128, 64); } g.strokeStyle = b; g.lineWidth = 2.5; for (let j = 0; j < 8; j++) { g.beginPath(); g.moveTo(0, j * 64); g.lineTo(w, j * 64); for (let i = 0; i < 5; i++) { g.moveTo(i * 128 + (j % 2) * 64, j * 64); g.lineTo(i * 128 + (j % 2) * 64, j * 64 + 64); } g.stroke(); } }, 0.2);
+const speckled = () => painted(1024, 128, (g, w, h) => { g.fillStyle = '#b89d74'; g.fillRect(0, 0, w, h); for (let i = 0; i < 2600; i++) { g.fillStyle = ['rgba(116,84,48,.32)', 'rgba(224,204,168,.32)', 'rgba(150,116,74,.35)'][i % 3]; g.beginPath(); g.ellipse(dice(i) * w, dice(i + 0.4) * h, 3 + dice(i + 0.7) * 11, 2 + dice(i + 0.2) * 3, 0.7 + dice(i + 0.5) * 0.5, 0, 7); g.fill(); } g.strokeStyle = 'rgba(84,62,38,.5)'; g.lineWidth = 1.5; for (let i = 0; i < 18; i++) { g.beginPath(); g.moveTo(i * w / 18, 0); g.lineTo(i * w / 18, h); g.stroke(); } });
+const leadSheets = () => painted(1024, 256, (g, w, h) => { g.fillStyle = '#837b7b'; g.fillRect(0, 0, w, h); for (let i = 0; i < 48; i++) for (let j = 0; j < 7; j++) { g.fillStyle = `rgba(${dice(i + j * 5.3) > 0.5 ? '200,190,188' : '30,26,28'},${dice(i * 2.7 + j) * 0.08})`; g.fillRect(i * w / 48, j * h / 7, w / 48, h / 7); } g.strokeStyle = 'rgba(40,34,36,.3)'; g.lineWidth = 2; for (let i = 0; i < 48; i++) { g.beginPath(); g.moveTo(i * w / 48, 0); g.lineTo(i * w / 48, h); g.stroke(); } });
 const made = {};
 const mats = () => Object.assign(made, {
   white: mat('#ffffff', { map: grain('#f3f3f1', '120,120,115', 70, 0.12) }), plainWhite: mat('#f1f1ef'), green: mat('#0a8162'), aqua: mat('#4dbfae'), olive: mat('#8d864d'), deep: mat('#0a6b52'),
@@ -41,7 +47,7 @@ const mats = () => Object.assign(made, {
   blueRoof: mat('#3f6a8c', { roughness: 0.6 }), redRoof: mat('#8e4430', { roughness: 0.8 }), rust: mat('#8a4a2c'), slab: mat('#a39c8c', { map: grain('#ffffff', '70,80,50', 60, 0.12) }), tealRoof: mat('#6f9f94'), greyRoof: mat('#8d969c'), beigeRoof: mat('#b59b77'),
   yellow: mat('#dfc684'), cream: mat('#e3cda6'), brick: mat('#a5603c'), panel: mat('#cf9a68'), grey: mat('#6d615d', { roughness: 0.6 }), copper: mat('#d08a5c', { roughness: 0.55 }), dark: mat('#241e1b'),
   road: mat('#ffffff', { map: grain('#94877d', '60,55,50', 0, 0.04) }), earth: mat('#ffffff', { map: grain('#bf8c68', '115,65,40', 0, 0.03) }), forecourt: mat('#ffffff', { map: grain('#b18d7b', '95,65,50', 0, 0.045) }), sand: mat('#ffffff', { map: grain('#cbb192', '120,95,70', 0, 0.03) }),
-  concrete: mat('#ffffff', { map: grain('#cfc4b2', '110,100,85', 30, 0.06) }), pink: mat('#c9a795'), path: mat('#b9b3a2'), leaf: mat('#4c7a35'), hedge: mat('#3f6b2c'), trunk: mat('#6f5440'), earth2: mat('#ffffff', { map: grain('#b08a68', '95,60,40', 0, 0.05) }), paving: mat('#ffffff', { map: grain('#b7a48a', '90,75,60', 0, 0.2) }), pavers: mat('#ffffff', { map: painted(512, 512, (g, w, h) => { g.fillStyle = '#8b8073'; g.fillRect(0, 0, w, h); for (let j = 0; j < 16; j++) for (let i = -1; i < 8; i++) { const v = 150 + rnd() * 34; g.fillStyle = `rgb(${v + 14},${v + 2},${v - 12})`; g.beginPath(); g.roundRect(i * 64 + (j % 2) * 32 + 2, j * 32 + 2, 60, 28, 5); g.fill(); } }, 0.5) }), redPavers: mat('#b56a58'),
+  concrete: mat('#ffffff', { map: grain('#cfc4b2', '110,100,85', 30, 0.06) }), path: mat('#b9b3a2'), leaf: mat('#4c7a35'), trim: mat('#e9d6b0'), hedge: mat('#ffffff', { map: clipped() }), court: mat('#ffffff', { map: tiled('#b9b1a6', '#aaa297') }), pink: mat('#ffffff', { map: tiled('#c8a596', '#b89384') }), granite: mat('#ffffff', { roughness: 0.45, map: speckled() }), lead: mat('#ffffff', { roughness: 0.55, map: leadSheets() }), trunk: mat('#6f5440'), earth2: mat('#ffffff', { map: grain('#b08a68', '95,60,40', 0, 0.05) }), paving: mat('#ffffff', { map: grain('#b7a48a', '90,75,60', 0, 0.2) }), pavers: mat('#ffffff', { map: painted(512, 512, (g, w, h) => { g.fillStyle = '#8b8073'; g.fillRect(0, 0, w, h); for (let j = 0; j < 16; j++) for (let i = -1; i < 8; i++) { const v = 150 + rnd() * 34; g.fillStyle = `rgb(${v + 14},${v + 2},${v - 12})`; g.beginPath(); g.roundRect(i * 64 + (j % 2) * 32 + 2, j * 32 + 2, 60, 28, 5); g.fill(); } }, 0.5) }), redPavers: mat('#b56a58'),
   ground: mat('#ffffff', { map: grain('#b98a66', '110,60,35', 0, 0.02) }),
   leaves: mat('#ffffff', { side: DoubleSide, alphaTest: 0.45, map: painted(256, 256, (g, w, h) => { for (let i = 0; i < 46; i++) { const r = Math.sqrt(rnd()) * 98, t = rnd() * 6.3, v = 150 + rnd() * 105; g.fillStyle = `rgb(${v},${v},${v * 0.9})`; g.save(); g.translate(128 + Math.cos(t) * r, 128 + Math.sin(t) * r); g.rotate(rnd() * 6.3); g.beginPath(); g.ellipse(0, 0, 24, 9, 0, 0, 6.3); g.fill(); g.restore(); } }) }),
 });
@@ -174,12 +180,27 @@ function wing(to, A, B, depth, { n, low, grille, hall, sign, open = 0 }) {
   // The court side: plainer, with the same arches below
   const back = new Group(); back.position.set(L, 0, -depth); back.rotation.y = Math.PI; g.add(back);
   const bn = Math.round(L / 3.3), bp = L / bn;
-  wall(back, L, 0, H, 0.3, [arcade(0, bn, bp, bp * 0.86, 0, 1.85, 2.05, 2.75), ...(open ? [arcade(0.15, open, pitch, w, 3.6, 5, 5.22, 5.95)] : [])], -0.3); if (open) { railing(back, 0.15, open, pitch, 3.6, 0.5, -0.15); columns(back, row(open, i => 0.15 + (i + 1) * pitch), 3.6, 5.03, 0.12, -0.15); } battlements(back, L, H, -0.26);
-  columns(back, row(bn - 1, i => (i + 1) * bp), 0, 1.9, 0.16, -0.15); box(back, M.blue, L, 2.9, 0.1, L / 2, 0, -2);
-  for (let i = 0; i < bn; i++) { box(back, M.wood, 1.3, 1.2, 0.08, (i + 0.5) * bp, 0.95, -1.92); if ((i + 0.5) * bp > open * pitch + 0.9) box(back, M.glass, 1.5, 1.1, 0.1, (i + 0.5) * bp, 4.4, 0.01); }
+  wall(back, L, 0, H, 0.3, [...(open ? [] : [arcade(0, bn, bp, bp * 0.86, 0, 1.85, 2.05, 2.75)]), ...(open ? [arcade(0.15, open, pitch, w, 3.6, 5, 5.22, 5.95)] : [])], -0.3); if (open) { railing(back, 0.15, open, pitch, 3.6, 0.5, -0.15); columns(back, row(open, i => 0.15 + (i + 1) * pitch), 3.6, 5.03, 0.12, -0.15); } battlements(back, L, H, -0.26);
+  if (open) stair(back, L); else { columns(back, row(bn - 1, i => (i + 1) * bp), 0, 1.9, 0.16, -0.15); box(back, M.blue, L, 2.9, 0.1, L / 2, 0, -2); }
+  if (!open) for (let i = 0; i < bn; i++) { box(back, M.wood, 1.3, 1.2, 0.08, (i + 0.5) * bp, 0.95, -1.92); if ((i + 0.5) * bp > open * pitch + 0.9) box(back, M.glass, 1.5, 1.1, 0.1, (i + 0.5) * bp, 4.4, 0.01); }
   if (hall) flat(back, 7.5, 0.6, label(hall, '700 96px "Instrument Sans",sans-serif', '#9c7a3c'), hall.length > 5 ? L - 6 : L / 2, 3.3, 0.03);
   for (const x of [0.12, L - 0.12]) { box(g, M.white, 0.24, H - 2.9, depth - 0.4, x, 2.9, -depth / 2); box(g, M.white, 0.24, 2.95, depth - 1.4, x, 0, -depth / 2 - 0.5); }
   return { g, L, H };
+}
+// The outside stair on the court side, against the gate block: one flight up to the first floor and a second above it to the roof, between solid white walls with a round opening
+function stair(to, L) {
+  const X = L - 7, run = 5.9, w = 1.35, n = 18, a = 3.3 / run, b = 3.4 / run, steps = [], shade = mat('#c3c8c4'), wallAt = (pts, z, hole, m = M.white) => { const s = new Shape(pts.map(q => new Vector2(X + q[0], q[1]))); if (hole) { const p = new Path(); p.absarc(X + hole[0], hole[1], hole[2], 0, Math.PI * 2, true); s.holes = [p]; } add(to, extrude(s, 0.16), m, 0, 0, z); };
+  for (let i = 0; i < n; i++) { const x = X + (i + 0.5) * run / n; steps.push([x, a * (i + 0.5) * run / n, 0.1 + w / 2, run / n, 0.2, w], [x, 3.3 + b * (i + 0.5) * run / n, 0.1 + w / 2, run / n, 0.2, w]); }
+  many(to, new BoxGeometry(1, 1, 1), M.concrete, steps); box(to, M.white, 1.1, 0.2, w + 0.2, X + run + 0.5, 3.15, 0.1 + w / 2); box(to, M.white, 1.5, 0.2, w + 0.2, X - 0.7, 3.2, 0.1 + w / 2);
+  const z = 0.1 + w;
+  wallAt([[-0.5, 0], [0.4, 0], [run, 2.95], [run + 1.05, 2.95], [run + 1.05, 4.3], [run, 4.3], [0, 1], [-0.5, 1]], z);
+  wallAt([[-1.5, 3.05], [0.1, 3.05], [run, 6.35], [run + 1.05, 6.35], [run + 1.05, 7.75], [run, 7.7], [0, 4.3], [-1.5, 4.3]], z);
+  // Set back between the two flights: the infill with its round opening, and the window under the stair
+  const inner = z - 0.5;
+  wallAt([[0.4, 0], [run + 1.05, 0], [run + 1.05, 6.4], [run, 6.4], [0.3, 3.2], [0.3, 0.6]], inner, [3.6, 3.75, 0.55], shade);
+  box(to, M.slot, 1.3, 1.3, 0.04, X + 3.6, 3.1, inner - 0.1); box(to, M.slot, 0.9, 0.95, 0.05, X + 4.9, 0.9, inner + 0.16); box(to, M.plainWhite, 0.04, 0.95, 0.07, X + 4.9, 0.9, inner + 0.17);
+  const ring = add(to, new TorusGeometry(0.57, 0.06, 8, 40), mat('#2c8f7c'), X + 3.6, 3.75, inner + 0.17); ring.castShadow = false;
+  box(to, M.plainWhite, 0.85, 2, 0.06, X - 1.7, 0, 0.02); many(to, new BoxGeometry(1, 1, 1), M.slot, row(21, i => [X - 2.2 + (i % 7) * 0.2, 5.5 + Math.floor(i / 7) * 0.22, 0.02, 0.13, 0.14, 0.04])); box(to, M.white, 2.2, 0.14, 0.5, X - 1.2, 6, 0.2);
 }
 const pitched = (to, m, L, depth, x, y, z) => { const r = new Group(); for (const s of [-1, 1]) { const o = box(r, m, L, 0.08, depth / 2 + 0.1, 0, 0, s * depth / 4); o.rotation.x = s * 0.09; } r.position.set(x, y, z); to.add(r); };
 
@@ -453,12 +474,12 @@ function court(to, art) {
     const U = 4.1; flat(g, L, U, patterns('crosses', L, U), L / 2, H - U / 2, 0.08); flat(f, K, U, patterns('long', K, U), K / 2, H - U / 2, 0.03);
     for (const [q, l] of [[g, L], [f, K]]) { loops(q, l, H, -0.14, 0.9, M.yellow, 0.24); ledge(q, l, M.yellow, q === g ? 0.9 : 0.3); box(q, M.olive, l - 0.1, 2.62, 0.04, l / 2, 0.16, q === g ? 0.08 : 0.04); box(q, mat('#b9c79b'), l + 0.1, 0.16, 1.15, l / 2, 0, 0.45); if (q === g) window4(q, l - 1.02, 0.35, 0.1, 0.72, 1.62); for (const x of q === g ? [2.4, 5.4] : [2.44, 5.9, 9.4, 12.9, 16.4]) window4(q, x, 0.85, 0.06, q === g ? 0.75 : 1.2, 1.2); }
   }
-  // Boards on the ledge. The long one shows three words of 5, 11 and 4 letters, read here as the hall of the ninth Emir; the short one cannot be read on film, so it stays a blur
+  // Boards on the ledge: both faces carry the hall's name
   {
     const A = at(752, 828, 6.6), N = at(710.4, 833, 6.6), S = at(719, 898, 6.6), [g, L] = facing(to, A, N), [f] = facing(to, N, S), tag = (w, draw) => mat('#ffffff', { map: painted(w * 256, 80, (c, W, H) => { c.fillStyle = '#e4e2da'; c.fillRect(0, 0, W, H); c.fillStyle = '#c08363'; draw(c, W, H); }) });
     const board = (q, x, w, m) => { box(q, M.plainWhite, w, 0.32, 0.05, x, 2.6, 0.86); flat(q, w, 0.32, m, x, 2.76, 0.89); };
     board(f, 1.6, 2.5, tag(2.5, (c, W, H) => { c.font = '800 50px "Instrument Sans",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('SHEHU ZULKARNAINI HALL', W / 2, H / 2 + 3, W * 0.8); }));
-    board(g, L - 1.55, 1.9, tag(1.9, (c, W, H) => { c.filter = 'blur(3px)'; c.fillRect(W * 0.1, H * 0.26, W * 0.18, H * 0.5); c.fillRect(W * 0.32, H * 0.26, W * 0.55, H * 0.5); c.filter = 'none'; }));
+    board(g, L - 1.55, 1.9, tag(1.9, (c, W, H) => { c.font = '800 50px "Instrument Sans",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('SHEHU ZULKARNAINI HALL', W / 2, H / 2 + 3, W * 0.88); }));
   }
   // The white range south of the court: a balcony of four round arches stands out over windows and a door, then a plainer set-back wall
   {
@@ -466,8 +487,8 @@ function court(to, art) {
     const A = at(707.2, 844.7, 6.4), B = at(653, 850, 6.4), [g, L] = facing(to, A, B), H = 6.4, D = 11.5, E = 9.2, x0 = 0.86, P = 1.88, F = 2.5;
     const p = new Path(); p.moveTo(x0 + 0.1, 3.3); p.lineTo(x0 + 4 * P - 0.1, 3.3); for (let i = 3; i >= 0; i--) { const x = x0 + i * P; p.lineTo(x + P - 0.1, 4.64); p.absarc(x + P / 2, 4.64, P / 2 - 0.1, 0, Math.PI, false); p.lineTo(x + 0.1, 4.64); } p.closePath();
     wall(g, E, F, H, 0.3, [p], -0.3, M.white, M.aqua); battlements(g, E, H, -0.26); flat(g, 2.75, 0.34, label('SHEHU SHITTA CHAMBERS', '800 96px "Instrument Sans",sans-serif', '#a98442'), 3.75, 2.7, 0.02); box(g, M.white, E, 0.2, 2, E / 2, F, -1.1); for (const x of [0.12, E - 0.12]) { box(g, M.white, 0.24, H - F, 2, x, F, -1.1); box(g, mat('#6f9da0'), 0.2, H - F - 0.5, 1.6, x + (x < 1 ? 0.08 : -0.08), F + 0.25, -1.15); }
-    sill(g, x0, 4, P, 3.1, 0.2, 0.15, 0.36, -0.31, M.aqua); box(g, M.aqua, 4 * P + 0.1, 0.24, 0.06, x0 + 2 * P, 2.88, 0); railing(g, x0, 4, P, 3.3, 0.45, -0.15); columns(g, row(3, i => x0 + (i + 1) * P), 3.5, 4.74, 0.11, -0.15, M.aqua); for (const x of [2.6, 4.5, 6.4]) window4(g, x, 3.55, -1.9, 1, 1.2); box(g, mat('#6f9da0'), E - 0.3, 3.2, 0.1, E / 2, 2.7, -1.95); box(g, M.ceiling, E, 0.2, 2, E / 2, 5.95, -1.1);
-    box(g, M.white, E - 1.55, F, 1.4, (E + 1.55) / 2, 0, -1.4); for (const x of [3.14, 5.79]) window4(g, x, 1.15, -0.7, 1, 1.04); box(g, M.slot, 1.25, 2.01, 0.06, 8.27, 0.1, -0.69); { const leaf = box(g, mat('#8a3a26'), 0.62, 2, 0.05, 8.62, 0.1, -0.5); leaf.rotation.y = -0.45; } box(g, M.aqua, 1.6, 0.12, 0.5, 8.27, 0, -0.5); for (const x of [1.68, 4.5, 7.2, E - 0.15]) box(g, M.white, 0.28, F, 0.75, x, 0, -0.42);
+    sill(g, x0, 4, P, 3.1, 0.2, 0.15, 0.36, -0.31, M.aqua); box(g, M.aqua, 4 * P + 0.1, 0.24, 0.06, x0 + 2 * P, 2.88, 0); railing(g, x0, 4, P, 3.3, 0.45, -0.15); columns(g, row(3, i => x0 + (i + 1) * P), 3.5, 4.74, 0.11, -0.15, M.aqua); for (const x of [2.6, 4.5, 6.4]) window4(g, x, 3.55, -1.9, 1, 1.2); box(g, mat('#2c8f7c'), E - 0.3, 3.2, 0.1, E / 2, 2.7, -1.95); box(g, M.ceiling, E, 0.2, 2, E / 2, 5.95, -1.1);
+    box(g, M.white, E - 1.55, F, 1.4, (E + 1.55) / 2, 0, -1.4); for (const x of [3.14, 5.79]) window4(g, x, 1.15, -0.7, 1, 1.04); box(g, M.slot, 1.25, 2.01, 0.06, 8.27, 0.1, -0.69); { const leaf = box(g, M.plainWhite, 0.66, 2, 0.05, 8.58, 0.1, -0.64); leaf.castShadow = false; } box(g, M.aqua, 1.6, 0.12, 0.5, 8.27, 0, -0.5); for (const x of [1.68, 4.5, 7.2, E - 0.15]) box(g, M.white, 0.28, F, 0.75, x, 0, -0.42);
     // Beside the south hall the upper floor runs on over a blue iron gate with a round head
     { const d = new Shape(); d.moveTo(0.2, 0); d.lineTo(1.5, 0); d.lineTo(1.5, 1.6); d.absarc(0.85, 1.6, 0.65, 0, Math.PI, false); d.closePath(); add(g, new ShapeGeometry(d), M.slot, 0, 0, -0.9).castShadow = false; const iron = mat('#27406f'), q = []; for (let i = 0; i < 7; i++) q.push([0.28 + i * 0.19, 1, -0.86, 0.05, 2, 0.04]); for (const y of [0.1, 0.95, 1.6]) q.push([0.85, y, -0.86, 1.3, 0.07, 0.04]); many(g, new BoxGeometry(1, 1, 1), iron, q); box(g, iron, 1.25, 0.85, 0.03, 0.85, 0.1, -0.87); }
     box(g, M.white, L, H - 0.2, D - 2, L / 2, 0, -D / 2 - 1); box(g, M.white, L - E, H, 0.9, (L + E) / 2, 0, -1.65); battlements(g, L - E, H, -1.4, { x: E });
@@ -641,10 +662,17 @@ const finial = (to, x, y, z, s = 1) => {
   for (const [k, r] of [[0.35, 0.34], [0.95, 0.26], [1.45, 0.18]]) add(to, new SphereGeometry(r * s, 12, 8), M.gold, x, y + k * s, z);
   const c = add(to, new TorusGeometry(0.34 * s, 0.065 * s, 8, 20, Math.PI * 1.55), M.gold, x, y + 2.6 * s, z); c.rotation.z = Math.PI * 0.72;
 };
-const collar = (to, r, x, y, z, sy) => { const o = add(to, new SphereGeometry(r * 1.012, 32, 5, 0, Math.PI * 2, 0, 0.33), M.grey, x, y, z); o.scale.y = sy; };
-const striped = (to, x, z, r, spring, w = 0.42, n = 11, y0 = 0, legs = true) => {
+// Dark cap on each gold dome, cut along its edge into twelve leaf-shaped points
+const collar = (to, r, x, y, z, sy) => {
+  const m = made.cap ??= mat('#ffffff', { roughness: 0.6, alphaTest: 0.5, map: painted(1536, 256, (c, w, h) => {
+    c.fillStyle = '#5d5557'; c.fillRect(0, 0, w, h * 0.6);
+    for (let i = 0; i < 12; i++) { const q = (a, b) => [(i + 0.5 + a / 2) * w / 12, b * h]; c.beginPath(); c.moveTo(...q(-1, 0.59)); c.quadraticCurveTo(...q(-0.3, 0.6), ...q(-0.26, 0.73)); c.quadraticCurveTo(...q(-0.62, 0.72), ...q(-0.52, 0.83)); c.quadraticCurveTo(...q(-0.2, 0.82), ...q(0, 0.98)); c.quadraticCurveTo(...q(0.2, 0.82), ...q(0.52, 0.83)); c.quadraticCurveTo(...q(0.62, 0.72), ...q(0.26, 0.73)); c.quadraticCurveTo(...q(0.3, 0.6), ...q(1, 0.59)); c.closePath(); c.fill(); }
+  }) });
+  const o = add(to, new SphereGeometry(r * 1.008, 72, 10, 0, Math.PI * 2, 0, 0.6), m, x, y, z); o.scale.y = sy; o.castShadow = false;
+};
+const striped = (to, x, z, r, spring, w = 0.42, n = 11, y0 = 0, legs = true, pale = M.plainWhite) => {
   const g = new Group(); g.position.set(x, y0, z); to.add(g);
-  const mats = [M.plainWhite, M.brick];
+  const mats = [pale, M.brick];
   for (let i = 0; i < n; i++) { const a = Math.PI * (i + 0.5) / n, o = box(g, mats[i % 2], w, Math.PI * (r + w / 2) / n * 1.02, 0.14, Math.cos(a) * (r + w / 2), 0, 0); o.position.y = spring + Math.sin(a) * (r + w / 2); o.rotation.z = a; }
   if (legs) { const k = Math.round(spring / 0.55); for (const s of [-1, 1]) for (let i = 0; i < k; i++) box(g, mats[(k - i + 1) % 2], w, spring / k * 1.01, 0.14, s * (r + w / 2), i * spring / k, 0); }
 };
@@ -653,50 +681,139 @@ const wallC = (to, w, h, d, holes, z, m, e = M.cream) => { const s = new Shape()
 
 function minaret(to, x, z) {
   const g = new Group(), oct = (m, r0, r1, h, y) => add(g, new CylinderGeometry(r1, r0, h, 8).rotateY(Math.PI / 8), m, 0, y + h / 2, 0);
-  box(g, M.cream, 4.6, 6.6, 4.6, 0, 0, 0); box(g, M.brick, 5, 0.5, 5, 0, 6.6, 0);
-  oct(M.cream, 2.25, 1.75, 2.4, 7.1); oct(M.brick, 1.85, 1.85, 0.2, 9.5);
+  const shaft = made.shaft ??= mat('#ffffff', { map: painted(128, 256, (c, w, h) => { c.fillStyle = '#e0cba8'; c.fillRect(0, 0, w, h); c.strokeStyle = 'rgba(120,98,72,.4)'; c.lineWidth = 1.5; for (let j = 0; j < 8; j++) { c.strokeRect(-4, j * 32, w + 8, 32); c.beginPath(); c.moveTo(j % 2 ? 40 : 88, j * 32); c.lineTo(j % 2 ? 40 : 88, j * 32 + 32); c.stroke(); } }, [8, 3]) });
+  { const p = new Shape(); p.moveTo(-2.3, 0); p.lineTo(2.3, 0); p.lineTo(2.3, 4.9); p.lineTo(-2.3, 4.9); p.closePath(); add(g, extrude(p, 4.6), ashlar(), 0, 0, -2.3); } box(g, M.brick, 4.8, 0.7, 4.8, 0, 4.85, 0); box(g, M.cream, 4.2, 0.9, 4.2, 0, 5.5, 0);
+  oct(M.cream, 2.35, 1.85, 2, 6.4); oct(shaft, 1.85, 1.72, 1.6, 8.4);
+  for (let i = 0; i < 8; i++) { const f = new Group(); f.rotation.y = i * Math.PI / 4; g.add(f); for (const [m, w, h, out] of [[M.brick, 0.92, 1.45, 0], [M.trim, 0.46, 1.02, 0.03]]) { const p = box(f, m, w, h, 0.08, 0, 0, 2.1 * 0.924 + out); p.position.y = 7.4; p.rotation.x = -0.245; } } oct(M.brick, 1.85, 1.85, 0.2, 10);
+  const rail = made.rail ??= mat('#ffffff', { side: DoubleSide, alphaTest: 0.5, map: painted(256, 192, (c, w, h) => { c.strokeStyle = '#dcc6a0'; c.lineWidth = 13; c.strokeRect(6, 6, w - 12, h - 12); c.lineWidth = 8; for (const x of [46, 128, 210]) for (const y of [52, 140]) { for (const a of [0, Math.PI / 4]) { c.save(); c.translate(x, y); c.rotate(a); c.strokeRect(-25, -25, 50, 50); c.restore(); } } for (const x of [87, 169]) { c.beginPath(); c.arc(x, 96, 22, 0, 7); c.stroke(); } }, [8, 1]) });
   const gallery = (y, r) => { // the flare, its framed panels, the balcony and its pierced rail
-    oct(M.brick, r + 0.07, r + 0.07, 0.16, y); oct(M.cream, r, r * 1.38, 1.7, y + 0.16); oct(M.brick, r * 1.42, r * 1.62, 0.3, y + 1.86); oct(M.cream, r * 1.5, r * 1.7, 0.22, y + 2.16); oct(M.brick, r * 1.74, r * 1.74, 0.5, y + 2.38); oct(M.cream, r * 1.62, r * 1.62, 0.6, y + 2.88);
+    oct(M.brick, r + 0.07, r + 0.07, 0.16, y); oct(M.cream, r, r * 1.38, 1.7, y + 0.16); oct(M.brick, r * 1.42, r * 1.62, 0.3, y + 1.86); oct(M.cream, r * 1.5, r * 1.7, 0.22, y + 2.16); oct(M.brick, r * 1.74, r * 1.74, 0.5, y + 2.38); { const o = add(g, new CylinderGeometry(r * 1.63, r * 1.63, 0.9, 8, 1, true).rotateY(Math.PI / 8), rail, 0, y + 3.37, 0); o.castShadow = false; } box(g, M.dark, 0.42, 1.15, 0.2, 0, y + 2.9, r * 0.86);
     for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, f = new Group(); f.rotation.y = a; g.add(f); const p = box(f, M.brick, 0.62, 1.05, 0.08, 0, y + 0.48, r * 1.18 * 0.94); p.rotation.x = 0.27; const q = box(f, M.cream, 0.3, 0.72, 0.08, 0, y + 0.64, r * 1.18 * 0.94 + 0.03); q.rotation.x = 0.27; const b = a + Math.PI / 8; box(g, M.brick, 0.2, 1.05, 0.2, Math.sin(b) * r * 1.66, y + 2.88, Math.cos(b) * r * 1.66); }
   };
-  oct(M.cream, 1.62, 1.5, 11.5, 9.6); gallery(21, 1.5); oct(M.cream, 1.38, 1.26, 9.2, 24.4); gallery(33.4, 1.26); oct(M.cream, 0.98, 0.95, 2.3, 36.8); oct(M.brick, 1.2, 1.2, 0.22, 39.1);
-  add(g, new ConeGeometry(1.08, 5.4, 8).rotateY(Math.PI / 8), M.gold, 0, 42, 0); add(g, new CylinderGeometry(0.03, 0.03, 0.9), M.gold, 0, 45, 0);
-  for (const [y, h, r] of [[11.2, 8.6, 1.5], [25.8, 6.6, 1.27]]) for (let i = 0; i < 4; i++) { const f = new Group(); f.rotation.y = i * Math.PI / 2; g.add(f); box(f, M.grey, 0.5, h + 0.25, 0.1, 0, y - 0.12, r * 0.94); box(f, M.dark, 0.32, h, 0.1, 0, y, r * 0.94 + 0.03); }
+  oct(shaft, 1.62, 1.5, 10.6, 10.1); gallery(20.7, 1.5); oct(shaft, 1.38, 1.26, 11.9, 24.1); gallery(35.95, 1.26); oct(M.cream, 0.98, 0.95, 2.3, 39.35); oct(M.brick, 1.2, 1.2, 0.22, 41.6);
+  add(g, new ConeGeometry(1.08, 5.8, 8).rotateY(Math.PI / 8), M.gold, 0, 44.7, 0); add(g, new CylinderGeometry(0.03, 0.03, 0.9), M.gold, 0, 47.8, 0);
+  for (const [y, h, r] of [[11.4, 8, 1.5], [26, 8.4, 1.27]]) for (let i = 0; i < 4; i++) { const f = new Group(); f.rotation.y = i * Math.PI / 2; g.add(f); box(f, M.brick, 0.56, h + 0.3, 0.1, 0, y - 0.15, r * 0.985); for (const e of [0.33, 0.66]) box(f, M.trim, 0.32, 0.05, 0.1, 0, y + h * e, r * 0.985 + 0.04); box(f, M.dark, 0.32, h, 0.1, 0, y, r * 0.985 + 0.03); }
   g.position.set(x, 0, z); to.add(g);
 }
-function mosque() {
+/* A flat slab with its four corners cut off, and the stepped brick cornice built from three of them */
+const slab = (to, m, half, cut, y, h) => { const p = new Shape(), c = half - cut; [[-c, -half], [c, -half], [half, -c], [half, c], [c, half], [-c, half], [-half, c], [-half, -c]].forEach((q, i) => (i ? p.lineTo(...q) : p.moveTo(...q))); p.closePath(); return add(to, extrude(p, h).rotateX(-Math.PI / 2), m, 0, y, 0); };
+const cornice = (to, half, cut, y0, y1) => { const h = y1 - y0; slab(to, M.brick, half - 0.3, cut, y0, h * 0.3); slab(to, M.brick, half - 0.12, cut, y0 + h * 0.3, h * 0.45); slab(to, M.brick, half, cut, y0 + h * 0.75, h * 0.22); slab(to, M.cream, half - 0.1, cut, y1 - 0.02, 0.02); };
+// Cut stone with joints of a true size, on the mosque and the houses in its court
+const ashlar = () => made.ashlar ??= new MeshStandardMaterial({ roughness: 0.85, map: painted(256, 256, (x, w) => { for (let j = 0; j < 4; j++) for (let i = -1; i < 3; i++) { x.fillStyle = ['#dfcfb2', '#d9c8aa', '#e2d3b8', '#dccbaf'][(i + 4 + j * 3) % 4]; x.fillRect(i * 128 + (j % 2) * 64, j * 64, 128, 64); } x.strokeStyle = 'rgba(120,98,72,.55)'; x.lineWidth = 2; for (let j = 0; j < 4; j++) { x.strokeRect(-9, j * 64, w + 18, 64); for (let i = 0; i < 3; i++) { x.beginPath(); x.moveTo(i * 128 + (j % 2) * 64, j * 64); x.lineTo(i * 128 + (j % 2) * 64, j * 64 + 64); x.stroke(); } } }, [0.56, 0.56]) });
+/* Ilorin Central Mosque. Heights and widths were solved from four photographs of the west side together, with the plan from the satellite picture, then checked on a photograph of the south side: half the points fell within 11 cm. */
+function mosque(art) {
   const g = new Group();
-  const lattice = new MeshStandardMaterial({ roughness: 0.85, map: painted(256, 256, (x, w) => { x.fillStyle = '#c39662'; x.fillRect(0, 0, w, w); x.strokeStyle = '#ead3a9'; x.lineWidth = 11; for (let i = 0; i <= 4; i++) for (let j = 0; j <= 4; j++) { const a = i * 64, b = j * 64; x.beginPath(); for (let k = 0; k < 8; k++) { const t = k * Math.PI / 4 + Math.PI / 8; x.lineTo(a + Math.cos(t) * 23, b + Math.sin(t) * 23); } x.closePath(); x.stroke(); x.beginPath(); x.moveTo(a + 22, b); x.lineTo(a + 42, b); x.moveTo(a, b + 22); x.lineTo(a, b + 42); x.stroke(); } }, 0.62) });
-  // The band of verse, drawn as ornament: the real text is too fine to read at any distance here
-  const frieze = new MeshStandardMaterial({ roughness: 0.85, map: painted(1024, 80, (x, w, h) => { x.fillStyle = '#b9683c'; x.fillRect(0, 0, w, h); x.strokeStyle = '#ecd2a6'; x.lineWidth = 4; x.strokeRect(5, 5, w - 10, h - 10); x.lineCap = 'round'; x.lineWidth = 6; let a = 24; while (a < w - 50) { const k = rnd(); x.beginPath(); if (k < 0.35) { x.moveTo(a, 16); x.lineTo(a + 3, 58); a += 13; } else if (k < 0.7) { x.arc(a + 13, 42, 13, 0.3, Math.PI * 1.2); a += 30; } else { x.moveTo(a, 50); x.quadraticCurveTo(a + 20, 70, a + 38, 34); a += 42; } x.stroke(); } }) });
-  box(g, M.path, 56, 0.3, 56, 0, 0, 0);
-  const S = 41, H = 6.4; box(g, M.cream, S, H, S, 0, 0.3, 0); box(g, M.brick, S + 0.8, 0.45, S + 0.8, 0, H, 0); box(g, M.cream, S - 0.5, 0.1, S - 0.5, 0, H + 0.42, 0);
-  box(g, M.cream, 32, 3, 32, 0, H, 0); box(g, M.brick, 32.8, 0.5, 32.8, 0, H + 2.8, 0); box(g, M.cream, 31.6, 0.1, 31.6, 0, H + 3.3, 0);
-  const Y = H + 3.35;
+  // Eight-pointed stars between small octagons, one star to every half metre
+  const lattice = new MeshStandardMaterial({ roughness: 0.85, map: painted(256, 256, (x, w) => {
+    x.fillStyle = '#e2c396'; x.fillRect(0, 0, w, w);
+    const star = (a, b, r, k, n, c) => { x.fillStyle = c; x.beginPath(); for (let i = 0; i < n * 2; i++) { const t = i * Math.PI / n, q = i % 2 ? r * k : r; x.lineTo(a + Math.cos(t) * q, b + Math.sin(t) * q); } x.closePath(); x.fill(); };
+    for (const [a, b] of [[0, 0], [w, 0], [0, w], [w, w], [w / 2, w / 2]]) { star(a, b, 76, 0.76, 8, '#87451f'); star(a + 2, b + 3, 72, 0.76, 8, '#bb6033'); }
+    for (const [a, b] of [[w / 2, 0], [w / 2, w], [0, w / 2], [w, w / 2]]) { star(a, b, 37, 0.95, 8, '#87451f'); star(a + 1, b + 2, 34, 0.95, 8, '#b35a2f'); }
+    for (const a of [1, 3]) for (const b of [1, 3]) for (const t of [-1, 1]) { const d = (a === b ? 1 : -1) * t * 14; star(a * w / 4 + d, b * w / 4 - t * 14, 8, 0.7, 4, '#8d4c28'); }
+  }, 2.02) });
+  // Bands that could not be read in any photograph stay plain: no invented letters on a mosque
+  const shade = mat('#7a6a58'), wood = mat('#4a2c1b', { roughness: 0.5 });
+  const gloom = mat('#84745f'), tread = mat('#c4a67a', { roughness: 0.7 }), soil = mat('#4a3628'), brown = mat('#6b3f2e', { roughness: 0.7 }), yellow = mat('#dcc47c', { roughness: 0.7 }), paper = mat('#b9a98a', { roughness: 0.4 });
+  const planter = mat('#ffffff', { roughness: 0.6, map: painted(256, 128, (c, w, h) => { for (let i = 0; i < 12; i++) for (let j = 0; j < 4; j++) { c.fillStyle = (i + j) % 2 ? ['#b08d76', '#a47c64', '#bd9d86'][(i * 5 + j) % 3] : ['#e0d3bf', '#d6c7b1'][(i + j * 3) % 2]; c.fillRect(i * w / 12, j * h / 4, w / 12 - 1, h / 4 - 1); } }) });
+  // Six-sided iron lantern with a pointed top
+  const lamp = (f, x, y, z) => { add(f, new CylinderGeometry(0.17, 0.1, 0.34, 6), paper, x, y, z); for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3, o = box(f, M.dark, 0.022, 0.36, 0.022, x + Math.sin(a) * 0.14, y - 0.18, z + Math.cos(a) * 0.14); o.castShadow = false; } add(f, new ConeGeometry(0.2, 0.26, 6), M.dark, x, y + 0.3, z); add(f, new ConeGeometry(0.11, 0.16, 6).rotateX(Math.PI), M.dark, x, y - 0.24, z); };
+  // Sago palm: a low whorl of stiff fronds, each with narrow leaflets down both sides
+  const sago = new BufferGeometry(); { const p = []; for (let i = 0; i < 34; i++) { const a = i * 2.4, c = Math.cos(a), n = Math.sin(a), up = 1.15 - i / 34 * 1.05, q = (r, y, w) => [c * r - n * w, y, n * r + c * w], at = t => [1.05 * t, up * t - 0.75 * t * t * (0.5 + up * 0.5)]; for (let k = 0; k < 16; k++) { const t = (k + 1.5) / 17.5, [r0, y0] = at(t), [r1, y1] = at(Math.min(1, t + 0.045)), w = 0.17 * Math.sin(Math.PI * (t * 0.85 + 0.1)); for (const e of [-1, 1]) p.push(...q(r0, y0, 0), ...q(r1, y1, 0), ...q(r0 + 0.09, y0 + 0.03, e * w)); } } sago.setAttribute('position', new Float32BufferAttribute(p, 3)); sago.computeVertexNormals(); }
+  const takbir = art('takbir.webp');
+  const unread = mat('#ffffff', { map: grain('#b56136', '90,40,20', 0, 0.1) });
+  const verse = { south: art('south.webp'), west: art('west.webp'), westRight: art('west-right.webp'), southRight: art('south-right.webp'), southLeft: art('south-left.webp'), northRight: art('north-right.webp'), north: art('north.webp'), northLeft: art('north-left.webp'), east: art('east.webp'), eastFlank: art('east-flank.webp'), eastRight: art('east-right.webp') };
+  const stone = ashlar();
+  const plinth = new MeshStandardMaterial({ roughness: 0.7, map: painted(128, 64, (x, w, h) => { for (let i = 0; i < 8; i++) for (let j = 0; j < 4; j++) { x.fillStyle = ['#b9a68d', '#a38d74', '#cdbda4', '#93806b'][(i * 3 + j * 5 + (i * j) % 3) % 4]; x.fillRect(i * 16, j * 16, 15, 15); } }, [6, 1]) });
+  const tiles = new MeshStandardMaterial({ color: '#ffffff', metalness: 0.32, roughness: 0.34, emissive: '#5a3600', emissiveIntensity: 0.25, map: painted(1024, 256, (x, w, h) => { x.fillStyle = '#e0a838'; x.fillRect(0, 0, w, h); for (let i = 0; i < 64; i++) for (let j = 0; j < 14; j++) { x.fillStyle = `rgba(${rnd() > 0.5 ? '255,225,140' : '120,70,0'},${rnd() * 0.14})`; x.fillRect(i * 16, j * 18.3, 16, 18.3); } x.strokeStyle = 'rgba(110,66,8,.2)'; x.lineWidth = 1; for (let i = 0; i < 64; i++) { x.beginPath(); x.moveTo(i * 16, 0); x.lineTo(i * 16, h); x.stroke(); } for (let j = 0; j < 14; j++) { x.beginPath(); x.moveTo(0, j * 18.3); x.lineTo(w, j * 18.3); x.stroke(); } }) });
+  box(g, M.path, 58, 0.3, 58, 0, 0, 0);
+  // A plain wall whose stone joints keep their true size
+  const block = (to, w, h, d, x, y, z) => { const p = new Shape(); p.moveTo(-w / 2, 0); p.lineTo(w / 2, 0); p.lineTo(w / 2, h); p.lineTo(-w / 2, h); p.closePath(); return add(to, extrude(p, d), stone, x, y, z - d / 2); };
+  const A = 23.9, L1 = 5.55, B = 19.9, L2 = 7.48, C = 17, L3 = 9.47, D = 8.7, L4 = 16.13;
+  // Three stepped roofs, the top one with its corners cut
+  const core = 20.9; box(g, stone, core * 2, L1 - 1, core * 2, 0, 0.2, 0); box(g, M.trim, A * 2 - 0.9, 0.25, A * 2 - 0.9, 0, 4.72, 0); cornice(g, A, 0.01, 4.85, L1);
+  box(g, M.cream, B * 2 - 0.7, L2 - L1, B * 2 - 0.7, 0, L1 - 0.3, 0); cornice(g, B, 0.01, 6.86, L2);
+  slab(g, stone, C - 0.35, 2.6, L2 - 0.3, L3 - L2); cornice(g, C, 2.7, 8.84, L3);
+  // The tower under the dome: square at the foot, eight-sided under its cornice, so each corner is cut to a long triangle
+  { const h = D - 0.45, c = h - 1.9, y0 = L3, y1 = 15.35, P = [], U = [], tri = (...v) => v.forEach(([x, y, z]) => { P.push(x, y, z); U.push(x + z, y); });
+    for (let i = 0; i < 4; i++) { const t = i * Math.PI / 2, r = (x, y, z) => [x * Math.round(Math.cos(t)) + z * Math.round(Math.sin(t)), y, z * Math.round(Math.cos(t)) - x * Math.round(Math.sin(t))]; tri(r(-h, y0, h), r(h, y0, h), r(c, y1, h)); tri(r(-h, y0, h), r(c, y1, h), r(-c, y1, h)); tri(r(h, y0, h), r(h, y1, c), r(c, y1, h)); }
+    const q = new BufferGeometry(); q.setAttribute('position', new Float32BufferAttribute(P, 3)); q.setAttribute('uv', new Float32BufferAttribute(U, 2)); q.computeVertexNormals(); add(g, q, stone, 0, 0, 0); }
+  cornice(g, D, 2.1, 15.24, L4);
   for (let k = 0; k < 4; k++) {
     const f = new Group(); f.rotation.y = k * Math.PI / 2; g.add(f);
-    // Side arcades with striped arches
-    for (const s of [-1, 1]) { box(f, M.dark, 9.2, 4.3, 0.1, s * 13.4, 0.4, S / 2 + 0.02); for (let i = 0; i < 4; i++) striped(f, s * 13.4 + (i - 1.5) * 2.3, S / 2 + 0.1, 0.72, 2.9, 0.42, 9, 0.35); box(f, M.cream, 9.4, 0.5, 0.2, s * 13.4, 5.3, S / 2 + 0.05); for (let i = 0; i < 3; i++) melon(f, M.copper, 1.42, s * 13.4 + (i - 1) * 3.1, H + 0.5, S / 2 - 2.2, 14, 0.9); for (let i = 0; i < 3; i++) melon(f, M.copper, 1.5, s * 12.1 + (i - 1) * 3, H + 3.3, 13.9, 14, 0.9); }
-    // The portico: lattice face, five arches with a tall one in the middle
-    const z = 26.4, W = 15.6, P = 10.2, arches = [[-5.6, 0.82, 3.2], [-3.1, 0.82, 3.2], [0, 1.15, 4.4], [3.1, 0.82, 3.2], [5.6, 0.82, 3.2]];
-    wallC(f, W, P, 0.5, arches.map(a => roundDoor(...a)), z - 0.5, lattice, M.cream);
-    for (const s of [-1, 1]) { const side = flat(f, 7.2, P - 2.2, lattice, s * (W / 2 + 0.02), P / 2 - 1, z - 3.6, s * Math.PI / 2); side.castShadow = true; { const u = side.geometry.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * 7.2, u.getY(i) * (P - 2.2)); } box(f, M.cream, 0.1, P, 7.4, s * (W / 2 - 0.06), 0, z - 3.7); box(f, M.cream, 0.6, P, 0.2, s * (W / 2 - 0.3), 0, z - 0.05); flat(f, 7.2, 0.95, frieze, s * (W / 2 + 0.06), P - 1.35, z - 3.6, s * Math.PI / 2); }
-    box(f, M.dark, W - 1, 7, 0.1, 0, 0.3, z - 2.6); for (const a of arches) striped(f, a[0], z + 0.05, a[1], a[2], 0.4, a[1] > 1 ? 13 : 9);
-    box(f, M.cream, W, 1.35, 0.1, 0, P - 2, z); flat(f, W - 0.6, 0.95, frieze, 0, P - 1.35, z + 0.07);
-    box(f, M.cream, W - 0.4, 0.3, 7.6, 0, P - 0.4, z - 3.9); for (const [w, d, x, q] of [[W + 1, 0.7, 0, z + 0.1], [0.7, 8, W / 2 + 0.2, z - 3.6], [0.7, 8, -W / 2 - 0.2, z - 3.6]]) box(f, M.brick, w, 0.7, d, x, P - 0.1, q);
-    const gd = add(f, new SphereGeometry(2.55, 36, 20, 0, Math.PI * 2, 0, Math.PI * 0.55), M.gold, 0, P + 0.5, z - 4); gd.scale.y = 1.12; collar(f, 2.55, 0, P + 0.5, z - 4, 1.12); finial(f, 0, P + 3.3, z - 4, 0.6);
-    for (let i = 0; i < 3; i++) box(f, M.path, W + 2 - i * 0.6, 0.12, 1.6 - i * 0.45, 0, i * 0.12, z + 0.9);
+    // Side arcades: four striped arches each side of the porch, three ribbed domes on each of the two lower roofs
+    // The arcades are open walks behind a low wall, with windows and a carved door at the back and a lantern under the ceiling
+    const face = A - 0.45; if (k !== 1) for (const s of [-1, 1]) {
+      const sp = new Shape(); sp.moveTo(-5.75, 0); sp.lineTo(5.75, 0); sp.lineTo(5.75, 4.5); sp.lineTo(-5.75, 4.5); sp.closePath(); sp.holes = row(4, i => roundDoor((i - 1.5) * 1.99, 0.8, 3.12, 0.6)); add(f, extrude(sp, 0.4), stone, s * 13.7, 0.35, face - 0.28);
+      box(f, M.pink, 11.4, 0.3, face - core, s * 13.7, 0.2, (face + core) / 2); block(f, 0.4, 4.4, 3, s * 8.1, 0.3, 22.3); box(f, gloom, 11.3, 4.25, 0.04, s * 13.7, 0.5, core + 0.02); box(f, gloom, 0.04, 4.25, 2.1, s * 8.33, 0.5, 22); box(f, gloom, 11.3, 0.04, 2.2, s * 13.7, 4.68, 22.05);
+      for (let i = 0; i < 4; i++) {
+        const x = s * (10.71 + i * 1.99), z = core + 0.03; striped(f, x, face + 0.12, 0.76, 2.52, 0.23, 9, 0.95, true, M.trim);
+        if (i) { box(f, M.brick, 1.02, 2.65, 0.1, x, 0.95, z); box(f, M.slot, 0.68, 2.3, 0.06, x, 1.1, z + 0.05); for (const y of [1.85, 2.6]) box(f, M.dark, 0.68, 0.05, 0.05, x, y, z + 0.08); box(f, M.brick, 1.25, 0.22, 0.16, x, 3.5, z + 0.02); }
+        else { box(f, M.brick, 1.5, 3.2, 0.1, x, 0.5, z); box(f, wood, 1.2, 2.95, 0.08, x, 0.5, z + 0.04); box(f, M.dark, 0.03, 2.4, 0.04, x, 0.5, z + 0.09); flat(f, 1.1, 0.45, lattice, x, 3.15, z + 0.1); }
+      }
+      lamp(f, s * 14.69, 3.35, 22.2); box(f, M.dark, 0.03, 0.95, 0.03, s * 14.69, 3.8, 22.2);
+    }
+    for (const s of [-1, 1]) for (let i = 0; i < 3; i++) { melon(f, M.copper, 1.55, s * (9.65 + i * 3.7), L1 - 0.15, 21.9, 14, 0.83); melon(f, M.copper, 1.58, s * (8 + i * 3.58), L2 - 0.15, 18.35, 14, 0.81); }
+    // The porch: star lattice in frames, five arches with a tall one in the middle, plain stone on its short sides
+    const z = 26.46, W = 16.32, T = 9.58, arches = [[-4.82, 0.77, 3.55], [-2.63, 0.77, 3.55], [0, 1.21, 5.05], [2.63, 0.77, 3.55], [4.82, 0.77, 3.55]];
+    if (k !== 1) wallC(f, W, 9.1, 0.5, arches.map(a => roundDoor(...a)), z - 0.5, stone, M.cream);
+    const lace = (x0, x1, y0, y1, holes = []) => { const p = new Shape(); p.moveTo(x0, y0); p.lineTo(x1, y0); p.lineTo(x1, y1); p.lineTo(x0, y1); p.closePath(); p.holes = holes; const o = add(f, new ShapeGeometry(p), lattice, 0, 0, z + 0.03); o.castShadow = false; };
+    const bar = (x, y, w, h) => box(f, M.trim, w, h, 0.1, x, y, z + 0.02);
+    const frame = (x0, x1, y0, y1) => { bar((x0 + x1) / 2, y1 - 0.12, x1 - x0, 0.12); bar(x0 + 0.06, y0, 0.12, y1 - y0); bar(x1 - 0.06, y0, 0.12, y1 - y0); };
+    if (k !== 1) {
+    for (const s of [-1, 1]) { const [p, q] = s < 0 ? [-8.04, -6] : [6, 8.04]; lace(p + 0.12, q - 0.12, 0.72, 6.86); frame(p, q, 0.6, 6.98); bar((p + q) / 2, 0.6, q - p, 0.12); flat(f, q - p, 0.34, plinth, (p + q) / 2, 0.44, z + 0.06); }
+    // The lattice stops at each arch's cream hood
+    { const p = new Shape(), e = 5.7, top = 6.86; p.moveTo(-e, 3.6); for (const [x, r, y] of arches) { const R = r + 0.42; p.lineTo(Math.max(x - R, -e), y); for (let i = 0; i <= 14; i++) { const t = Math.PI * (1 - i / 14); p.lineTo(MathUtils.clamp(x + Math.cos(t) * R, -e, e), y + Math.sin(t) * R); } } p.lineTo(e, 3.6); p.lineTo(e, top); p.lineTo(-e, top); p.closePath(); const o = add(f, new ShapeGeometry(p), lattice, 0, 0, z + 0.03); o.castShadow = false; frame(-5.82, 5.82, 3.55, 6.98); }
+    for (const [x, r, y] of arches) { striped(f, x, z + 0.06, r, y - 0.35, 0.3, r > 1 ? 11 : 7, 0.35, true, M.trim); const h = add(f, new TorusGeometry(r + 0.37, 0.06, 6, 28, Math.PI), M.trim, x, y, z + 0.05); h.castShadow = false; }
+    { const o = add(f, new CylinderGeometry(0.28, 0.28, 0.12, 16).rotateX(Math.PI / 2), M.brick, 0, 6.87, z + 0.1); o.castShadow = false; }
+    box(f, shade, W - 1, 6.4, 0.1, 0, 0.3, z - 2.94); for (const x of [-2.63, 0, 2.63]) { box(f, wood, x ? 1.5 : 2, x ? 3.3 : 4.2, 0.08, x, 0.35, z - 2.86); flat(f, x ? 1.2 : 1.6, 0.55, M.slot, x, x ? 3.2 : 4.05, z - 2.8); box(f, M.slot, 0.04, x ? 2.5 : 3.3, 0.03, x, 0.4, z - 2.81); }
+    }
+    const band = (m, w, x, zz, ry) => { const o = new Group(); o.position.set(x, 0, zz); o.rotation.y = ry; f.add(o); box(o, M.trim, w, 1.36, 0.08, 0, 7.54, 0); flat(o, w - 0.26, 1.1, m, 0, 8.22, 0.05); const r = add(o, new CylinderGeometry(0.12, 0.12, w + 0.2, 8).rotateZ(Math.PI / 2), M.brick, 0, 7.14, 0.03); r.castShadow = false; };
+    const side = ['south', 'east', 'north', 'west'][k]; if (k !== 1) band(verse[side] || unread, 16.14, 0, z + 0.03, 0);
+    else {
+      // The wall towards Mecca: no doors. Its middle stands forward with a great medallion, and small square windows take the place of the arcades
+      const e = z + 0.9, panel = (w, h, d, x, y, zz) => { block(f, w, h, d, x, y, zz); };
+      panel(W, 9.1, 0.5, 0, 0, z - 0.25); panel(8.5, 9.1, 1.2, 0, 0, z + 0.27);
+      const lace2 = (x0, x1, zz) => { const p = new Shape(); p.moveTo(x0, 0.75); p.lineTo(x1, 0.75); p.lineTo(x1, 6.82); p.lineTo(x0, 6.82); p.closePath(); const o = add(f, new ShapeGeometry(p), lattice, 0, 0, zz + 0.03); o.castShadow = false; for (const x of [x0, x1]) box(f, M.trim, 0.12, 6.25, 0.1, x, 0.67, zz + 0.02); for (const y of [0.63, 6.8]) box(f, M.trim, x1 - x0 + 0.12, 0.12, 0.1, (x0 + x1) / 2, y, zz + 0.02); };
+      for (const s of [-1, 1]) { const [p, q] = s < 0 ? [-8.04, -4.37] : [4.37, 8.04]; lace2(p, q, z); band(s > 0 ? verse.eastFlank : unread, 3.8, s * 6.2, z + 0.03, 0); lace2(...(s < 0 ? [-4.13, -3.02] : [3.02, 4.13]), e - 0.03); }
+      band(verse.east, 8.4, 0, e, 0); flat(f, 5.8, 6, takbir, 0, 3.83, e + 0.03); for (const x of [-2.92, 2.92]) box(f, M.trim, 0.12, 6.2, 0.1, x, 0.7, e); for (const y of [0.7, 6.8]) box(f, M.trim, 5.96, 0.12, 0.1, 0, y, e);
+      for (const [o, y, h] of [[0.06, 9.03, 0.2], [0.22, 9.21, 0.26], [0.35, 9.45, 0.19]]) box(f, M.brick, 8.5 + o * 2, h, 1.4, 0, y, e - 0.7 + o);
+      for (const s of [-1, 1]) {
+        block(f, 11.4, 4.45, 2.6, s * 13.7, 0.35, face - 1.18);
+        for (const [x, w, h] of [[9.2, 0.6, 1.4], [10.7, 1, 3.2], [12.1, 0.62, 1.4], [13.9, 0.62, 1.4], [15.2, 0.62, 1.4], [16.9, 0.62, 1.4], [18.4, 0.62, 1.4]]) { box(f, M.trim, w + 0.24, h + 0.1, 0.06, s * x, 3.75 - h, face + 0.13); box(f, h > 2 ? wood : M.dark, w, h, 0.06, s * x, 3.8 - h, face + 0.16); box(f, M.brick, w + 0.42, 0.2, 0.12, s * x, 3.8, face + 0.16); }
+      }
+    }
+    for (const s of [-1, 1]) { const p = new Shape(); p.moveTo(-4.75, 0); p.lineTo(4.75, 0); p.lineTo(4.75, 9.1); p.lineTo(-4.75, 9.1); p.closePath(); const o = add(f, extrude(p, 0.4), stone, s * (W / 2 - 0.4), 0, z - 4.75, s * Math.PI / 2); band(verse[side + (s > 0 ? 'Right' : 'Left')] || unread, 9.2, s * (W / 2 + 0.03), z - 4.72, s * Math.PI / 2); }
+    box(f, M.cream, W - 0.4, 0.3, 9.4, 0, T - 0.4, z - 4.8);
+    for (const [o, y, h] of [[0.06, 9.03, 0.18], [0.22, 9.21, 0.24], [0.35, 9.45, 0.13]]) { box(f, M.brick, W + o * 2, h, 0.6, 0, y, z - 0.3 + o); for (const s of [-1, 1]) box(f, M.brick, 0.6, h, 9.5, s * (W / 2 - 0.3 + o), y, z - 4.75); }
+    const gd = add(f, new SphereGeometry(2.81, 36, 20, 0, Math.PI * 2, 0, Math.PI * 0.55), tiles, 0, T + 0.42, z - 3.6); gd.scale.y = 1.185; collar(f, 2.81, 0, T + 0.42, z - 3.6, 1.185); finial(f, 0, 13.2, z - 3.6, 0.77);
+    if (k !== 1) for (let i = 0; i < 3; i++) box(f, tread, 12, 0.14, 2.1 - i * 0.42, 0, 0.12 + i * 0.14, z + 1 - i * 0.21);
+    if (k === 3) for (const s of [-1, 1]) {
+      // West court: tiled planters beside the steps, and fenced beds with a pair of lanterns in front of the arcades
+      box(f, planter, 2.2, 0.62, 1.5, s * 7.15, 0.28, z + 0.85); box(f, M.dark, 1.9, 0.02, 1.2, s * 7.15, 0.9, z + 0.85);
+      const x0 = 8.9, x1 = 18.9, z0 = 24, z1 = 27.2, rails = [], bars = [];
+      box(f, soil, x1 - x0, 0.1, z1 - z0, s * (x0 + x1) / 2, 0.28, (z0 + z1) / 2);
+      const side = (ax, az, bx, bz) => { const l = Math.hypot(bx - ax, bz - az), n = Math.round(l / 0.29), ry = Math.atan2(az - bz, bx - ax); for (let i = 0; i <= n; i++) bars.push([ax + (bx - ax) * i / n, 0.88, az + (bz - az) * i / n]); for (const y of [0.62, 1.2]) rails.push([(ax + bx) / 2, y, (az + bz) / 2, l, 1, 1, ry]); const c = Math.round(l); for (let i = 0; i < c; i++) box(f, i % 2 ? yellow : brown, l / c * 0.99, 0.26, 0.24, ax + (bx - ax) * (i + 0.5) / c, 0.26, az + (bz - az) * (i + 0.5) / c, ry); };
+      side(s * x0, z1, s * x1, z1); side(s * x0, z0, s * x0, z1); side(s * x1, z0, s * x1, z1);
+      many(f, new BoxGeometry(0.05, 1.15, 0.05), M.dark, bars); many(f, new BoxGeometry(1, 0.045, 0.045), M.dark, rails);
+      for (const a of [0.75, -0.75]) { const o = box(f, M.dark, 1.35, 0.045, 0.045, s * (x0 + 1.4), 0.88, z1 + 0.04); o.rotation.z = a; }
+      bushes(f, row(5, i => [s * (x0 + 2.6 + i * 1.75), 0.95, 25.5 + (i % 2) * 0.5, 0.72 + (i * 7 % 4) * 0.09]));
+      const px = s * (x0 + 0.95), pz = 25.1; add(f, new CylinderGeometry(0.045, 0.06, 2.7, 10), M.dark, px, 1.6, pz); add(f, new CylinderGeometry(0.12, 0.2, 0.5, 10), M.dark, px, 0.5, pz); box(f, M.dark, 0.7, 0.05, 0.05, px, 2.85, pz); for (const e of [-1, 1]) lamp(f, px + e * 0.34, 3.2, pz);
+    }
+    if (k === 2) for (const s of [-1, 1]) {
+      // Shaded side: sago palms in square brick kerbs, one to each arch
+      const at4 = row(4, i => [s * (10.71 + i * 1.99), 25.9]); box(f, M.pink, 10, 0.02, 0.9, s * 13.7, 0.3, 24.3);
+      for (const [x, zz] of at4) { for (const [dx, dz, w, d] of [[0, 0.6, 1.36, 0.16], [0, -0.6, 1.36, 0.16], [0.6, 0, 0.16, 1.1], [-0.6, 0, 0.16, 1.1]]) box(f, brown, w, 0.2, d, x + dx, 0.3, zz + dz); box(f, soil, 1.1, 0.06, 1.1, x, 0.3, zz); }
+      many(f, new CylinderGeometry(0.15, 0.2, 0.6, 9), M.trunk, at4.map(([x, zz]) => [x, 0.6, zz])); many(f, sago, mat('#4d7a38', { side: DoubleSide }), at4.map(([x, zz], i) => [x, 0.9, zz, 1.3, 1.45, 1.3, i * 1.3]));
+    }
     // Great grey half-dome, with its ring of little pierced windows
-    const ring = add(f, new CylinderGeometry(7.5, 7.5, 1.3, 48), M.brick, 0, Y + 0.5, 8); ring.castShadow = false; for (let i = 0; i < 11; i++) { const a = (i - 5) * 0.27, w = box(f, M.cream, 0.62, 0.85, 0.12, Math.sin(a) * 7.5, Y + 0.12, 8 + Math.cos(a) * 7.5); w.rotation.y = a; }
-    dome(f, M.grey, 7.3, 0, Y + 1.15, 8, 0.72);
-    dome(f, M.grey, 2.75, 12.6, Y, 12.6, 0.92);
+    const ring = add(f, new CylinderGeometry(7.25, 7.25, 0.75, 48), M.cream, 0, L3 + 0.3, 8.7); ring.castShadow = false; add(f, new CylinderGeometry(7.5, 7.35, 0.4, 48), M.brick, 0, L3 + 0.85, 8.7); for (let i = 0; i < 13; i++) { const a = (i - 6) * 0.235, w = box(f, M.brick, 0.5, 0.5, 0.1, Math.sin(a) * 7.25, L3 + 0.08, 8.7 + Math.cos(a) * 7.25); w.rotation.y = a; }
+    dome(f, M.lead, 7.4, 0, L3 + 1.05, 8.9, 0.67);
+    dome(f, M.lead, 2.8, 10.85, L3, 10.85, 1.04);
   }
   for (const x of [-1, 1]) for (const z of [-1, 1]) minaret(g, x * 21.6, z * 21.6);
-  const T = Y + 7.2; box(g, M.cream, 15, 7.2, 15, 0, Y, 0); box(g, M.brick, 16.2, 0.5, 16.2, 0, T, 0); box(g, M.cream, 15.4, 0.1, 15.4, 0, T + 0.46, 0);
-  for (const x of [-1, 1]) for (const z of [-1, 1]) dome(g, M.grey, 1.45, x * 6.1, T + 0.5, z * 6.1, 1.05);
-  add(g, new CylinderGeometry(6.1, 6.3, 0.9, 48), M.brick, 0, T + 0.95, 0); many(g, new BoxGeometry(0.34, 0.7, 0.2), M.cream, row(40, i => { const a = i / 40 * Math.PI * 2; return [Math.sin(a) * 6.22, T + 1, Math.cos(a) * 6.22, 1, 1, 1, a]; }));
-  const tiles = new MeshStandardMaterial({ color: '#ffffff', metalness: 0.32, roughness: 0.34, emissive: '#5a3600', emissiveIntensity: 0.25, map: painted(1024, 256, (x, w, h) => { x.fillStyle = '#e0a838'; x.fillRect(0, 0, w, h); for (let i = 0; i < 64; i++) for (let j = 0; j < 14; j++) { x.fillStyle = `rgba(${rnd() > 0.5 ? '255,225,140' : '120,70,0'},${rnd() * 0.14})`; x.fillRect(i * 16, j * 18.3, 16, 18.3); } x.strokeStyle = 'rgba(110,66,8,.2)'; x.lineWidth = 1; for (let i = 0; i < 64; i++) { x.beginPath(); x.moveTo(i * 16, 0); x.lineTo(i * 16, h); x.stroke(); } for (let j = 0; j < 14; j++) { x.beginPath(); x.moveTo(0, j * 18.3); x.lineTo(w, j * 18.3); x.stroke(); } }) });
-  const main = add(g, new SphereGeometry(6.2, 64, 28, 0, Math.PI * 2, 0, Math.PI * 0.55), tiles, 0, T + 2.4, 0); main.scale.y = 1.1; collar(g, 6.2, 0, T + 2.4, 0, 1.1); finial(g, 0, T + 9.1, 0, 1.15);
+  for (const x of [-1, 1]) for (const z of [-1, 1]) { add(g, new CylinderGeometry(1.46, 1.46, 0.95, 24), M.lead, x * 5.65, L4 + 0.48, z * 5.65); dome(g, M.lead, 1.46, x * 5.65, L4 + 0.95, z * 5.65, 1.03); }
+  add(g, new CylinderGeometry(5.55, 5.75, 1.4, 48), M.brick, 0, L4 + 0.7, 0); many(g, new BoxGeometry(0.34, 0.7, 0.2), M.cream, row(40, i => { const a = i / 40 * Math.PI * 2; return [Math.sin(a) * 5.66, L4 + 0.95, Math.cos(a) * 5.66, 1, 1, 1, a]; })); add(g, new CylinderGeometry(5.95, 5.6, 0.45, 48), M.brick, 0, L4 + 1.6, 0); add(g, new CylinderGeometry(5.7, 5.95, 0.4, 48), M.brick, 0, L4 + 2, 0);
+  const main = add(g, new SphereGeometry(5.5, 64, 28, 0, Math.PI * 2, 0, Math.PI * 0.55), tiles, 0, L4 + 3, 0); main.scale.y = 1.11; collar(g, 5.5, 0, L4 + 3, 0, 1.11); finial(g, 0, 25.1, 0, 1.48);
   return g;
 }
 // A mosque gate: striped arches with pierced screens, stone flowers, a fluted gold dome
@@ -734,7 +851,7 @@ function mosqueGate(to, [x, z], ry, arabic, english, number) {
       bands(f, k * 5.35, -0.1, 0.78, 1.75, 0.6, 13); grille(f, k * 5.35, 0.78, 1.75, -0.42);
       for (let i = 0; i < 5; i++) add(f, M2.star, M2.black, k * 2.72, 1.5 + i * 0.5, 0);
       const disc = add(f, new CylinderGeometry(0.34, 0.34, 0.06, 32), M.deep, k * 2.5, 4.25, 0.02); disc.rotation.x = Math.PI / 2;
-      if (number) flat(f, 0.6, 0.6, new MeshStandardMaterial({ transparent: true, depthWrite: false, map: painted(128, 128, c => { c.textAlign = 'center'; c.fillStyle = '#f4efe0'; const [a, b] = k < 0 ? ['GATE', number] : ['باب', '٠١٢٣٤٥٦'[number]]; c.font = '700 30px "Instrument Sans",sans-serif'; c.fillText(a, 64, k < 0 ? 48 : 104); c.font = '700 58px "Instrument Sans",sans-serif'; c.fillText(b, 64, k < 0 ? 100 : 64); }) }), k * 2.5, 4.25, 0.06);
+      if (number) flat(f, 0.6, 0.6, new MeshStandardMaterial({ transparent: true, depthWrite: false, map: painted(128, 128, c => { c.textAlign = 'center'; c.fillStyle = '#f4efe0'; const [a, b] = k < 0 ? ['GATE', number] : ['باب', '٠١٢٣٤٥٦'[number]]; c.font = '700 30px "Instrument Sans",sans-serif'; c.fillText(a, 64, k < 0 ? 48 : 104); c.fillStyle = '#e3b54e'; c.font = '700 58px "Instrument Sans",sans-serif'; c.fillText(b, 64, k < 0 ? 100 : 64); }) }), k * 2.5, 4.25, 0.06);
       // Knot finials beside the name
       for (const a of [0, 1.1, 2.2]) { const o = add(f, new TorusGeometry(0.15, 0.022, 6, 20), M2.black, k * 2.55, 5.85, 0.03); o.scale.x = 0.6; o.rotation.z = a; } box(f, M2.black, 0.5, 0.03, 0.03, k * 2.75, 5.84, 0.03);
     }
@@ -884,12 +1001,14 @@ function grass(to, patches) {
   for (const poly of patches) { const q = poly.map(a => at(...a)); ground(to, m, q, 0.045); const xs = q.map(a => a[0]), zs = q.map(a => a[1]), n = 1500; for (let i = 0; i < n; i++) { const x = Math.min(...xs) + rnd() * (Math.max(...xs) - Math.min(...xs)), z = Math.min(...zs) + rnd() * (Math.max(...zs) - Math.min(...zs)); if (inside([x, z], q)) blades.push([x, 0.1, z, 0.7 + rnd(), 0.3 + rnd() * 0.8, 0.7 + rnd(), i]); } }
   const b = new BufferGeometry(), p = []; for (let i = 0; i < 9; i++) { const a = i * 2.4, c = Math.cos(a), s = Math.sin(a); p.push(c * 0.05 - s * 0.03, -0.12, s * 0.05 + c * 0.03, c * 0.05 + s * 0.03, -0.12, s * 0.05 - c * 0.03, c * 0.28, 0.16 + (i % 3) * 0.06, s * 0.28); } b.setAttribute('position', new Float32BufferAttribute(p, 3)); b.computeVertexNormals(); many(to, b, mat('#86a53a', { side: DoubleSide }), blades);
 }
-function trees(to, spots) {
+function trees(to, spots, flowering = 0) {
   const puffs = [], trunks = [];
   for (const [x, z, r, h] of spots) { trunks.push([x, h / 2, z, r * 0.1 + 0.05, h, r * 0.1 + 0.05]); for (let i = 0; i < 16; i++) { const a = i * 2.4, d = r * Math.sqrt(i / 16) * 0.82, s = r * (0.3 + rnd() * 0.2); puffs.push([x + Math.cos(a) * d, h + r * (0.1 + rnd() * 0.45), z + Math.sin(a) * d, s, s * 0.8, s, a]); } }
   many(to, new CylinderGeometry(1, 1.3, 1, 7), M.trunk, trunks); const o = many(to, (() => { const g = new SphereGeometry(1, 11, 8), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const k = 0.86 + 0.28 * Math.abs(Math.sin(p.getX(i) * 9 + p.getY(i) * 7) * Math.cos(p.getZ(i) * 8)); p.setXYZ(i, p.getX(i) * k, p.getY(i) * k, p.getZ(i) * k); } g.computeVertexNormals(); return g; })(), mat('#ffffff'), puffs), c = new Color(); puffs.forEach((_, i) => o.setColorAt(i, c.set(['#47702f', '#557f38', '#3d6329', '#658a40'][i % 4])));
+  // The small trees of the mosque court are frangipani, in white flower when they were photographed
+  if (flowering) { const b = []; puffs.forEach(([x, y, z, q], i) => { if (spots[Math.floor(i / 16)][2] < flowering) for (let k = 0; k < 30; k++) { const u = dice(i * 30 + k) * 1.5 - 0.5, t = dice(i * 30 + k + 0.5) * 6.28, v = Math.sqrt(1 - Math.min(u * u, 1)); b.push([x + Math.cos(t) * v * q * 1.04, y + u * q * 0.84, z + Math.sin(t) * v * q * 1.04, 0.03 + dice(i + k * 3.7) * 0.03]); } }); many(to, new SphereGeometry(1, 6, 4), mat('#f6efdc'), b).castShadow = false; }
   // Trees near the walk get a shell of leaves over those round crowns
-  const close = puffs.map((p, i) => [p, i]).filter(([p]) => Math.hypot(p[0] - 95, p[2] - 80) < 175);
+  const close = puffs.map((p, i) => [p, i]).filter(([p]) => Math.hypot(p[0] - 95, p[2] - 80) < 195);
   if (!close.length) return;
   const l = many(to, leafShell(), M.leaves, close.map(([p]) => p)); l.userData.web = true; l.castShadow = false;
   close.forEach(([, i], k) => l.setColorAt(k, c.set(['#6f9a48', '#7fae57', '#5f8a40', '#93b860'][i % 4])));
@@ -917,7 +1036,7 @@ const PLOT = [[2, 640], [0, 612], [335, 346], [345, 378], [372, 378], [395, 352]
 const FIELD = [[205, 852], [330, 826], [430, 806], [520, 775], [585, 850], [592, 900], [545, 985], [485, 1062], [380, 985], [240, 940], [160, 925]];
 const YARD = [[600, 470], [700, 480], [845, 690], [850, 900], [760, 920], [600, 925], [560, 780]];
 const SQUARE = [[100, 846], [250, 832], [400, 806], [500, 768], [565, 705], [602, 610], [632, 510]];
-const ROADS = [[[-260, 20], [0, 135], [250, 300], [370, 306], [560, 362], [860, 438], [1280, 690], [1600, 900]], [[-250, 760], [0, 560], [200, 412], [290, 326], [370, 306]], [[905, 450], [960, 330], [1060, 130], [1150, -60], [1190, -260]], [[-160, 800], [0, 850], [105, 960], [150, 1080], [155, 1500]], [[150, 985], [250, 965], [350, 1005], [480, 1082], [560, 1020], [640, 975], [660, 1080], [680, 1450]]];
+const ROADS = [[[-260, 20], [0, 135], [250, 300], [370, 306], [560, 362], [860, 438], [1280, 690], [1600, 900]], [[-250, 735], [0, 527], [200, 379], [290, 316], [370, 304]], [[905, 450], [960, 330], [1060, 130], [1150, -60], [1190, -260]], [[-160, 800], [0, 850], [105, 960], [150, 1080], [155, 1500]], [[150, 985], [250, 965], [350, 1005], [480, 1082], [560, 1020], [640, 975], [660, 1080], [680, 1450]]];
 
 // The palace stands on a low rise: the ground falls about 0.8 m from the gate to the basin, worked out from the drone picture
 export const RISE = 0.79;
@@ -938,6 +1057,57 @@ function slope(to) {
   const g = new BufferGeometry(); g.setAttribute('position', new Float32BufferAttribute(v, 3)); g.setAttribute('uv', new Float32BufferAttribute(uv, 2)); g.setIndex(ix); g.computeVertexNormals();
   add(to, g, M.forecourt).castShadow = false;
 }
+// The mosque's court, traced from the satellite picture: pink plots with pale lines nested inside, edged in cream and brown kerb stones
+function plots(to) {
+  const all = [[[700, 288], [768, 488], [515, 568], [486, 470]], [[753, 202], [895, 152], [930, 250], [783, 305]], [[793, 345], [950, 290], [990, 415], [835, 465]], [[938, 75], [1030, 45], [1082, 193], [965, 237]], [[1147, 12], [1270, 55], [1293, 110], [1175, 148]], [[868, 530], [1008, 490], [1040, 610], [903, 660]], [[912, 690], [1062, 640], [1086, 718], [945, 752]], [[1108, 635], [1218, 590], [1247, 668], [1140, 708]], [[1308, 512], [1397, 497], [1387, 630], [1345, 632]], [[568, 652], [790, 562], [863, 755], [640, 830]]]
+    .map(p => p.map(([x, y]) => [(x - 1207) * 0.1543, (y - 358) * 0.1543]));
+  const line = [], kerb = [[], []];
+  for (const p of all) {
+    ground(to, M.pink, p, 0.11); const cx = p.reduce((t, q) => t + q[0], 0) / 4, cz = p.reduce((t, q) => t + q[1], 0) / 4;
+    const ring = (k, w, put) => p.forEach((a, i) => { const b = p[(i + 1) % 4], f = q => [cx + (q[0] - cx) * k, cz + (q[1] - cz) * k], [A, B] = [f(a), f(b)], l = Math.hypot(B[0] - A[0], B[1] - A[1]); put(A, B, l, Math.atan2(A[1] - B[1], B[0] - A[0]), w); });
+    for (const k of [0.86, 0.8, 0.58, 0.5]) ring(k, 0.16, (A, B, l, ry, w) => line.push([(A[0] + B[0]) / 2, 0.118, (A[1] + B[1]) / 2, l + w, 1, w, ry]));
+    // An eight-pointed star in the middle
+    const r = Math.min(...p.map(q => Math.hypot(q[0] - cx, q[1] - cz))) * 0.2; for (const o of [0, Math.PI / 4]) for (let i = 0; i < 4; i++) { const t = 0.337 + o + i * Math.PI / 2; line.push([cx + Math.sin(t) * r, 0.119, cz + Math.cos(t) * r, r * 2, 1, 0.14, t]); }
+    ring(1, 0, (A, B, l, ry) => { const n = Math.round(l / 0.55); for (let i = 0; i < n; i++) { const t = (i + 0.5) / n; kerb[i % 2].push([A[0] + (B[0] - A[0]) * t, 0.17, A[1] + (B[1] - A[1]) * t, l / n, 1, 1, ry]); } });
+  }
+  many(to, new BoxGeometry(1, 0.012, 1), mat('#ead5c6'), line).castShadow = false;
+  many(to, new BoxGeometry(1, 0.2, 0.2), mat('#e6d3a8'), kerb[0]); many(to, new BoxGeometry(1, 0.2, 0.2), mat('#70402f'), kerb[1]);
+}
+// The wall round the mosque, from street pictures: long stone panels, square pillars with a lantern and iron grilles between, two red courses low down, then a hedge and a railing on a brick-red plinth
+function boundary(to, runs, clear) {
+  const sand = new MeshStandardMaterial({ roughness: 0.85, map: painted(512, 512, (c, w, h) => { c.fillStyle = '#9c7a4c'; c.fillRect(0, 0, w, h); for (let j = 0; j < 8; j++) for (let i = -1; i < 5; i++) { c.fillStyle = ['#cba873', '#c5a16b', '#d0ae7a', '#c8a56f'][(i * 3 + j * 5 + 20) % 4]; c.fillRect(i * 128 + (j % 2) * 64 + 1.5, j * 64 + 1.5, 125, 61); } }) });
+  const grille = new MeshStandardMaterial({ transparent: true, alphaTest: 0.4, side: DoubleSide, roughness: 0.5, map: painted(256, 256, (c, w) => { c.strokeStyle = '#6d6a66'; c.lineWidth = 12; c.strokeRect(6, 6, w - 12, w - 12); c.lineWidth = 9; const l = (...v) => { c.beginPath(); c.moveTo(v[0], v[1]); for (let i = 2; i < v.length; i += 2) c.lineTo(v[i], v[i + 1]); c.stroke(); }; l(128, 0, 128, 256); l(0, 128, 256, 128); l(0, 0, 256, 256); l(256, 0, 0, 256); l(128, 40, 216, 128, 128, 216, 40, 128, 128, 40); c.strokeRect(66, 66, 124, 124); c.lineWidth = 12; c.beginPath(); c.arc(128, 128, 14, 0, 7); c.stroke(); }) });
+  const panel = [], cap = [], red = [], base = [], iron = [], pillar = [], slit = [], top = [], lamp = [], hedge = [], plinth = [], rail = [];
+  for (const pts of runs) pts.forEach((b, i) => {
+    if (!i) return; const a = pts[i - 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]), ry = Math.atan2(a[1] - b[1], b[0] - a[0]), c = Math.cos(ry), n = Math.sin(ry), units = Math.max(1, Math.round(l / 8.2)), U = l / units;
+    // u runs along the wall, v into the court
+    const put = (list, u, v, y, w, h, d) => { const x = a[0] + c * u + n * v, z = a[1] - n * u + c * v; if (clear(x, z)) list.push([x, y + h / 2, z, w, h, d, ry]); };
+    for (let k = 0; k < units; k++) {
+      const o = k * U, p = U - 0.7 - 3.1, v = 1.7;
+      put(pillar, o + 0.35, v, 0, 0.7, 2.75, 0.6); put(slit, o + 0.35, v - 0.31, 0.75, 0.16, 1.8, 0.03); put(top, o + 0.35, v, 2.75, 0.86, 0.13, 0.76); put(lamp, o + 0.35, v, 2.88, 1, 1, 1);
+      for (const [e, w] of [[1.475, 1.55], [U - 0.775, 1.55]]) { put(base, o + e, v, 0, w, 0.62, 0.3); put(red, o + e, v, 0.62, w, 0.5, 0.31); put(iron, o + e, v, 1.12, w, 1.42, 1); }
+      put(panel, o + 2.25 + p / 2, v, 0, p, 2.62, 0.36); put(cap, o + 2.25 + p / 2, v, 2.62, p + 0.14, 0.12, 0.5); for (const y of [0.62, 0.95]) put(red, o + 2.25 + p / 2, v, y, p + 0.01, 0.17, 0.38);
+      for (let q = 0; q < 3; q++) { const e = o + (q + 0.5) * U / 3, w = U / 3; put(hedge, e, 0.75, 0, w, 1.05, 0.85); put(plinth, e, 0, 0, w, 0.48, 0.3); for (const y of [0.6, 1.2]) put(rail, e, 0, y, w, 0.04, 0.04); const m = Math.round(w / 0.16); for (let j = 0; j < m; j++) put(rail, e + ((j + 0.5) / m - 0.5) * w, 0, 0.47, 0.022, 0.8, 0.022); }
+    }
+  });
+  const one = new BoxGeometry(1, 1, 1), run = (m, list) => many(to, one, m, list);
+  run(sand, [...panel, ...base, ...pillar]); run(mat('#8a4434'), red); run(M.brick, [...cap, ...top]); run(mat('#7d3f30'), slit); run(mat('#7d4034'), plinth); run(M.iron, rail); run(M.hedge, hedge);
+  many(to, new PlaneGeometry(1, 1), grille, iron).castShadow = false;
+  const at1 = (geo, y, m) => many(to, geo.translate(0, y - 0.5, 0), m, lamp);
+  at1(new CylinderGeometry(0.17, 0.1, 0.42, 6), 0.42, mat('#4a433b', { roughness: 0.4 })); at1(new ConeGeometry(0.21, 0.3, 6), 0.78, M.dark); at1(new CylinderGeometry(0.03, 0.09, 0.22, 8), 0.11, M.dark); at1(new SphereGeometry(0.035, 8, 6), 0.96, M.dark);
+}
+// A wash house in the court: cut stone, tall narrow windows down both sides, and a porch of striped arches across one end
+function washHouse(to, p, men) {
+  const h = 4.9, q = p.map(a => at(...a, h)), l = Math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1]), k = 3 / l, mix = (a, b) => [b[0] + (a[0] - b[0]) * k, b[1] + (a[1] - b[1]) * k], e1 = mix(q[0], q[1]), e2 = mix(q[3], q[2]);
+  block(to, ashlar(), M.slab, [q[0], e1, e2, q[3]], h - 0.06); block(to, M.cream, M.slab, q, 0.12, h - 0.12); ground(to, M.pink, q, 0.14);
+  const arched = (A, B, list, spring) => { const [g, L] = facing(to, A, B), s = new Shape(); s.moveTo(0, 0); s.lineTo(L, 0); s.lineTo(L, h); s.lineTo(0, h); s.closePath(); s.holes = list(L).map(([x, r]) => roundDoor(x, r, spring)); add(g, extrude(s, 0.36), ashlar(), 0, 0, -0.36); for (const [x, r] of list(L)) striped(g, x, 0.02, r, spring, r > 0.9 ? 0.34 : 0.27, 7, 0, false, M.trim); return [g, L]; };
+  const [g, L] = arched(q[2], q[1], w => { const r = w / 5 * 0.345; return row(5, i => [(i + 0.5) * w / 5, r]); }, 2.15);
+  if (men) { flat(g, 4.2, 0.62, label('مكان الوضوء للرجال', '700 112px "Geeza Pro","Noto Naskh Arabic",serif', '#2a211c', 1024, 160), L / 2, 4.28, 0.05); flat(g, 3.4, 0.5, label('MEN ABLUTION', '700 110px "Instrument Sans",sans-serif', '#2a211c', 1024, 150), L / 2, 3.72, 0.05); }
+  arched(q[1], e1, w => [[w / 2, 1]], 2.35); arched(e2, q[2], w => [[w / 2, 1]], 2.35);
+  const frame = mat('#8d6f55');
+  for (const [A, B] of [[e1, q[0]], [q[3], e2]]) { const [f, W] = facing(to, A, B), n = Math.floor((W - 1) / 1.75); for (let i = 0; i < n; i++) { const x = W / 2 + (i - (n - 1) / 2) * 1.75; box(f, frame, 0.74, 2.2, 0.05, x, 1.95, 0); box(f, M.glass, 0.5, 2.05, 0.04, x, 2.02, 0.02); box(f, frame, 0.84, 0.12, 0.14, x, 4.12, 0.02); } }
+  q.forEach((a, i) => { const b = q[(i + 1) % 4], w = Math.hypot(b[0] - a[0], b[1] - a[1]), ry = Math.atan2(a[1] - b[1], b[0] - a[0]); for (const [y, t, d] of [[0, 0.14, 0.36], [0.14, 0.16, 0.56], [0.3, 0.12, 0.74]]) box(to, M.brick, w + d, t, d, (a[0] + b[0]) / 2, h + y, (a[1] + b[1]) / 2, ry); });
+}
 function setting(scene) {
   const g = ground(scene, M.ground, row(48, i => [Math.cos(i / 24 * Math.PI) * 780, Math.sin(i / 24 * Math.PI) * 780]).reverse(), -0.06); g.castShadow = false;
   ground(scene, M.forecourt, px(YARD), 0);
@@ -946,30 +1116,39 @@ function setting(scene) {
   // The road between mosque and palace
   strip(scene, M.road, px(SQUARE), 11, 0.03); ground(scene, M.earth, px(FIELD), 0.035); ground(scene, M.forecourt, px([[556, 700], [628, 690], [606, 780], [640, 900], [585, 860], [520, 772]]), 0.028);
   // The mosque's plot: paving, lawns, boundary wall with its black and white kerb
-  ground(scene, M.path, px(PLOT), 0.08);
-  for (const p of [[[208, 462], [282, 428], [300, 520], [212, 522]], [[288, 398], [336, 396], [368, 478], [308, 486]], [[404, 384], [470, 396], [496, 452], [424, 470]], [[210, 540], [315, 516], [330, 590], [248, 618]], [[50, 608], [168, 528], [204, 632], [78, 676]], [[258, 652], [328, 630], [372, 700], [282, 730]], [[290, 748], [372, 716], [458, 690], [468, 738], [330, 766]], [[498, 668], [552, 640], [548, 712], [512, 716]]]) ground(scene, M.pink, px(p), 0.11);
-  const gates = px([[484, 733], [570, 616], [367, 389], [166, 488], [18, 612], [8, 808], [367, 378]]), clear = (x, z) => gates.every(([a, b]) => Math.hypot(a - x, b - z) > 8.2);
-  const wallLine = px([...PLOT.slice(6), PLOT[0]]), posts = [], hedge = [], plinth = [], rail = [];
-  wallLine.forEach((b, i) => { if (!i) return; const a = wallLine[i - 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]), ry = Math.atan2(a[1] - b[1], b[0] - a[0]), n = Math.max(1, Math.round(L / 3.2)); for (let k = 0; k < n; k++) { const t = (k + 0.5) / n, x = a[0] + (b[0] - a[0]) * t, z = a[1] + (b[1] - a[1]) * t; if (!clear(x, z)) continue; const back = i < 4 ? 1.7 : 0, u = Math.sin(ry), v = Math.cos(ry);
-    posts.push([x + u * back, 0.85, z + v * back, L / n - 0.5, 1.7, 0.28, ry]); hedge.push([x + u * (back ? 0.7 : 1.4), 0.55, z + v * (back ? 0.7 : 1.4), L / n, 1.1, back ? 0.9 : 1.1, ry]);
-    if (back) { plinth.push([x, 0.24, z, L / n, 0.48, 0.3, ry]); for (const y of [0.62, 1.22]) rail.push([x, y, z, L / n, 0.04, 0.04, ry]); const c = Math.round(L / n / 0.16); for (let j = 0; j < c; j++) { const d = ((j + 0.5) / c - 0.5) * L / n; rail.push([x + v * d, 0.86, z - u * d, 0.022, 0.78, 0.022, ry]); } } } });
-  // Facing the palace the plot is edged by a brick-red plinth with an iron railing, the hedge behind it and the wall behind that
-  many(scene, new BoxGeometry(1, 1, 1), mat('#7d4034'), plinth); many(scene, new BoxGeometry(1, 1, 1), M.iron, rail);
-  many(scene, new BoxGeometry(1, 1, 1), M.cream, posts); many(scene, new BoxGeometry(1, 1, 1), M.hedge, hedge); many(scene, new BoxGeometry(0.55, 2.1, 0.55), M.cream, posts.map(([x, , z, l, , , ry]) => [x - Math.cos(ry) * (l / 2 + 0.25), 1.05, z + Math.sin(ry) * (l / 2 + 0.25), 1, 1, 1, ry])); many(scene, new BoxGeometry(0.66, 0.12, 0.66), M.brick, posts.map(([x, , z, l, , , ry]) => [x - Math.cos(ry) * (l / 2 + 0.25), 2.15, z + Math.sin(ry) * (l / 2 + 0.25), 1, 1, 1, ry]));
+  ground(scene, M.court, px(PLOT), 0.08);
+  plots(scene);
+  const gates = px([[484, 733], [570, 616], [367, 389], [166, 478], [158, 466], [24, 599], [14, 585], [8, 808], [367, 378], [364, 352]]), clear = (x, z) => gates.every(([a, b]) => Math.hypot(a - x, b - z) > 8.2);
+  const verge = px([[-9, 598], [324, 332]]), east = px([[398, 342], [616, 429]]);
+  ground(scene, M.court, px([[0, 612], [335, 346], [328, 337], [-5, 603]]), 0.08); ground(scene, M.court, px([[395, 352], [612, 438], [615, 433], [397, 346]]), 0.08);
+  for (const l of [verge, east]) strip(scene, M.concrete, l.map(([x, z]) => [x - (l === verge ? 1.4 : -0.6), z - 1.9]), 3, 0.05);
+  boundary(scene, [verge, east, px([...PLOT.slice(6), PLOT[0]])], clear);
   const kerb = new CatmullRomCurve3(px([[612, 470], [590, 600], [558, 730], [480, 758], [330, 792], [160, 828]]).map(p => new Vector3(p[0], 0, p[1]))).getSpacedPoints(190), k = many(scene, new BoxGeometry(0.98, 0.2, 0.22), mat('#ffffff'), kerb.slice(1).map((p, i) => [(p.x + kerb[i].x) / 2, 0.12, (p.z + kerb[i].z) / 2, 1, 1, 1, Math.atan2(kerb[i].z - p.z, p.x - kerb[i].x)])), c = new Color();
   for (let i = 0; i < 190; i++) k.setColorAt(i, c.set(i % 2 ? '#22211f' : '#f0efec'));
   // Ablution houses, offices, fountain and the checkered awning
-  for (const [p, h] of [[[[205, 444], [262, 396], [284, 420], [228, 468]], 4.6], [[[60, 564], [122, 514], [140, 540], [82, 588]], 4.6], [[[52, 788], [130, 788], [130, 822], [52, 822]], 4.6], [[[568, 548], [594, 468], [606, 472], [584, 552]], 4], [[[-60, 640], [2, 650], [50, 780], [20, 800], [-60, 810]], 7.5]]) { const q = p.map(a => at(...a, h)); block(scene, M.cream, h > 7 ? M.tealRoof : M.slab, q, h); q.forEach((a, i) => { const b = q[(i + 1) % q.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]), ry = Math.atan2(a[1] - b[1], b[0] - a[0]); box(scene, M.brick, L + 0.5, 0.35, 0.5, (a[0] + b[0]) / 2, h, (a[1] + b[1]) / 2, ry); if (L > 14) { const f = new Group(); f.position.set(a[0], 0, a[1]); f.rotation.y = ry; scene.add(f); const n = Math.floor(L / 2.6); for (const s of [1, -1]) for (let i = 0; i < n; i++) { const x = (i + 0.5) * L / n; box(f, M.dark, 1.5, 2.6, 0.06, x, 0.1, s * 0.02); striped(f, x, s * 0.06, 0.75, 2, 0.3, 7, 0.1, false); } } }); }
-  const [fx, fz] = at(228, 645, 1.5); add(scene, new CylinderGeometry(2.6, 2.6, 0.7, 8), M.cream, fx, 0.35, fz); add(scene, new CylinderGeometry(1.1, 2.1, 0.7, 24), M.greyRoof, fx, 1, fz); add(scene, new CylinderGeometry(0.5, 0.6, 1, 16), M.greyRoof, fx, 1.7, fz);
+  washHouse(scene, [[205, 444], [262, 396], [284, 420], [228, 468]], true); washHouse(scene, [[60, 564], [122, 514], [140, 540], [82, 588]]); washHouse(scene, [[52, 788], [130, 788], [130, 822], [52, 822]]);
+  for (const [p, h] of [[[[568, 548], [594, 468], [606, 472], [584, 552]], 4], [[[-60, 640], [2, 650], [50, 780], [20, 800], [-60, 810]], 7.5]]) { const q = p.map(a => at(...a, h)); block(scene, ashlar(), h > 7 ? M.tealRoof : M.slab, q, h); q.forEach((a, i) => { const b = q[(i + 1) % q.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]), ry = Math.atan2(a[1] - b[1], b[0] - a[0]); box(scene, M.brick, L + 0.5, 0.35, 0.5, (a[0] + b[0]) / 2, h, (a[1] + b[1]) / 2, ry); }); }
+  // The big screen that stands behind the wall by Gate 6
+  { const [g, L] = facing(scene, [-27, -54.5], [-33.3, -51.9]); box(g, M.slot, L, 4.2, 0.35, L / 2, 3.6, 0); box(g, mat('#1b1c20', { roughness: 0.45 }), L - 0.12, 4.08, 0.02, L / 2, 3.66, 0.19); for (const x of [0.8, L / 2, L - 0.8]) box(g, M.greyRoof, 0.25, 3.6, 0.25, x, 0, 0); }
+  const [fx, fz] = at(228, 645, 1.5); {
+    // Curved granite steps between four piers, round an eight-sided slatted cone
+    const g = new Group(); g.position.set(fx, 0, fz); g.rotation.y = 0.337; scene.add(g); const slats = mat('#ffffff', { map: painted(512, 32, (c, w, h) => { c.fillStyle = '#6e6a70'; c.fillRect(0, 0, w, h); c.fillStyle = '#4a474d'; for (let i = 0; i < 64; i++) c.fillRect(i * 8, 0, 1.6, h); }) });
+    const turn = (m, r0, r1, h, y, n = 40) => add(g, new CylinderGeometry(r1, r0, h, n).rotateY(Math.PI / n), m, 0, y + h / 2, 0);
+    turn(M.pink, 5, 5, 0.12, 0.02); turn(M.granite, 3.9, 3.9, 0.72, 0.1); turn(M.granite, 3.35, 3.35, 1.25, 0.1); turn(M.slot, 3.05, 3.05, 0.03, 1.33); turn(M.greyRoof, 2.35, 2.35, 0.42, 1.2, 8); turn(slats, 2.4, 1, 0.62, 1.62, 8); turn(M.greyRoof, 0.85, 0.85, 0.34, 2.24, 24);
+    for (let i = 0; i < 4; i++) { const q = new Group(); q.rotation.y = Math.PI / 4 + i * Math.PI / 2; g.add(q); box(q, M.granite, 0.5, 1.5, 1.35, 0, 0.1, 3.55); }
+  }
   const aw = at(172, 738, 3.5), tent = new Group(); tent.position.set(aw[0], 0, aw[1]); tent.rotation.y = 0.34; scene.add(tent);
   const cap = new ConeGeometry(Math.SQRT1_2, 1, 4, 1, true).rotateY(Math.PI / 4), W = 5.4, V = 5.6; for (const [k, m] of [[0, '#8c7068'], [1, '#e9e3d8']]) many(tent, cap, mat(m, { side: DoubleSide }), row(24, i => [(i % 6 - 2.5) * W, 3.85, (Math.floor(i / 6) - 1.5) * V, W, 0.9, V]).filter((_, i) => (i % 6 + Math.floor(i / 6)) % 2 === k));
   many(tent, new CylinderGeometry(0.06, 0.06, 3.4), M.slot, row(35, i => [(i % 7 - 3) * W, 1.7, (Math.floor(i / 7) - 2) * V]));
   // The gates
-  const face = 0.337; [[484, 741, face - 0.1, 'باب الشيخ ذو القرنين الغمبري', 'SHEIKH SULU GAMBARI GATE', 2], [570, 624, Math.PI / 2 + 0.2, 'باب الشيخ عالم', 'SHEIKH ALIMI GATE', 1], [367, 397, 0.05, 'باب الدكتور أبوبكر سركي', 'DR. ABUBAKAR SARAKI GATE', 6], [166, 496, 0.7, 'باب الشيخ آدم عبد الله الإلوري', 'SHEIKH ADAM ABDULLAHI AL-ILORY GATE', 5], [18, 620, 0.7, 'باب الشيخ محمد كمال الدين', 'SHEIKH MUHAMMAD KAMALDEEN GATE', 4], [8, 815, Math.PI / 2, '', '', 3]].forEach(([a, b, ...q]) => mosqueGate(scene, at(a, b, 7), ...q));
-  kofar(scene, at(126, 862, 8.6), Math.PI / 2, 'KOFAR SHEIKH ALIMI'); kofar(scene, at(656, 508, 8), -0.28, 'KOFAR SHEIKH ABDULSALAM'); shitta(scene); lane(scene);
+  const face = 0.337; [[484, 741, face - 0.1, 'باب الشيخ ذو القرنين الغمبري', 'SHEIKH SULU GAMBARI GATE', 2], [570, 624, Math.PI / 2 + 0.2, 'باب الشيخ عالم', 'SHEIKH ALIMI GATE', 1], [367, 397, 0.05, 'باب الدكتور أبوبكر سركي', 'DR. ABUBAKAR SARAKI GATE', 6], [168, 487, 0.7, 'باب الشيخ آدم عبد الله الإلوري', 'SHEIKH ADAM ABDULLAHI AL-ILORY GATE', 5], [24, 608, 0.7, 'باب الشيخ محمد كمال الدين', 'SHEIKH MOHAMMAD KAMALDEEN GATE', 4], [8, 815, Math.PI / 2, '', '', 3]].forEach(([a, b, ...q]) => mosqueGate(scene, at(a, b, 7), ...q));
+  kofar(scene, at(126, 862, 8.6), Math.PI / 2, 'KOFAR SHEIKH ALIMI'); kofar(scene, at(656, 508, 8), -0.28, 'KOFAR SHEIKH ABDULSALAMI'); shitta(scene); lane(scene);
   palms(scene, [[180, 498, 6], [240, 542, 6], [270, 522, 5.5], [288, 462, 6], [330, 500, 5], [350, 494, 5], [322, 562, 6.5], [350, 662, 6], [342, 692, 5.5], [332, 720, 5.5], [402, 694, 5], [420, 688, 5.5], [382, 745, 6], [490, 418, 6], [522, 488, 5], [520, 466, 5], [70, 754, 7], [160, 664, 5.5], [535, 672, 5], [505, 678, 4.5], [305, 618, 4.5]].map(([a, b, h]) => [...at(a, b, 4), h]));
-  trees(scene, [[300, 392, 4, 4], [318, 400, 4.6, 4], [240, 496, 3.2, 2.6], [210, 486, 2, 2], [268, 576, 2.8, 2.6], [332, 458, 1.8, 2], [440, 420, 2.2, 2.2], [466, 406, 2.2, 2.2], [405, 388, 2.2, 2.2], [425, 722, 3.8, 3.2], [280, 718, 2.2, 2.2], [304, 680, 1.9, 2], [258, 664, 1.9, 2], [137, 608, 1.8, 2], [38, 650, 2.6, 2.4], [42, 672, 2.4, 2.4], [300, 764, 2, 2], [215, 608, 2, 1.6], [240, 692, 1.8, 1.8], [525, 672, 1.5, 1.8]].map(([a, b, r, h]) => [...at(a, b, 3), r, h]));
-  for (const [a, b, l, r] of [[208, 590, 14, 1.35], [152, 663, 12, -0.3], [105, 690, 11, -0.3], [248, 712, 12, 1.2], [268, 766, 5, 1.4], [265, 632, 5, -0.3], [308, 618, 7, -0.3], [385, 432, 13, 1.35]]) { const [x, z] = at(a, b, 1); box(scene, M.hedge, l, 1, 1.7, x, 0, z, -r - 0.05); }
+  trees(scene, [[300, 392, 4, 4], [318, 400, 4.6, 4], [240, 496, 3.2, 2.6], [210, 486, 2, 2], [268, 576, 2.8, 2.6], [332, 458, 1.8, 2], [440, 420, 2.2, 2.2], [466, 406, 2.2, 2.2], [405, 388, 2.2, 2.2], [425, 722, 3.8, 3.2], [280, 718, 2.2, 2.2], [304, 680, 1.9, 2], [258, 664, 1.9, 2], [137, 608, 1.8, 2], [38, 650, 2.6, 2.4], [42, 672, 2.4, 2.4], [300, 764, 2, 2], [215, 608, 2, 1.6], [240, 692, 1.8, 1.8], [525, 672, 1.5, 1.8]].map(([a, b, r, h]) => [...at(a, b, 3), r, h]), 3);
+  for (const [a, b, l, r] of [[208, 590, 14, 1.35], [152, 663, 12, -0.3], [105, 690, 11, -0.3], [248, 712, 12, 1.2], [268, 766, 5, 1.4], [265, 632, 5, -0.3], [308, 618, 7, -0.3], [385, 432, 13, 1.35]]) { const [x, z] = at(a, b, 1); const g = new Group(), n = Math.round(l / 1.1); g.position.set(x, 0, z); g.rotation.y = -r - 0.05; scene.add(g);
+    const o = box(g, M.hedge, l, 1.1, 1.7, 0, 0.08, 0), u = o.geometry.attributes.uv; for (let i = 0; i < u.count; i++) u.setX(i, u.getX(i) * (i < 8 ? 0.6 : l / 2.4));
+    const top = many(g, leafShell(), M.leaves, row(Math.round(l / 0.55) * 3, i => [(Math.floor(i / 3) + 0.5) * 0.55 - l / 2, 1.1, (i % 3 - 1) * 0.6, 0.42, 0.2, 0.42, i])); const tint = new Color(); for (let i = 0; i < top.count; i++) top.setColorAt(i, tint.set(['#5f9238', '#74a746', '#4f7f30', '#86b552'][i * 7 % 4])); top.userData.web = true; top.castShadow = false;
+    for (const k of [0, 1]) many(g, new BoxGeometry(1, 0.2, 0.2), mat(k ? '#d9bf83' : '#633a2c'), row(n * 2, i => [((i % n) + 0.5) * l / n - l / 2, 0.16, i < n ? 1.1 : -1.1, l / n]).filter((_, i) => (i + (i >= n ? 1 : 0)) % 2 === k)); }
   // Solar street lights, as they stand along the road and the court
   const lamps = [[596, 655], [595, 769.5], [541, 770], [470, 780], [420, 796], [360, 808], [300, 818], [240, 826], [560, 860], [598, 880], [345, 636], [280, 640], [240, 640], [360, 480], [455, 700], [500, 690]].map(p => at(...p));
   many(scene, new CylinderGeometry(0.06, 0.09, 6.4, 8), M.greyRoof, lamps.map(([x, z]) => [x, 3.2 + lift(x, z), z])); many(scene, new BoxGeometry(1.5, 0.06, 0.95).rotateX(0.3), M.slot, lamps.map(([x, z], i) => [x, 6.5 + lift(x, z), z, 1, 1, 1, i])); many(scene, new BoxGeometry(0.2, 0.09, 0.8).translate(0, 0, 0.6), M.plainWhite, lamps.map(([x, z], i) => [x, 5.7 + lift(x, z), z, 1, 1, 1, i]));
@@ -1093,7 +1272,7 @@ export function build(onArt = () => {}, shadow = 4096) {
   Object.assign(sun.shadow.camera, { left: -135, right: 135, top: 105, bottom: -105, near: 10, far: 400 }); sun.target.position.set(20, 0, 45);
   sun.shadow.mapSize.set(shadow, shadow); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.06;
     setting(scene);
-  const m = mosque(); m.rotation.y = 0.337; scene.add(m);
+  const m = mosque(art); m.rotation.y = 0.337; scene.add(m); seed = 871137739; // so a change to the mosque never reshuffles the town window.__seed = seed;
   const up = new Group(); up.position.y = RISE; scene.add(up); slope(scene);
   northBlock(up);
   const left = wing(up, at(629.2, 673, 7.4), at(611.2, 773, 7.4), 6.8, { n: 17, low: row(8, i => [3.1 + i * 3.27, 3.27]), hall: 'SHEHU ABDULSALAM HALL' });
