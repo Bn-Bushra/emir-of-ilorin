@@ -196,3 +196,21 @@ dl{margin:0}dl>div{padding:1.1rem 0 1.4rem}dt{font-size:1.5rem;margin-bottom:.35
 :is(h3,h4,dt,summary,strong,.hairline>span).display:not(.h-xl,.h-lg,.h-md,.h-ch,.h-sub){font-family:var(--sans);font-weight:600;text-transform:none;font-size:1.25rem;line-height:1.3;word-spacing:0;letter-spacing:-.01em}
 :is(p,span).numeral.mist,.hairline>span.numeral{font:500 1rem/1.5 var(--sans)}
 @media(max-width:767px){.tour{min-height:42rem}.tour__chapters span:first-child{visibility:hidden;white-space:nowrap;display:block}.tour__chapters .on span:first-child{visibility:visible}.tour__chapters li:last-child span:first-child{direction:rtl}.tour__chapters{gap:.4rem}.tour__panel{padding-top:5rem}.tour__panel h2{font-size:1.875rem}.tour__go .link{margin-left:.25rem}}
+/* Phones. The question button shrinks to its icon so it never covers the tour's controls, and anything you tap is at least 44px. */
+@media(max-width:767px),(max-height:500px){
+.ask{padding:0;width:3.5rem;height:3.5rem;justify-content:center}.ask{font-size:0;gap:0}.ask svg{width:1.4rem;height:1.4rem}
+.tour{min-height:31rem}.tour__panel{padding-bottom:1.25rem}.tour__title{padding-bottom:5.5rem}.tour__go{gap:.5rem}.tour__go .tour__step{padding:0 .9rem}.tour__go [data-tour-play]{min-width:4.4rem}.tour__go .link{margin-left:0;margin-right:.35rem;font-size:.9375rem}
+.bar__home{min-height:44px}.photo__info::after{inset:-.6rem}.faq summary{min-height:44px;align-items:center}
+.foot ul{gap:0 2rem}.foot li a,.nav__foot a{display:inline-block;padding:.65rem 0;background-position:0 calc(100% - .5rem)}
+}
+/* The smallest phones: the four view buttons sit in one row, clear of the words. */
+@media(orientation:portrait) and (max-height:620px){.tour__tools{grid-template-columns:repeat(4,44px)}.tour__panel p{font-size:.95rem;line-height:1.35}.tour__go{margin-top:.6rem}}
+/* A phone on its side: little height, so headings follow the height and the tour's words move to the left half. */
+@media(orientation:landscape) and (max-height:500px){
+.hero h1{font-size:min(12vw,23svh)}.hero__text{padding-bottom:1.25rem}.hero__foot{margin-top:.5rem;font-size:1.1rem}.hero__foot span{display:none}
+.tour{min-height:0}.tour__title{padding:2rem var(--gut) 1rem}.tour__title h1{font-size:min(9vw,20svh)}
+.tour__panel{right:auto;width:min(34rem,72%);padding:1rem 1.5rem .5rem var(--gut);background:linear-gradient(90deg,#0b0b0be0 88%,#0b0b0b00)}.tour__panel h2{font-size:1.4rem}.tour__panel p{font-size:.95rem;line-height:1.35}.tour__go{margin-top:.4rem;gap:.4rem}
+.tour__tools{top:3.5rem}
+}
+/* Tablets: the governors' list keeps two columns, with the source under its entry. */
+@media(min-width:768px) and (max-width:1099px){.gov{gap:2.5rem}.gov__row{grid-template-columns:6.5rem minmax(0,1fr)}.gov__row .cite{grid-column:2}}
