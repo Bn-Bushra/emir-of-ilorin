@@ -23,6 +23,9 @@ PLASTER = {'white', 'plainWhite', 'cream', 'yellow', 'pink', 'panel'}
 PAINT = {'green', 'aqua', 'deep', 'blue', 'olive'}
 GROUND = {'road', 'earth', 'forecourt', 'sand', 'concrete', 'paving', 'ground', 'earth2', 'path', 'slab'}
 LEAF = {'leaf', 'hedge'}
+import os
+SCANS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../public/media/model/skin')
+SKINS = {'plaster': ('plaster', 2.4, 0.95, 0.004), 'paint': ('plaster', 2.4, 1.1, 0.004), 'stone': ('stone', 1.8, 0.9, 0.003), 'asphalt': ('asphalt', 4, 1, 0.006), 'sand': ('sand', 3.4, 0.75, 0.007), 'laterite': ('laterite', 3, 0.7, 0.009), 'concrete': ('concrete', 3, 0.8, 0.003), 'roof': ('roof', 3.2, 0.75, 0.004), 'metal': ('metal', 1.6, 0.8, 0.002), 'wood': ('wood', 1.2, 1, 0.003), 'bark': ('bark', 1.3, 1.3, 0.012), 'palm': ('palm', 1.4, 1.2, 0.008)}  # as in src/palace3d.mjs
 
 def wear(m):
     nt = m.node_tree; N = nt.nodes; L = nt.links
@@ -48,6 +51,22 @@ def wear(m):
         p = node('ShaderNodeBump'); p.inputs['Strength'].default_value = strength; p.inputs['Distance'].default_value = distance; L.new(height, p.inputs['Height'])
         if r: v = node('ShaderNodeBevel', samples=4); v.inputs['Radius'].default_value = r; L.new(v.outputs[0], p.inputs['Normal'])
         L.new(p.outputs[0], b.inputs['Normal'])
+    if m.get('skin') in SKINS:
+        # The same scans as on the web, laid on by place in the world from three sides
+        file, size, strength, height = SKINS[m['skin']]; img = bpy.data.images.load(f'{SCANS}/{file}.webp', check_existing=True); img.colorspace_settings.name = 'Non-Color'
+        def scan(across, shift=0.0):
+            mp = node('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1 / across,) * 3; mp.inputs['Location'].default_value = (shift,) * 3; L.new(pos, mp.inputs[0])
+            t = node('ShaderNodeTexImage', image=img, projection='BOX', projection_blend=0.1); L.new(mp.outputs[0], t.inputs[0]); return t.outputs[0]
+        near, broad = scan(size), scan(size / 0.17, 0.37)
+        both = node('ShaderNodeMix', data_type='RGBA'); both.inputs[0].default_value = 0.35; L.new(near, both.inputs[6]); L.new(broad, both.inputs[7])
+        twice = node('ShaderNodeVectorMath', operation='SCALE'); twice.inputs[3].default_value = 2 * strength; L.new(both.outputs[2], twice.inputs[0])
+        even = node('ShaderNodeVectorMath', operation='ADD'); even.inputs[1].default_value = (1 - strength,) * 3; L.new(twice.outputs[0], even.inputs[0])
+        base = b.inputs['Base Color']; mul = node('ShaderNodeVectorMath', operation='MULTIPLY'); L.new(even.outputs[0], mul.inputs[1])
+        if base.is_linked: L.new(base.links[0].from_socket, mul.inputs[0])
+        else: mul.inputs[0].default_value = base.default_value[:3]
+        L.new(mul.outputs[0], base)
+        grey = node('ShaderNodeRGBToBW'); L.new(near, grey.inputs[0]); relief(grey.outputs[0], 1.0, height * 4, 0.018 if kind in PLASTER | PAINT else 0.0)
+    plain = relief if 'skin' not in m else (lambda *a: None)
     if kind in PLASTER | PAINT:
         ao = node('ShaderNodeAmbientOcclusion', samples=6, only_local=True); ao.inputs['Distance'].default_value = 0.55
         colour(ramp(ao.outputs['AO'], 0.85, 0.25, 0.5), (0.5, 0.44, 0.37))
@@ -56,19 +75,19 @@ def wear(m):
         z = node('ShaderNodeSeparateXYZ'); L.new(pos, z.inputs[0])
         add = node('ShaderNodeMath', operation='ADD'); s = node('ShaderNodeMath', operation='MULTIPLY'); L.new(noise(2.5), s.inputs[0]); s.inputs[1].default_value = -0.9; L.new(z.outputs[2], add.inputs[0]); L.new(s.outputs[0], add.inputs[1])
         colour(ramp(add.outputs[0], 1.0, 0.25, 0.5), (0.68, 0.52, 0.4))                      # red dust splashed up from the ground
-        relief(noise(14, detail=8), 0.22, 0.02, 0.018)
+        plain(noise(14, detail=8), 0.22, 0.02, 0.018)
         b.inputs['Roughness'].default_value = 0.85 if kind in PLASTER else 0.55
     elif kind in GROUND:
         colour(ramp(noise(0.12), 0.42, 0.7, 0.35), (0.72, 0.62, 0.54)); colour(ramp(noise(1.7), 0.52, 0.72, 0.28), (0.7, 0.62, 0.55))
-        relief(noise(9, detail=10), 0.45, 0.04); b.inputs['Roughness'].default_value = 0.95
+        plain(noise(9, detail=10), 0.45, 0.04); b.inputs['Roughness'].default_value = 0.95
     elif kind in LEAF or any(k in m.name for k in ('47702f', '557f38', '3d6329', '658a40')):
         colour(ramp(noise(1.4), 0.4, 0.7, 0.6), (0.45, 0.55, 0.3)); b.inputs['Roughness'].default_value = 0.6; b.inputs['Subsurface Weight'].default_value = 0.0
     elif kind == 'glass':
         b.inputs['Base Color'].default_value = (0.02, 0.028, 0.033, 1); b.inputs['Roughness'].default_value = 0.06
     elif kind in {'dome', 'gold', 'bronze'}:
-        b.inputs['Roughness'].default_value = 0.34; b.inputs['Metallic'].default_value = 0.75; b.inputs['Emission Strength'].default_value = 0; relief(noise(5), 0.12, 0.02, 0.01)
+        b.inputs['Roughness'].default_value = 0.34; b.inputs['Metallic'].default_value = 0.75; b.inputs['Emission Strength'].default_value = 0; plain(noise(5), 0.12, 0.02, 0.01)
     else:
-        relief(noise(12), 0.12, 0.015, 0.01)
+        plain(noise(12), 0.12, 0.015, 0.01)
 
 # Leaves: the web model's smooth puffs and box hedges get small leaf cards over them. Trees share meshes, so this is cheap.
 def leaves(me, n, size, rng, core=0.93):

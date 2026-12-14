@@ -19,10 +19,10 @@ export const CHAPTERS = [
   ]],
   ['The south lane', [
     ['shitta', 'Palace', 'Kofar Shitta', 'A leaning white arch over a blue steel gate closes the lane south of the palace.', 'tour-shitta', [50.5, 2, 88, 58.4, 4.4, 107.7], [[232, 16, 118], [180, 38, 112], [100, 34, 92], [58, 15, 78], [48, 4, 80]]],
-    ['old', 'Palace', 'The old palace mosque', 'A small domed mosque behind its wall, painted to look like brick. The plaque over its door gives the year 1351 of the Hijra, about 1932.', 'tour-old', [46, 5.4, 96, 42, 3.6, 106], []],
+    ['old', 'Palace', 'The old palace mosque', 'A small domed mosque beside the lane to Kofar Shitta, painted to look like brick. The plaque over its door gives the year 1351 of the Hijra, about 1932.', 'tour-old', [38.2, 1.9, 97.6, 42, 2.4, 104.3], [[45, 4.6, 88], [39.5, 4.2, 92]]],
   ]],
   ['The mosque', [
-    ['gate', 'Mosque', 'Sheikh Alimi Gate', 'Gate 1 of the mosque is named for Sheikh Alimi, whose family has ruled since the first Emir.', 'tour-gate', [54, 2.4, 24.5, 40, 4.6, 16.5], [[43, 5, 84], [34, 4.5, 72], [36, 4, 56], [45, 3.6, 42]]],
+    ['gate', 'Mosque', 'Sheikh Alimi Gate', 'Gate 1 of the mosque is named for Sheikh Alimi, whose family has ruled since the first Emir.', 'tour-gate', [55.6, 2.4, 13.4, 41.6, 4.3, 1.8], [[33, 3.6, 96], [32, 5, 86], [34, 4.5, 72], [36, 4, 56], [45, 3.6, 42]]],
     ['court', 'Mosque', 'The mosque court', 'Palms, clipped hedges and four minarets. The main dome is gold, over grey half-domes.', 'tour-court', [14, 3.4, 46, 2, 12, 11], [[51, 7, 28], [43, 15, 38], [28, 14, 41], [17, 8, 41]]],
     ['arcade', 'Mosque', 'The sago arcade', 'Four striped arches left of the south porch, with a sago palm in front of each.', 'tour-arcade', [-10.8, 3, 35.6, -0.6, 2.6, 25.6], [[13, 4.4, 40], [5, 4, 36.5]]],
     ['door', 'Mosque', 'The carved door', 'Wooden stars on the leaves, and a verse about those who tend the mosques of God above them.', 'tour-door', [13.9, 3, 44.3, 7.4, 3.6, 27.5], [[-3, 3.6, 36.5], [6, 4, 37]], true],
