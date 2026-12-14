@@ -24,8 +24,8 @@ export const CHAPTERS = [
   ['The mosque', [
     ['gate', 'Mosque', 'Sheikh Alimi Gate', 'Gate 1 of the mosque is named for Sheikh Alimi, whose family has ruled since the first Emir.', 'tour-gate', [54, 2.4, 24.5, 40, 4.6, 16.5], [[43, 5, 84], [34, 4.5, 72], [36, 4, 56], [45, 3.6, 42]]],
     ['court', 'Mosque', 'The mosque court', 'Palms, clipped hedges and four minarets. The main dome is gold, over grey half-domes.', 'tour-court', [14, 3.4, 46, 2, 12, 11], [[51, 7, 28], [43, 15, 38], [28, 14, 41], [17, 8, 41]]],
-    ['arcade', 'Mosque', 'The shaded side', 'Striped arches run along this side, with sago palms in front.', 'tour-arcade', [-10, 3, -40, 11, 6.5, -20], [[16.5, 8, 41], [28, 13, 37], [38, 13, 14], [42, 9, -8], [30, 7, -34], [9, 5, -43]]],
-    ['door', 'Mosque', 'The carved door', 'Wooden stars on the leaves, and a verse about those who tend the mosques of God above them.', 'tour-door', [13.9, 3, 44.3, 7.4, 3.6, 27.5], [[9, 5, -43], [30, 7, -34], [42, 9, -8], [38, 13, 14], [28, 13, 37], [16.5, 7, 41.5]], true],
+    ['arcade', 'Mosque', 'The sago arcade', 'Four striped arches left of the south porch, with a sago palm in front of each.', 'tour-arcade', [-10.8, 3, 35.6, -0.6, 2.6, 25.6], [[13, 4.4, 40], [5, 4, 36.5]]],
+    ['door', 'Mosque', 'The carved door', 'Wooden stars on the leaves, and a verse about those who tend the mosques of God above them.', 'tour-door', [13.9, 3, 44.3, 7.4, 3.6, 27.5], [[-3, 3.6, 36.5], [6, 4, 37]], true],
     ['lantern', 'Mosque', 'The brass lantern', 'A pierced lantern hangs from a ceiling painted with leaves.', 'tour-lantern', [12.1, 3, 41.3, 7.4, 6, 27.5], [], true],
     ['library', 'Mosque', 'The library', 'Shelves of scholarship under a panel of blue and gold lettering. The Emir opened the library in August 2020.', 'tour-library', [18.6, 3, 40.8, 7.4, 4, 27.5], [], true],
   ]],

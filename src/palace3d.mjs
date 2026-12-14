@@ -703,15 +703,16 @@ const ashlar = () => made.ashlar ??= new MeshStandardMaterial({ roughness: 0.85,
 /* Ilorin Central Mosque. Heights and widths were solved from four photographs of the west side together, with the plan from the satellite picture, then checked on a photograph of the south side: half the points fell within 11 cm. */
 function mosque(art) {
   const g = new Group();
-  // Eight-pointed stars between small octagons, one star to every half metre
-  const lattice = new MeshStandardMaterial({ roughness: 0.85, map: painted(256, 256, (x, w) => {
-    x.fillStyle = '#e2c396'; x.fillRect(0, 0, w, w);
-    const star = (a, b, r, k, n, c) => { x.fillStyle = c; x.beginPath(); for (let i = 0; i < n * 2; i++) { const t = i * Math.PI / n, q = i % 2 ? r * k : r; x.lineTo(a + Math.cos(t) * q, b + Math.sin(t) * q); } x.closePath(); x.fill(); };
-    for (const [a, b] of [[0, 0], [w, 0], [0, w], [w, w], [w / 2, w / 2]]) { star(a, b, 76, 0.76, 8, '#87451f'); star(a + 2, b + 3, 72, 0.76, 8, '#bb6033'); }
-    for (const [a, b] of [[w / 2, 0], [w / 2, w], [0, w / 2], [w, w / 2]]) { star(a, b, 37, 0.95, 8, '#87451f'); star(a + 1, b + 2, 34, 0.95, 8, '#b35a2f'); }
-    for (const a of [1, 3]) for (const b of [1, 3]) for (const t of [-1, 1]) { const d = (a === b ? 1 : -1) * t * 14; star(a * w / 4 + d, b * w / 4 - t * 14, 8, 0.7, 4, '#8d4c28'); }
-  }, 2.02) });
+  // Raised straps in cream: small square rings joined by kinked bars, which leave large and small eight-pointed stars in turn. A ring every 23 cm, sixteen across a side panel
+  const lattice = new MeshStandardMaterial({ roughness: 0.85, map: painted(512, 512, (c, w) => {
+    const p = w / 2; c.fillStyle = '#a14d2b'; c.fillRect(0, 0, w, w); c.lineJoin = 'miter';
+    const net = (dx, dy, ink, wide) => { c.strokeStyle = ink; c.lineWidth = wide * p; for (let i = -1; i < 3; i++) for (let j = -1; j < 3; j++) {
+      const x = i * p + dx, y = j * p + dy, k = (i + j) % 2 ? -1 : 1, q = 0.195 * p; c.strokeRect(x - q, y - q, q * 2, q * 2);
+      for (const turn of [0, 1]) { c.beginPath(); for (const [a, b] of [[0.2, 0.2], [0.36, 0.2], [0.5, -0.01], [0.64, 0.2], [0.8, 0.2]]) turn ? c.lineTo(x + b * k * p, y + a * p) : c.lineTo(x + a * p, y + b * k * p); c.stroke(); } } };
+    net(3, 7, '#5f2814', 0.15); net(0, 0, '#ecd9ae', 0.15); net(0, 0, '#c9b184', 0.018);
+  }, 2.2) });
   // Bands that could not be read in any photograph stay plain: no invented letters on a mosque
+  const surround = mat('#b98068', { roughness: 0.8 }), pane = mat('#b9b4a8', { roughness: 0.5 });
   const shade = mat('#7a6a58'), wood = mat('#4a2c1b', { roughness: 0.5 });
   const gloom = mat('#84745f'), tread = mat('#c4a67a', { roughness: 0.7 }), soil = mat('#4a3628'), brown = mat('#6b3f2e', { roughness: 0.7 }), yellow = mat('#dcc47c', { roughness: 0.7 }), paper = mat('#b9a98a', { roughness: 0.4 });
   const planter = mat('#ffffff', { roughness: 0.6, map: painted(256, 128, (c, w, h) => { for (let i = 0; i < 12; i++) for (let j = 0; j < 4; j++) { c.fillStyle = (i + j) % 2 ? ['#b08d76', '#a47c64', '#bd9d86'][(i * 5 + j) % 3] : ['#e0d3bf', '#d6c7b1'][(i + j * 3) % 2]; c.fillRect(i * w / 12, j * h / 4, w / 12 - 1, h / 4 - 1); } }) });
@@ -728,7 +729,7 @@ function mosque(art) {
   box(g, M.path, 58, 0.3, 58, 0, 0, 0);
   // A plain wall whose stone joints keep their true size
   const block = (to, w, h, d, x, y, z) => { const p = new Shape(); p.moveTo(-w / 2, 0); p.lineTo(w / 2, 0); p.lineTo(w / 2, h); p.lineTo(-w / 2, h); p.closePath(); return add(to, extrude(p, d), stone, x, y, z - d / 2); };
-  const A = 23.9, L1 = 5.55, B = 19.9, L2 = 7.48, C = 17, L3 = 9.47, D = 8.7, L4 = 16.13;
+  const A = 23.9, L1 = 5.55, B = 19.9, L2 = 7.48, C = 16.4, L3 = 9.47, D = 8.7, L4 = 16.13;
   // Three stepped roofs, the top one with its corners cut
   const core = 20.9; box(g, stone, core * 2, L1 - 1, core * 2, 0, 0.2, 0); box(g, M.trim, A * 2 - 0.9, 0.25, A * 2 - 0.9, 0, 4.72, 0); cornice(g, A, 0.01, 4.85, L1);
   box(g, M.cream, B * 2 - 0.7, L2 - L1, B * 2 - 0.7, 0, L1 - 0.3, 0); cornice(g, B, 0.01, 6.86, L2);
@@ -752,7 +753,7 @@ function mosque(art) {
       }
       lamp(f, s * 14.69, 3.35, 22.2); box(f, M.dark, 0.03, 0.95, 0.03, s * 14.69, 3.8, 22.2);
     }
-    for (const s of [-1, 1]) for (let i = 0; i < 3; i++) { melon(f, M.copper, 1.55, s * (9.65 + i * 3.7), L1 - 0.15, 21.9, 14, 0.83); melon(f, M.copper, 1.58, s * (8 + i * 3.58), L2 - 0.15, 18.35, 14, 0.81); }
+    for (const s of [-1, 1]) for (let i = 0; i < 3; i++) { melon(f, M.copper, 1.55, s * (9.65 + i * 3.7), L1 - 0.15, 21.9, 14, 0.83); melon(f, M.copper, 1.58, s * (8 + i * 3.58), L2 - 0.15, 16.5, 14, 0.81); }
     // The porch: star lattice in frames, five arches with a tall one in the middle, plain stone on its short sides
     const z = 26.46, W = 16.32, T = 9.58, arches = [[-4.82, 0.77, 3.55], [-2.63, 0.77, 3.55], [0, 1.21, 5.05], [2.63, 0.77, 3.55], [4.82, 0.77, 3.55]];
     if (k !== 1) wallC(f, W, 9.1, 0.5, arches.map(a => roundDoor(...a)), z - 0.5, stone, M.cream);
@@ -773,18 +774,28 @@ function mosque(art) {
       // The wall towards Mecca: no doors. Its middle stands forward with a great medallion, and small square windows take the place of the arcades
       const e = z + 0.9, panel = (w, h, d, x, y, zz) => { block(f, w, h, d, x, y, zz); };
       panel(W, 9.1, 0.5, 0, 0, z - 0.25); panel(8.5, 9.1, 1.2, 0, 0, z + 0.27);
-      const lace2 = (x0, x1, zz) => { const p = new Shape(); p.moveTo(x0, 0.75); p.lineTo(x1, 0.75); p.lineTo(x1, 6.82); p.lineTo(x0, 6.82); p.closePath(); const o = add(f, new ShapeGeometry(p), lattice, 0, 0, zz + 0.03); o.castShadow = false; for (const x of [x0, x1]) box(f, M.trim, 0.12, 6.25, 0.1, x, 0.67, zz + 0.02); for (const y of [0.63, 6.8]) box(f, M.trim, x1 - x0 + 0.12, 0.12, 0.1, (x0 + x1) / 2, y, zz + 0.02); };
-      for (const s of [-1, 1]) { const [p, q] = s < 0 ? [-8.04, -4.37] : [4.37, 8.04]; lace2(p, q, z); band(s > 0 ? verse.eastFlank : unread, 3.8, s * 6.2, z + 0.03, 0); lace2(...(s < 0 ? [-4.13, -3.02] : [3.02, 4.13]), e - 0.03); }
-      band(verse.east, 8.4, 0, e, 0); flat(f, 5.8, 6, takbir, 0, 3.83, e + 0.03); for (const x of [-2.92, 2.92]) box(f, M.trim, 0.12, 6.2, 0.1, x, 0.7, e); for (const y of [0.7, 6.8]) box(f, M.trim, 5.96, 0.12, 0.1, 0, y, e);
+      const lace2 = (x0, x1, zz, y0 = 0.75, y1 = 6.82) => { const p = new Shape(); p.moveTo(x0, y0); p.lineTo(x1, y0); p.lineTo(x1, y1); p.lineTo(x0, y1); p.closePath(); const o = add(f, new ShapeGeometry(p), lattice, 0, 0, zz + 0.03); o.castShadow = false; for (const x of [x0, x1]) box(f, M.trim, 0.12, y1 - y0 + 0.18, 0.1, x, y0 - 0.08, zz + 0.02); for (const y of [y0 - 0.12, y1 - 0.02]) box(f, M.trim, x1 - x0 + 0.12, 0.12, 0.1, (x0 + x1) / 2, y, zz + 0.02); };
+      for (const s of [-1, 1]) { const [p, q] = s < 0 ? [-8.04, -4.37] : [4.37, 8.04]; lace2(p, q, z); band(s > 0 ? verse.eastFlank : unread, 3.8, s * 6.2, z + 0.03, 0); lace2(...(s < 0 ? [-4.09, -2.82] : [2.82, 4.09]), e - 0.03, 1.76); }
+      lace2(-4.09, 4.09, e - 0.03, 0.4, 1.44); // the strip of stars that runs below the medallion
+      band(verse.east, 8.4, 0, e, 0); // The short sides of the middle bay carry the stars and the band of writing as well; no picture shows their words
+      for (const s of [-1, 1]) { const p = new Shape(); p.moveTo(-0.31, 0.75); p.lineTo(0.31, 0.75); p.lineTo(0.31, 6.82); p.lineTo(-0.31, 6.82); p.closePath(); const x = s * 4.26, c = z + 0.43, o = add(f, new ShapeGeometry(p), lattice, x + s * 0.02, 0, c, s * Math.PI / 2); o.castShadow = false;
+        for (const q of [-0.36, 0.36]) box(f, M.trim, 0.05, 6.3, 0.1, x, 0.64, c + q); for (const y of [0.63, 6.8]) box(f, M.trim, 0.05, 0.12, 0.8, x, y, c); box(f, M.trim, 0.06, 1.36, 0.82, x, 7.54, c); flat(f, 0.6, 1.1, unread, x + s * 0.04, 8.22, c, s * Math.PI / 2); box(f, M.brick, 0.14, 0.2, 0.86, x, 7.04, c); }
+      flat(f, 4.9, 5.07, takbir, 0, 4.24, e + 0.03); for (const x of [-2.51, 2.51]) box(f, M.trim, 0.14, 5.22, 0.1, x, 1.64, e); for (const y of [1.62, 6.8]) box(f, M.trim, 5.16, 0.12, 0.1, 0, y, e);
       for (const [o, y, h] of [[0.06, 9.03, 0.2], [0.22, 9.21, 0.26], [0.35, 9.45, 0.19]]) box(f, M.brick, 8.5 + o * 2, h, 1.4, 0, y, e - 0.7 + o);
       for (const s of [-1, 1]) {
         block(f, 11.4, 4.45, 2.6, s * 13.7, 0.35, face - 1.18);
-        for (const [x, w, h] of [[9.2, 0.6, 1.4], [10.7, 1, 3.2], [12.1, 0.62, 1.4], [13.9, 0.62, 1.4], [15.2, 0.62, 1.4], [16.9, 0.62, 1.4], [18.4, 0.62, 1.4]]) { box(f, M.trim, w + 0.24, h + 0.1, 0.06, s * x, 3.75 - h, face + 0.13); box(f, h > 2 ? wood : M.dark, w, h, 0.06, s * x, 3.8 - h, face + 0.16); box(f, M.brick, w + 0.42, 0.2, 0.12, s * x, 3.8, face + 0.16); }
+        // Tall narrow windows of four leaded panes in pink stone surrounds, and an iron door: on the north side it is the Chief Imam's office
+        for (const [x, w] of [[9.35, 1.05], [10.85, 0.62], [12.8, 0.62], [14.4, 0.62], [16.4, 0.62], [18.05, 0.62]]) { const door = w > 1, h = 2.95, y0 = door ? 0.45 : 0.6; box(f, surround, w + 0.42, h + 0.05, 0.07, s * x, y0, face + 0.13); box(f, surround, w + 0.75, 0.36, 0.1, s * x, y0 + h, face + 0.14); box(f, door ? M.dark : M.slot, w, h, 0.06, s * x, y0, face + 0.15);
+          if (door) for (const e of [-1, 1]) for (let i = 0; i < 4; i++) { const o = add(f, new SphereGeometry(0.1, 8, 6), M.dark, s * x + e * 0.26, y0 + 0.5 + i * 0.68, face + 0.18); o.scale.set(0.8, 1.6, 0.35); }
+          else { for (const e of [-1, 1]) box(f, pane, 0.045, h, 0.05, s * x + e * (w / 2 - 0.02), y0, face + 0.17); for (let i = 0; i < 5; i++) box(f, pane, w, 0.05, 0.05, s * x, y0 + i * (h - 0.05) / 4, face + 0.17); for (let i = 0; i < 4; i++) { const o = add(f, new TorusGeometry(0.17, 0.018, 4, 8), shade, s * x, y0 + 0.37 + i * h / 4, face + 0.18); o.castShadow = false; } } }
+        if (s > 0) { flat(f, 1.35, 0.2, label('مكتب الإمام الجامع', '700 112px "Geeza Pro","Noto Naskh Arabic",serif', '#23201d', 1024, 150), 9.35, 4.22, face + 0.16); flat(f, 1.35, 0.17, label('OFFICE OF THE CHIEF IMAM', '800 76px "Instrument Sans",sans-serif', '#23201d', 1024, 120), 9.35, 4.02, face + 0.16); }
       }
     }
-    for (const s of [-1, 1]) { const p = new Shape(); p.moveTo(-4.75, 0); p.lineTo(4.75, 0); p.lineTo(4.75, 9.1); p.lineTo(-4.75, 9.1); p.closePath(); const o = add(f, extrude(p, 0.4), stone, s * (W / 2 - 0.4), 0, z - 4.75, s * Math.PI / 2); band(verse[side + (s > 0 ? 'Right' : 'Left')] || unread, 9.2, s * (W / 2 + 0.03), z - 4.72, s * Math.PI / 2); }
-    box(f, M.cream, W - 0.4, 0.3, 9.4, 0, T - 0.4, z - 4.8);
-    for (const [o, y, h] of [[0.06, 9.03, 0.18], [0.22, 9.21, 0.24], [0.35, 9.45, 0.13]]) { box(f, M.brick, W + o * 2, h, 0.6, 0, y, z - 0.3 + o); for (const s of [-1, 1]) box(f, M.brick, 0.6, h, 9.5, s * (W / 2 - 0.3 + o), y, z - 4.75); }
+    for (const s of [-1, 1]) { const p = new Shape(); p.moveTo(-4.35, 0); p.lineTo(4.35, 0); p.lineTo(4.35, 9.1); p.lineTo(-4.35, 9.1); p.closePath(); const o = add(f, extrude(p, 0.4), stone, s * (W / 2 - 0.4), 0, z - 4.35, s * Math.PI / 2); band(verse[side + (s > 0 ? 'Right' : 'Left')] || unread, 8.5, s * (W / 2 + 0.03), z - 4.35, s * Math.PI / 2); }
+    // A tall narrow window in the short wall beside the Chief Imam's door
+    if (k === 1) { box(f, surround, 0.08, 3, 1.04, W / 2 + 0.02, 0.6, z - 1.5); box(f, surround, 0.12, 0.34, 1.35, W / 2 + 0.03, 3.6, z - 1.5); box(f, M.slot, 0.06, 2.95, 0.62, W / 2 + 0.06, 0.6, z - 1.5); for (let i = 0; i < 5; i++) box(f, pane, 0.06, 0.05, 0.62, W / 2 + 0.08, 0.6 + i * 0.725, z - 1.5); }
+    box(f, M.cream, W - 0.4, 0.3, 8.7, 0, T - 0.4, z - 4.4); box(f, stone, W - 0.6, 3.6, 0.3, 0, 5.6, z - 8.55);
+    for (const [o, y, h] of [[0.06, 9.03, 0.18], [0.22, 9.21, 0.24], [0.35, 9.45, 0.13]]) { box(f, M.brick, W + o * 2, h, 0.6, 0, y, z - 0.3 + o); for (const s of [-1, 1]) box(f, M.brick, 0.6, h, 8.7, s * (W / 2 - 0.3 + o), y, z - 4.35); }
     const gd = add(f, new SphereGeometry(2.81, 36, 20, 0, Math.PI * 2, 0, Math.PI * 0.55), tiles, 0, T + 0.42, z - 3.6); gd.scale.y = 1.185; collar(f, 2.81, 0, T + 0.42, z - 3.6, 1.185); finial(f, 0, 13.2, z - 3.6, 0.77);
     if (k !== 1) for (let i = 0; i < 3; i++) box(f, tread, 12, 0.14, 2.1 - i * 0.42, 0, 0.12 + i * 0.14, z + 1 - i * 0.21);
     if (k === 3) for (const s of [-1, 1]) {
@@ -799,8 +810,8 @@ function mosque(art) {
       bushes(f, row(5, i => [s * (x0 + 2.6 + i * 1.75), 0.95, 25.5 + (i % 2) * 0.5, 0.72 + (i * 7 % 4) * 0.09]));
       const px = s * (x0 + 0.95), pz = 25.1; add(f, new CylinderGeometry(0.045, 0.06, 2.7, 10), M.dark, px, 1.6, pz); add(f, new CylinderGeometry(0.12, 0.2, 0.5, 10), M.dark, px, 0.5, pz); box(f, M.dark, 0.7, 0.05, 0.05, px, 2.85, pz); for (const e of [-1, 1]) lamp(f, px + e * 0.34, 3.2, pz);
     }
-    if (k === 2) for (const s of [-1, 1]) {
-      // Shaded side: sago palms in square brick kerbs, one to each arch
+    for (const s of k === 0 ? [-1] : []) {
+      // Sago palms in square brick kerbs, one to each arch: left of the south porch, as filmed
       const at4 = row(4, i => [s * (10.71 + i * 1.99), 25.9]); box(f, M.pink, 10, 0.02, 0.9, s * 13.7, 0.3, 24.3);
       for (const [x, zz] of at4) { for (const [dx, dz, w, d] of [[0, 0.6, 1.36, 0.16], [0, -0.6, 1.36, 0.16], [0.6, 0, 0.16, 1.1], [-0.6, 0, 0.16, 1.1]]) box(f, brown, w, 0.2, d, x + dx, 0.3, zz + dz); box(f, soil, 1.1, 0.06, 1.1, x, 0.3, zz); }
       many(f, new CylinderGeometry(0.15, 0.2, 0.6, 9), M.trunk, at4.map(([x, zz]) => [x, 0.6, zz])); many(f, sago, mat('#4d7a38', { side: DoubleSide }), at4.map(([x, zz], i) => [x, 0.9, zz, 1.3, 1.45, 1.3, i * 1.3]));
@@ -810,6 +821,7 @@ function mosque(art) {
     dome(f, M.lead, 7.4, 0, L3 + 1.05, 8.9, 0.67);
     dome(f, M.lead, 2.8, 10.85, L3, 10.85, 1.04);
   }
+  grounds(g);
   for (const x of [-1, 1]) for (const z of [-1, 1]) minaret(g, x * 21.6, z * 21.6);
   for (const x of [-1, 1]) for (const z of [-1, 1]) { add(g, new CylinderGeometry(1.46, 1.46, 0.95, 24), M.lead, x * 5.65, L4 + 0.48, z * 5.65); dome(g, M.lead, 1.46, x * 5.65, L4 + 0.95, z * 5.65, 1.03); }
   add(g, new CylinderGeometry(5.55, 5.75, 1.4, 48), M.brick, 0, L4 + 0.7, 0); many(g, new BoxGeometry(0.34, 0.7, 0.2), M.cream, row(40, i => { const a = i / 40 * Math.PI * 2; return [Math.sin(a) * 5.66, L4 + 0.95, Math.cos(a) * 5.66, 1, 1, 1, a]; })); add(g, new CylinderGeometry(5.95, 5.6, 0.45, 48), M.brick, 0, L4 + 1.6, 0); add(g, new CylinderGeometry(5.7, 5.95, 0.4, 48), M.brick, 0, L4 + 2, 0);
@@ -817,6 +829,24 @@ function mosque(art) {
   return g;
 }
 // A mosque gate: striped arches with pierced screens, stone flowers, a fluted gold dome
+// Round the mosque, measured on a film taken straight above it: the red and white kerb, the fenced beds on three sides, the small trees by the walls and the cooling plant on the roof
+function grounds(g) {
+  const red = [], pale = [], rail = [], post = [], small = [], soil = mat('#4a3628'), white = mat('#ddd8cc', { roughness: 0.6 });
+  const kerb = (ax, az, bx, bz, y = 0.08) => { const l = Math.hypot(bx - ax, bz - az), n = Math.round(l / 0.75), ry = Math.atan2(az - bz, bx - ax); for (let i = 0; i < n; i++) (i % 2 ? pale : red).push([ax + (bx - ax) * (i + 0.5) / n, y, az + (bz - az) * (i + 0.5) / n, l / n * 0.99, 1, 1, ry]); };
+  const R = 28.3; for (const s of [-1, 1]) for (const t of [-1, 1]) { kerb(s * 9, t * R, s * R, t * R, 0.34); kerb(s * R, t * 9, s * R, t * R, 0.34); }
+  for (const [x0, x1, z0, z1] of [[10.3, 24.7, 30.1, 33.6], [-26.8, -11.5, 31.2, 34.4], [8.5, 27, -33.6, -31], [-27, -11.5, -33.8, -31], [31.7, 34.8, -28, -11], [31.7, 34.8, -8, 0.5]]) {
+    const w = x1 - x0, d = z1 - z0, long = w > d, n = Math.round(Math.max(w, d) / 1.15); box(g, soil, w, 0.12, d, (x0 + x1) / 2, 0.02, (z0 + z1) / 2);
+    const edge = [[x0, z0, x1, z0], [x1, z0, x1, z1], [x1, z1, x0, z1], [x0, z1, x0, z0]]; for (const [a, b, c, e] of edge) { kerb(a, b, c, e); const l = Math.hypot(c - a, e - b), ry = Math.atan2(b - e, c - a), m = Math.round(l / 0.32); for (const y of [0.45, 0.95]) rail.push([(a + c) / 2, y - 0.1, (b + e) / 2, l, 1, 1, ry]); for (let i = 0; i < m; i++) post.push([a + (c - a) * i / m, 0.5, b + (e - b) * i / m]); }
+    for (let i = 0; i < n; i++) { const t = (i + 0.5) / n, o = (i % 2 - 0.5) * 0.7; small.push([long ? x0 + w * t : (x0 + x1) / 2 + o, 0.4, long ? (z0 + z1) / 2 + o : z0 + d * t, 0.62 + (i * 7 % 4) * 0.08]); }
+  }
+  const bar = new BoxGeometry(1, 0.22, 0.2); many(g, bar, M.brick, red); many(g, bar, M.cream, pale); many(g, new BoxGeometry(1, 0.04, 0.04), M.dark, rail); many(g, new BoxGeometry(0.035, 0.85, 0.035), M.dark, post); bushes(g, small);
+  // Small clipped trees in round red kerbs, along the north arcade and the east wall
+  const tree = [[25.9, -25.6], [25.9, -20.2], [25.9, -15.6], [25.9, -11.6], [22.4, -26], [17.2, -26], [12.6, -26]];
+  many(g, new CylinderGeometry(0.05, 0.07, 1.1, 7), M.trunk, tree.map(([x, z]) => [x, 0.85, z])); many(g, new CylinderGeometry(0.5, 0.55, 0.18, 14), M.brick, tree.map(([x, z]) => [x, 0.38, z])); bushes(g, tree.map(([x, z], i) => [x, 1.65, z, 0.42 + (i % 3) * 0.06]), '#8aa63c');
+  // Cooling plant: white boxes with four fans on top
+  for (const [x, z] of [[17.15, -4.9], [4.8, 17.15], [-4.3, 17.15], [3.6, -17.15], [-4.7, -17.15], [-17.15, -4.6]]) { box(g, white, 1.25, 2.1, 1.25, x, 7.45, z); for (const a of [-0.31, 0.31]) for (const b of [-0.31, 0.31]) add(g, new CylinderGeometry(0.24, 0.24, 0.03, 16), M.dark, x + a, 9.57, z + b); }
+}
+
 function mosqueGate(to, [x, z], ry, arabic, english, number) {
   const g = new Group(); g.position.set(x, 0.6, z); g.rotation.y = ry; to.add(g);
   const M2 = made.gate ??= (() => {
@@ -848,7 +878,10 @@ function mosqueGate(to, [x, z], ry, arabic, english, number) {
       // Side walls step down, then slope away, under a dark coping
       const line = [[3.3, 5.1], [4.75, 5.1], [4.75, 4.55], [7.6, 3.25]], w = new Shape(); w.moveTo(k * 3.3, 0); w.lineTo(k * 7.6, 0); [...line].reverse().forEach(([a, b]) => w.lineTo(k * a, b)); w.closePath(); w.holes = [point(k * 5.35, 0.78, 1.75)]; add(f, extrude(w, 0.4), M2.stone, 0, 0, -0.6);
       line.slice(1).forEach(([a, b], i) => { const [c, d] = line[i], l = Math.hypot(a - c, b - d), o = box(f, M2.coping, l + 0.1, 0.09, 0.5, k * (a + c) / 2, 0, -0.4); o.position.y = (b + d) / 2; o.rotation.z = k * Math.atan2(b - d, a - c); });
-      bands(f, k * 5.35, -0.1, 0.78, 1.75, 0.6, 13); grille(f, k * 5.35, 0.78, 1.75, -0.42);
+      if (number === 1 && t) { // on the court side each wing has a plain door under one striped arch, with a lamp on either hand
+        for (let i = 0; i < 9; i++) { const a = Math.PI * (i + 0.5) / 9, o = box(f, i % 2 ? M2.marble : M2.red, 0.3, 0.33, 0.14, k * 5.35 + Math.cos(a) * 0.93, 0, -0.16); o.position.y = 1.75 + Math.sin(a) * 1.0; o.rotation.z = a; }
+        box(f, M2.stone, 1.6, 2.7, 0.06, k * 5.35, 0, -0.62); box(f, M2.black, 0.95, 2.1, 0.06, k * 5.35, 0.05, -0.56); for (const e of [-1, 1]) box(f, M2.black, 0.2, 0.1, 0.12, k * 5.35 + e * 1.05, 2.95 - e * k * 0.12, -0.14); box(f, M2.red, 1.5, 0.15, 0.5, k * 5.35, 0, -0.05);
+      } else { bands(f, k * 5.35, -0.1, 0.78, 1.75, 0.6, 13); grille(f, k * 5.35, 0.78, 1.75, -0.42); }
       for (let i = 0; i < 5; i++) add(f, M2.star, M2.black, k * 2.72, 1.5 + i * 0.5, 0);
       const disc = add(f, new CylinderGeometry(0.34, 0.34, 0.06, 32), M.deep, k * 2.5, 4.25, 0.02); disc.rotation.x = Math.PI / 2;
       if (number) flat(f, 0.6, 0.6, new MeshStandardMaterial({ transparent: true, depthWrite: false, map: painted(128, 128, c => { c.textAlign = 'center'; c.fillStyle = '#f4efe0'; const [a, b] = k < 0 ? ['GATE', number] : ['باب', '٠١٢٣٤٥٦'[number]]; c.font = '700 30px "Instrument Sans",sans-serif'; c.fillText(a, 64, k < 0 ? 48 : 104); c.fillStyle = '#e3b54e'; c.font = '700 58px "Instrument Sans",sans-serif'; c.fillText(b, 64, k < 0 ? 100 : 64); }) }), k * 2.5, 4.25, 0.06);
@@ -1061,6 +1094,9 @@ function slope(to) {
 function plots(to) {
   const all = [[[700, 288], [768, 488], [515, 568], [486, 470]], [[753, 202], [895, 152], [930, 250], [783, 305]], [[793, 345], [950, 290], [990, 415], [835, 465]], [[938, 75], [1030, 45], [1082, 193], [965, 237]], [[1147, 12], [1270, 55], [1293, 110], [1175, 148]], [[868, 530], [1008, 490], [1040, 610], [903, 660]], [[912, 690], [1062, 640], [1086, 718], [945, 752]], [[1108, 635], [1218, 590], [1247, 668], [1140, 708]], [[1308, 512], [1397, 497], [1387, 630], [1345, 632]], [[568, 652], [790, 562], [863, 755], [640, 830]]]
     .map(p => p.map(([x, y]) => [(x - 1207) * 0.1543, (y - 358) * 0.1543]));
+  // Three of them set again from a film taken straight above the mosque, in metres east and south of its middle
+  const c = Math.cos(0.337), n = Math.sin(0.337), set = p => p.map(([e, s]) => [e * c + s * n, s * c - e * n]);
+  all[3] = set([[-24.7, -57], [-9.6, -57], [-9.4, -34.7], [-28.8, -34.7]]); all[4] = set([[7, -60], [29, -46.7], [29.2, -34.9], [7, -34.9]]); all[8] = set([[24.4, 35], [16.9, 48.9], [9.3, 49.8], [9.3, 35]]);
   const line = [], kerb = [[], []];
   for (const p of all) {
     ground(to, M.pink, p, 0.11); const cx = p.reduce((t, q) => t + q[0], 0) / 4, cz = p.reduce((t, q) => t + q[1], 0) / 4;
@@ -1108,6 +1144,20 @@ function washHouse(to, p, men) {
   for (const [A, B] of [[e1, q[0]], [q[3], e2]]) { const [f, W] = facing(to, A, B), n = Math.floor((W - 1) / 1.75); for (let i = 0; i < n; i++) { const x = W / 2 + (i - (n - 1) / 2) * 1.75; box(f, frame, 0.74, 2.2, 0.05, x, 1.95, 0); box(f, M.glass, 0.5, 2.05, 0.04, x, 2.02, 0.02); box(f, frame, 0.84, 0.12, 0.14, x, 4.12, 0.02); } }
   q.forEach((a, i) => { const b = q[(i + 1) % 4], w = Math.hypot(b[0] - a[0], b[1] - a[1]), ry = Math.atan2(a[1] - b[1], b[0] - a[0]); for (const [y, t, d] of [[0, 0.14, 0.36], [0.14, 0.16, 0.56], [0.3, 0.12, 0.74]]) box(to, M.brick, w + d, t, d, (a[0] + b[0]) / 2, h + y, (a[1] + b[1]) / 2, ry); });
 }
+// The mosque's Administrative Block beside Sheikh Alimi Gate, from a film of 2026: two floors of brown windows, a patterned frieze, and a small guard house at its north end
+function adminBlock(to) {
+  const h = 7.2, [g, L] = facing(to, at(594, 468, h), at(568, 548, h)), frame = mat('#96583a', { roughness: 0.7 }), one = (x, y, w, t) => { box(g, frame, w + 0.36, t + 0.36, 0.1, x, y - 0.18, 0.02); box(g, frame, w + 0.62, 0.16, 0.2, x, y + t + 0.1, 0.05); box(g, M.glass, w, t, 0.06, x, y, 0.06); box(g, M.slot, 0.05, t, 0.05, x, y, 0.09); };
+  for (const [u, w] of [[0.1, 1.5], [0.28, 1.5], [0.56, 1.05], [0.67, 1.05], [0.93, 1.05]]) { one(u * L, 4.5, w, 1.35); if (u < 0.9) one(u * L, 1.15, w, 1.35); }
+  box(g, M.brick, L, 0.22, 0.1, L / 2, 3.55, 0.02);
+  flat(g, L, 0.42, new MeshStandardMaterial({ roughness: 0.85, map: painted(64, 64, (c, w) => { c.fillStyle = '#e3c25f'; c.fillRect(0, 0, w, w); c.strokeStyle = '#f4ead0'; c.lineWidth = 9; c.beginPath(); c.moveTo(0, 12); c.lineTo(32, 48); c.lineTo(64, 12); c.stroke(); c.fillStyle = '#f4ead0'; c.fillRect(0, 54, w, 10); }, [Math.round(L / 0.42), 1]) }), L / 2, 6.98, 0.03);
+  flat(g, 2.5, 0.28, label('مبنى الإدارة', '700 112px "Geeza Pro","Noto Naskh Arabic",serif', '#23201d', 1024, 150), L * 0.42, 6.5, 0.04); flat(g, 2.5, 0.22, label('ADMINISTRATIVE BLOCK', '800 84px "Instrument Sans",sans-serif', '#23201d', 1024, 110), L * 0.42, 6.22, 0.04);
+  // Hedge behind a low iron fence and a red and cream kerb, open at the porch
+  const end = L * 0.74, n = Math.round(end / 0.3); many(g, new BoxGeometry(0.04, 1, 0.04), M.dark, row(n, i => [i * end / n, 0.62, 2.5])); for (const y of [0.35, 1]) box(g, M.dark, end, 0.04, 0.04, end / 2, y, 2.5); for (let i = 0, c = Math.round(end / 0.9); i < c; i++) box(g, i % 2 ? M.cream : M.brick, end / c * 0.99, 0.2, 0.2, (i + 0.5) * end / c, 0.04, 2.68);
+  bushes(g, row(Math.round(end / 0.9), i => [0.5 + i * 0.9, 0.45, 1.75, 0.5 + (i * 7 % 4) * 0.04]));
+  // Porch on two posts over the door
+  const x = L * 0.84; box(g, M.cream, 3, 0.4, 1.7, x, 3.05, 0.85); box(g, M.brick, 3.3, 0.2, 2, x, 3.45, 0.85); for (const e of [-1.2, 0.5, 1.2]) box(g, M.cream, 0.32, 3.05, 0.32, x + e, 0, 1.45); box(g, M.slot, 1.1, 2.3, 0.05, x + 0.3, 0.1, 0.03); box(g, M.pink, 3.4, 0.14, 2, x, 0, 1);
+  { const b = new Group(); b.position.set(-3.4, 0, -2.2); g.add(b); const p = new Shape(); p.moveTo(-2, 0); p.lineTo(2, 0); p.lineTo(2, 3.5); p.lineTo(-2, 3.5); p.closePath(); add(b, extrude(p, 3.2), ashlar(), 0, 0, -1.6); for (const [o, y] of [[0.15, 3.45], [0.4, 3.6]]) box(b, M.brick, 4 + o * 2, 0.17, 3.2 + o * 2, 0, y, 0); add(b, new ShapeGeometry(new Shape(roundDoor(0.9, 0.5, 2.1).getPoints())), M.slot, 0, 0, 1.63); box(b, frame, 1.25, 1.6, 0.08, -0.8, 1.1, 1.62); box(b, M.glass, 0.95, 1.3, 0.06, -0.8, 1.25, 1.66); }
+}
 function setting(scene) {
   const g = ground(scene, M.ground, row(48, i => [Math.cos(i / 24 * Math.PI) * 780, Math.sin(i / 24 * Math.PI) * 780]).reverse(), -0.06); g.castShadow = false;
   ground(scene, M.forecourt, px(YARD), 0);
@@ -1127,7 +1177,8 @@ function setting(scene) {
   for (let i = 0; i < 190; i++) k.setColorAt(i, c.set(i % 2 ? '#22211f' : '#f0efec'));
   // Ablution houses, offices, fountain and the checkered awning
   washHouse(scene, [[205, 444], [262, 396], [284, 420], [228, 468]], true); washHouse(scene, [[60, 564], [122, 514], [140, 540], [82, 588]]); washHouse(scene, [[52, 788], [130, 788], [130, 822], [52, 822]]);
-  for (const [p, h] of [[[[568, 548], [594, 468], [606, 472], [584, 552]], 4], [[[-60, 640], [2, 650], [50, 780], [20, 800], [-60, 810]], 7.5]]) { const q = p.map(a => at(...a, h)); block(scene, ashlar(), h > 7 ? M.tealRoof : M.slab, q, h); q.forEach((a, i) => { const b = q[(i + 1) % q.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]), ry = Math.atan2(a[1] - b[1], b[0] - a[0]); box(scene, M.brick, L + 0.5, 0.35, 0.5, (a[0] + b[0]) / 2, h, (a[1] + b[1]) / 2, ry); }); }
+  for (const [p, h] of [[[[568, 548], [594, 468], [606, 472], [584, 552]], 7.2], [[[-60, 640], [2, 650], [50, 780], [20, 800], [-60, 810]], 7.5]]) { const q = p.map(a => at(...a, h)); block(scene, ashlar(), h > 7.3 ? M.tealRoof : M.slab, q, h); q.forEach((a, i) => { const b = q[(i + 1) % q.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]), ry = Math.atan2(a[1] - b[1], b[0] - a[0]); box(scene, M.brick, L + 0.5, 0.35, 0.5, (a[0] + b[0]) / 2, h, (a[1] + b[1]) / 2, ry); }); }
+  adminBlock(scene);
   // The big screen that stands behind the wall by Gate 6
   { const [g, L] = facing(scene, [-27, -54.5], [-33.3, -51.9]); box(g, M.slot, L, 4.2, 0.35, L / 2, 3.6, 0); box(g, mat('#1b1c20', { roughness: 0.45 }), L - 0.12, 4.08, 0.02, L / 2, 3.66, 0.19); for (const x of [0.8, L / 2, L - 0.8]) box(g, M.greyRoof, 0.25, 3.6, 0.25, x, 0, 0); }
   const [fx, fz] = at(228, 645, 1.5); {
