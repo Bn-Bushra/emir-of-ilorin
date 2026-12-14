@@ -6,8 +6,8 @@ import { build } from '../src/palace3d.mjs';
 export async function toGLB() {
   const scene = build(() => {}, 1024); await new Promise(r => setTimeout(r, 5000));
   const drop = []; scene.updateMatrixWorld(true);
-  scene.traverse(o => { if (o.material?.side === BackSide || o.isLight) drop.push(o); if (o.isInstancedMesh) drop.push(o); });
-  for (const o of drop) if (o.isInstancedMesh) {
+  scene.traverse(o => { if (o.material?.side === BackSide || o.isLight || o.userData.web) { drop.push(o); return; } if (o.isInstancedMesh) drop.push(o); });
+  for (const o of drop) if (o.isInstancedMesh && !o.userData.web) {
     const sets = new Map(), c = new Color(), tag = o.material;
     for (let i = 0; i < o.count; i++) { if (o.instanceColor) o.getColorAt(i, c); const k = o.instanceColor ? c.getHexString() : ''; (sets.get(k) || sets.set(k, []).get(k)).push(i); }
     for (const [k, ids] of sets) { let m = tag; if (k) { m = tag.clone(); m.color.multiply(new Color('#' + k)); m.name = (tag.name || 'tint') + '_' + k; }

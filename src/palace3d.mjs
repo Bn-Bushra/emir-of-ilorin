@@ -3,9 +3,9 @@
 // Heights and details: measured from photographs and drone film. Lettering: cut from CC0 photographs of the walls.
 // Bundled into public/js/palace3d.js (see README).
 import {
-  ACESFilmicToneMapping, AmbientLight, BackSide, BoxGeometry, BufferGeometry, CanvasTexture, CatmullRomCurve3, Color, ConeGeometry, CylinderGeometry,
-  DirectionalLight, DoubleSide, ExtrudeGeometry, Float32BufferAttribute, Fog, Group, HemisphereLight, InstancedMesh, LatheGeometry, Mesh, MeshBasicMaterial,
-  MeshStandardMaterial, Object3D, PCFShadowMap, Path, PerspectiveCamera, PlaneGeometry, RepeatWrapping, Scene, Shape, ShapeGeometry, SphereGeometry,
+  ACESFilmicToneMapping, BackSide, BoxGeometry, BufferGeometry, CanvasTexture, CatmullRomCurve3, Color, ConeGeometry, CylinderGeometry,
+  DirectionalLight, DoubleSide, ExtrudeGeometry, Float32BufferAttribute, Fog, Group, HemisphereLight, InstancedMesh, LatheGeometry, MathUtils, Mesh, MeshBasicMaterial,
+  MeshStandardMaterial, Object3D, PCFShadowMap, Path, PerspectiveCamera, PlaneGeometry, PMREMGenerator, RepeatWrapping, Scene, ShaderMaterial, Shape, ShapeGeometry, SphereGeometry,
   SRGBColorSpace, TextureLoader, TorusGeometry, TubeGeometry, Vector2, Vector3, WebGLRenderer,
 } from 'three';
 import { COLORS, ROOFS, TREES } from './town3d.mjs';
@@ -43,6 +43,7 @@ const mats = () => Object.assign(made, {
   road: mat('#ffffff', { map: grain('#94877d', '60,55,50', 0, 0.04) }), earth: mat('#ffffff', { map: grain('#bf8c68', '115,65,40', 0, 0.03) }), forecourt: mat('#ffffff', { map: grain('#b18d7b', '95,65,50', 0, 0.045) }), sand: mat('#ffffff', { map: grain('#cbb192', '120,95,70', 0, 0.03) }),
   concrete: mat('#ffffff', { map: grain('#cfc4b2', '110,100,85', 30, 0.06) }), pink: mat('#c9a795'), path: mat('#b9b3a2'), leaf: mat('#4c7a35'), hedge: mat('#3f6b2c'), trunk: mat('#6f5440'), earth2: mat('#ffffff', { map: grain('#b08a68', '95,60,40', 0, 0.05) }), paving: mat('#ffffff', { map: grain('#b7a48a', '90,75,60', 0, 0.2) }), pavers: mat('#ffffff', { map: painted(512, 512, (g, w, h) => { g.fillStyle = '#8b8073'; g.fillRect(0, 0, w, h); for (let j = 0; j < 16; j++) for (let i = -1; i < 8; i++) { const v = 150 + rnd() * 34; g.fillStyle = `rgb(${v + 14},${v + 2},${v - 12})`; g.beginPath(); g.roundRect(i * 64 + (j % 2) * 32 + 2, j * 32 + 2, 60, 28, 5); g.fill(); } }, 0.5) }), redPavers: mat('#b56a58'),
   ground: mat('#ffffff', { map: grain('#b98a66', '110,60,35', 0, 0.02) }),
+  leaves: mat('#ffffff', { side: DoubleSide, alphaTest: 0.45, map: painted(256, 256, (g, w, h) => { for (let i = 0; i < 46; i++) { const r = Math.sqrt(rnd()) * 98, t = rnd() * 6.3, v = 150 + rnd() * 105; g.fillStyle = `rgb(${v},${v},${v * 0.9})`; g.save(); g.translate(128 + Math.cos(t) * r, 128 + Math.sin(t) * r); g.rotate(rnd() * 6.3); g.beginPath(); g.ellipse(0, 0, 24, 9, 0, 0, 6.3); g.fill(); g.restore(); } }) }),
 });
 const M = made;
 
@@ -887,6 +888,25 @@ function trees(to, spots) {
   const puffs = [], trunks = [];
   for (const [x, z, r, h] of spots) { trunks.push([x, h / 2, z, r * 0.1 + 0.05, h, r * 0.1 + 0.05]); for (let i = 0; i < 16; i++) { const a = i * 2.4, d = r * Math.sqrt(i / 16) * 0.82, s = r * (0.3 + rnd() * 0.2); puffs.push([x + Math.cos(a) * d, h + r * (0.1 + rnd() * 0.45), z + Math.sin(a) * d, s, s * 0.8, s, a]); } }
   many(to, new CylinderGeometry(1, 1.3, 1, 7), M.trunk, trunks); const o = many(to, (() => { const g = new SphereGeometry(1, 11, 8), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const k = 0.86 + 0.28 * Math.abs(Math.sin(p.getX(i) * 9 + p.getY(i) * 7) * Math.cos(p.getZ(i) * 8)); p.setXYZ(i, p.getX(i) * k, p.getY(i) * k, p.getZ(i) * k); } g.computeVertexNormals(); return g; })(), mat('#ffffff'), puffs), c = new Color(); puffs.forEach((_, i) => o.setColorAt(i, c.set(['#47702f', '#557f38', '#3d6329', '#658a40'][i % 4])));
+  // Trees near the walk get a shell of leaves over those round crowns
+  const close = puffs.map((p, i) => [p, i]).filter(([p]) => Math.hypot(p[0] - 95, p[2] - 80) < 175);
+  if (!close.length) return;
+  const l = many(to, leafShell(), M.leaves, close.map(([p]) => p)); l.userData.web = true; l.castShadow = false;
+  close.forEach(([, i], k) => l.setColorAt(k, c.set(['#6f9a48', '#7fae57', '#5f8a40', '#93b860'][i % 4])));
+}
+// Small cards of leaves set round a ball, shaded as one soft crown
+let shell;
+function leafShell() {
+  if (shell) return shell;
+  const p = [], q = [], u = [], n = 54, v = new Vector3(), a = new Vector3(), b = new Vector3();
+  for (let i = 0; i < n; i++) {
+    const y = 1 - 2 * (i + 0.5) / n, r = Math.sqrt(1 - y * y), t = i * 2.39996; v.set(Math.cos(t) * r, y, Math.sin(t) * r);
+    a.set(rnd() - 0.5, rnd() - 0.5, rnd() - 0.5).cross(v).normalize(); b.crossVectors(v, a).addScaledVector(v, 0.5 - rnd()).normalize();
+    const k = 0.34 + rnd() * 0.16, d = 0.93 + rnd() * 0.14, at = (x, z) => [v.x * d + (a.x * x + b.x * z) * k, v.y * d + (a.y * x + b.y * z) * k, v.z * d + (a.z * x + b.z * z) * k];
+    for (const [x, z] of [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]) { p.push(...at(x, z)); q.push(v.x, v.y, v.z); u.push((x + 1) / 2, (z + 1) / 2); }
+  }
+  shell = new BufferGeometry(); for (const [k, d, e] of [['position', p, 3], ['normal', q, 3], ['uv', u, 2]]) shell.setAttribute(k, new Float32BufferAttribute(d, e));
+  return shell;
 }
 const inside = ([x, z], poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [a, b] = poly[i], [d, e] = poly[j]; if ((b > z) !== (e > z) && x < (d - a) * (z - b) / (e - b) + a) c = !c; } return c; };
 const near = ([x, z], line, r) => line.some(([a, b], i) => { if (!i) return false; const [c, d] = line[i - 1], t = Math.min(1, Math.max(0, ((x - c) * (a - c) + (z - d) * (b - d)) / ((a - c) ** 2 + (b - d) ** 2))); return Math.hypot(x - c - t * (a - c), z - d - t * (b - d)) < r; });
@@ -977,7 +997,7 @@ function beyond(to) {
   const spots = row(n, i => { const p = pts[i >> 1], k = i % 2 ? 0 : 2.3; return [p.x + (rnd() - 0.5) * 1.4, 2.15 + rnd() * 0.4, p.z - 5.2 - k + rnd() * 0.8, 1 + rnd() * 0.35, 0.55, 1 + rnd() * 0.35, rnd() * 3]; });
   const tops = many(to, new ConeGeometry(1.05, 1, 8), mat('#ffffff', { roughness: 0.8 }), spots); for (let i = 0; i < n; i++) tops.setColorAt(i, c.set(['#d9c9b4', '#b98a6a', '#8f97a8', '#c7a6a0', '#e6e1d6', '#4f78a3', '#3f8f78', '#a8533f', '#c9a24e'][Math.floor(rnd() * 9)]));
   many(to, new CylinderGeometry(0.025, 0.025, 2.2, 5), M.greyRoof, spots.map(([x, , z]) => [x, 1.1, z])); many(to, new BoxGeometry(1, 1, 1), M.beigeRoof, spots.filter((_, i) => i % 3).map(([x, , z, , , , a]) => [x, 0.4, z, 1.5, 0.8, 0.8, a]));
-  const haze = new MeshBasicMaterial({ color: '#a3afb4', fog: false, toneMapped: false }), hill = new Shape(); hill.moveTo(-95, -4); for (const [x, y] of [[-70, 2.5], [-48, 5], [-30, 8], [-14, 14], [0, 17], [12, 15.5], [22, 12], [42, 7], [66, 4], [110, 1.5], [150, -4]]) hill.lineTo(x, y); hill.closePath();
+  const haze = M.haze = new MeshBasicMaterial({ color: '#a3afb4', fog: false, toneMapped: false }), hill = new Shape(); hill.moveTo(-95, -4); for (const [x, y] of [[-70, 2.5], [-48, 5], [-30, 8], [-14, 14], [0, 17], [12, 15.5], [22, 12], [42, 7], [66, 4], [110, 1.5], [150, -4]]) hill.lineTo(x, y); hill.closePath();
   const o = new Mesh(new ShapeGeometry(hill), haze); o.position.set(-10, 0, -760); to.add(o);
 }
 function cars(to) {
@@ -1027,24 +1047,52 @@ function town(to) {
   w.castShadow = h.castShadow = false;
   const spots = []; for (let i = 0; i < TREES.length; i += 3) { const q = TREES[i + 2] / 10; spots.push([TREES[i] / 10, TREES[i + 1] / 10, q, 2 + q * 0.75]); } trees(to, spots);
 }
+// The light of each chapter, from afternoon to sunset:
+// [sun from x, height, z, colour, strength], [sky: top, middle, horizon], [cloud: lit, shaded], [soft light: above, below, strength]
+const MOODS = [
+  [[-0.52, 0.73, 0.5, '#fff0d8', 3], ['#2a67b0', '#82b2dd', '#d3dbdf'], ['#ffffff', '#b4c2d0'], ['#dfeaf5', '#b98f6c', 1.05]],
+  [[-0.66, 0.6, 0.46, '#ffe7c4', 3.1], ['#2b62a6', '#8bb1d2', '#ded9cd'], ['#fffaf0', '#b1bac6'], ['#dde5ee', '#bd906a', 1.05]],
+  [[-0.76, 0.4, 0.52, '#ffd3a0', 3.2], ['#335e9a', '#a5b4c2', '#eed3ad'], ['#fff0d6', '#b3aab2'], ['#d9d9e2', '#c08f66', 1.1]],
+  [[-0.76, 0.25, 0.6, '#ffb873', 3.3], ['#3a5c96', '#c2a7a2', '#f6c48a'], ['#ffe2b8', '#ab8890'], ['#dccfcf', '#c99468', 1.45]],
+].map(([a, b, c, d]) => ({ from: new Vector3(a[0], a[1], a[2]).normalize(), sun: new Color(a[3]), power: a[4], sky: b.map(x => new Color(x)), cloud: c.map(x => new Color(x)), over: new Color(d[0]), under: new Color(d[1]), soft: d[2] }));
 function sky() {
-  const t = painted(2048, 1024, (g, w, h) => {
-    const k = g.createLinearGradient(0, 0, 0, h / 2); k.addColorStop(0, '#2f6db4'); k.addColorStop(0.62, '#6fa3d6'); k.addColorStop(0.9, '#b4cfe6'); k.addColorStop(1, '#cfd8dd'); g.fillStyle = k; g.fillRect(0, 0, w, h / 2 + 2); g.fillStyle = '#cfd8dd'; g.fillRect(0, h / 2, w, h / 2);
-    for (let i = 0; i < 64; i++) { const x = rnd() * w, y = h * (0.24 + rnd() * 0.22), s = 14 + rnd() * 46; for (let j = 0; j < 22; j++) { const a = x + (rnd() - 0.5) * s * 4, b = y + (rnd() - 0.7) * s * 0.7, r = s * (0.3 + rnd() * 0.6), f = g.createRadialGradient(a, b, 0, a, b, r); f.addColorStop(0, 'rgba(255,255,255,.2)'); f.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = f; for (const o of [0, w, -w]) { g.save(); g.translate(o, 0); g.fillRect(a - r, b - r, r * 2, r * 2); g.restore(); } } }
-  });
-  const m = new Mesh(new SphereGeometry(800, 40, 24), new MeshBasicMaterial({ map: t, side: BackSide, fog: false, depthWrite: false, toneMapped: false, dithering: true })); m.renderOrder = -1; return m;
+  const c = () => ({ value: new Color() });
+  const m = new Mesh(new SphereGeometry(800, 40, 24), new ShaderMaterial({
+    side: BackSide, depthWrite: false, fog: false,
+    uniforms: { top: c(), mid: c(), low: c(), lit: c(), shade: c(), glow: c(), sun: { value: new Vector3() }, time: { value: 0 } },
+    vertexShader: 'varying vec3 d; void main() { d = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+    fragmentShader: `precision highp float; varying vec3 d; uniform vec3 top, mid, low, lit, shade, glow, sun; uniform float time;
+      float h(vec2 p) { p = fract(p * vec2(.1031, .1130)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.y * 37.); }
+      float n(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
+      float fbm(vec2 p) { float a = .5, v = 0.; for (int i = 0; i < 6; i++) { v += a * n(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p; a *= .5; } return v; }
+      void main() {
+        vec3 v = normalize(d); float y = max(v.y, 0.), s = max(dot(v, sun), 0.);
+        vec3 col = mix(mix(low, mid, smoothstep(0., .28, y)), top, smoothstep(.16, .85, y));
+        col += glow * (pow(s, 7.) * .22 + pow(s, 60.) * .3 + smoothstep(.9994, .9998, s) * 2.);
+        vec2 p = v.xz / (y + .16) * 1.15 + vec2(time * .008, 3.);
+        float a = fbm(p), b = fbm(p + sun.xz * .22), c = smoothstep(.5, .74, a) * smoothstep(.015, .2, y);
+        col = mix(col, mix(shade, lit, clamp(.62 + (a - b) * 3.4, 0., 1.)) + glow * pow(s, 10.) * .25, c * .88);
+        gl_FragColor = vec4(col, 1.);
+        #include <colorspace_fragment>
+      }`,
+  })); m.renderOrder = -1; m.frustumCulled = false; m.castShadow = false; return m;
+}
+// Sets the light: 0 is the first mood, 1.5 is halfway between the second and the third
+function light({ sun, soft, dome, scene }, mood) {
+  const a = Math.min(Math.floor(mood), MOODS.length - 1), t = mood - a, A = MOODS[a], B = MOODS[a + 1] ?? A, u = dome.material.uniforms, mix = (to, x, y) => to.lerpColors(x, y, t);
+  const from = u.sun.value.copy(A.from).lerp(B.from, t).normalize(); sun.position.copy(sun.target.position).addScaledVector(from, 175);
+  mix(sun.color, A.sun, B.sun); sun.intensity = MathUtils.lerp(A.power, B.power, t); soft.intensity = MathUtils.lerp(A.soft, B.soft, t); mix(soft.color, A.over, B.over); mix(soft.groundColor, A.under, B.under);
+  ['top', 'mid', 'low'].forEach((k, i) => mix(u[k].value, A.sky[i], B.sky[i])); mix(u.lit.value, A.cloud[0], B.cloud[0]); mix(u.shade.value, A.cloud[1], B.cloud[1]); u.glow.value.copy(sun.color); scene.fog.color.copy(u.low.value); M.haze.color.copy(u.low.value).multiplyScalar(0.62).lerp(u.top.value, 0.12);
 }
 
 export function build(onArt = () => {}, shadow = 4096) {
   seed = 7; mats(); for (const k in made) made[k].name = k;
   const scene = new Scene(), loader = new TextureLoader(), art = file => { const t = loader.load('media/model/' + file, onArt); t.colorSpace = SRGBColorSpace; t.anisotropy = 8; return new MeshStandardMaterial({ map: t, transparent: true, roughness: 0.7, depthWrite: false }); };
-  scene.add(sky()); scene.fog = new Fog('#cfd8dd', 170, 560);
-  scene.add(new HemisphereLight('#dfeaf5', '#b98f6c', 1.3), new AmbientLight('#ffffff', 0.3));
-  // Afternoon: the front of the palace looks west
-  const sun = new DirectionalLight('#fff0d8', 3); sun.position.set(-75, 105, 85); sun.castShadow = true;
-  Object.assign(sun.shadow.camera, { left: -125, right: 125, top: 105, bottom: -105, near: 10, far: 360 });
-  sun.shadow.mapSize.set(shadow, shadow); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.06; scene.add(sun);
-  setting(scene);
+  const dome = sky(), soft = new HemisphereLight(), sun = new DirectionalLight(); sun.castShadow = true;
+  scene.fog = new Fog('#cfd8dd', 190, 640); scene.add(dome, soft, sun, sun.target);
+  Object.assign(sun.shadow.camera, { left: -135, right: 135, top: 105, bottom: -105, near: 10, far: 400 }); sun.target.position.set(20, 0, 45);
+  sun.shadow.mapSize.set(shadow, shadow); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.06;
+    setting(scene);
   const m = mosque(); m.rotation.y = 0.337; scene.add(m);
   const up = new Group(); up.position.y = RISE; scene.add(up); slope(scene);
   northBlock(up);
@@ -1054,6 +1102,7 @@ export function build(onArt = () => {}, shadow = 4096) {
   { const e = new Group(); e.position.set(right.L, 0, 0); e.rotation.y = Math.PI / 2; right.g.add(e); battlements(e, 6, 7.2, -0.2); const hole = o => { const s = new Shape(); s.moveTo(2.9 - o, 3.3 - o); s.lineTo(5.3 + o, 3.3 - o); s.lineTo(5.3 + o, 5); s.quadraticCurveTo(5.25 + o, 5.45 + o * 0.6, 4.1, 5.85 + o); s.quadraticCurveTo(2.95 - o, 5.45 + o * 0.6, 2.9 - o, 5); s.closePath(); return s; }; add(e, extrude(hole(0.1), 0.05), M.green, 0, 0, 0.01); add(e, new ShapeGeometry(hole(0)), M.blue, 0, 0, 0.07); box(e, M.slot, 0.8, 0.5, 0.03, 4.2, 4.85, 0.07); box(e, M.green, 0.16, 2.4, 0.2, 2.6, 2.9, 0.05); box(e, M.green, 2.9, 0.4, 0.1, 4.1, 2.9, 0.02); }
   { const ochre = mat('#ffffff', { map: grain('#dcb75c', '110,80,40', 60, 0.12) }), H = 6.9; for (const [A, B] of [[[666, 887], [709, 890]], [[660, 862], [666, 887]]]) { const [g, L] = facing(up, at(...A, H), at(...B, H)); box(g, ochre, L, H, 0.35, L / 2, 0, -0.18); scallops(g, L, H, -0.3, 1.05, ochre, 0.3, 0.12); if (L > 9) for (const x of [0.2, L / 2, L - 0.2]) box(g, ochre, 0.4, H + 0.55, 0.5, x, 0, -0.1); } }
   gatehouse(up, art); pillars(scene); court(up, art);
+  scene.userData.light = { sun, soft, dome, scene }; light(scene.userData.light, 0);
   return merge(scene);
 }
 // Thousands of small fixed pieces become one mesh for each material, which spares phones the drawing calls
@@ -1061,7 +1110,7 @@ function merge(scene) {
   scene.updateMatrixWorld(true);
   const lots = new Map(), old = [];
   scene.traverse(o => {
-    if (!o.isMesh || o.isInstancedMesh || o.material.transparent || o.material.isMeshBasicMaterial) return;
+    if (!o.isMesh || o.isInstancedMesh || o.material.transparent || o.material.isMeshBasicMaterial || o.material.isShaderMaterial) return;
     old.push(o);
     const g = (o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone()).applyMatrix4(o.matrixWorld), n = g.attributes.position.count;
     if (!g.attributes.uv) g.setAttribute('uv', new Float32BufferAttribute(new Float32Array(n * 2), 2));
@@ -1076,63 +1125,125 @@ function merge(scene) {
   return scene;
 }
 
-/** Starts the model in `host`. Returns { go, turn, zoom, stop }. */
+/* ---------- The walk ---------- */
+const FAR = 60; // beyond this the camera circles the place; nearer, it stands still and looks round
+const heading = v => [Math.atan2(v.x, v.z), Math.asin(MathUtils.clamp(v.y / v.length(), -1, 1))];
+const toward = ([yaw, pitch]) => new Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
+const smooth = (a, b, t) => MathUtils.smoothstep(t, a, b);
+
+/** The path from one view to the next: where the camera goes, and which way it looks on the way. */
+export function leg(p0, q0, p1, q1, via) {
+  const far = Math.hypot(p1.x - p0.x, p1.z - p0.z);
+  // With no marked way between two stops, rise above the roofs and come down again
+  const over = via ?? (far < 7 ? [] : [[0.12, 0.75], [0.5, 1], [0.88, 0.75]].map(([t, k]) => [p0.x + (p1.x - p0.x) * t, Math.max(p0.y, p1.y) + (14 + Math.min(far * 0.2, 26)) * k, p0.z + (p1.z - p0.z) * t]));
+  const path = new CatmullRomCurve3([p0, ...over.map(p => new Vector3(...p)), p1], false, 'centripetal'); path.arcLengthDivisions = 400;
+  const length = path.getLength(), N = 96, a = heading(q0.clone().sub(p0)), b = heading(q1.clone().sub(p1)), yaw = [], pitch = [], along = length > 14 ? 1 : 0, v = new Vector3();
+  for (let i = 0; i <= N; i++) {
+    const t = i / N; path.getTangentAt(t, v);
+    const flat = Math.hypot(v.x, v.z), c = flat < 0.25 ? b : [Math.atan2(v.x, v.z), MathUtils.clamp(Math.asin(v.y / v.length()) * 0.6 - smooth(6, 30, path.getPointAt(t).y) * 0.3, -0.6, 0.2)];
+    const out = smooth(0, 0.3, t), into = smooth(along ? 0.45 : 0, along ? 0.92 : 1, t);
+    const turn = (x, y, k) => x + MathUtils.euclideanModulo(y - x + Math.PI, Math.PI * 2) * k - Math.PI * k;
+    let y = along ? turn(a[0], c[0], out) : a[0]; y = turn(y, b[0], into);
+    let z = along ? a[1] + (c[1] - a[1]) * out : a[1]; z += (b[1] - z) * into;
+    const last = yaw.at(-1) ?? a[0]; yaw.push(last + MathUtils.euclideanModulo(y - last + Math.PI, Math.PI * 2) - Math.PI); pitch.push(z);
+  }
+  // Round off sharp turns of the head, keeping both ends
+  for (let k = 0; k < 320; k++) for (const l of [yaw, pitch]) for (let i = 1; i < N; i++) l[i] = (l[i - 1] + l[i] * 2 + l[i + 1]) / 4;
+  return { length, at(e) { const f = Math.min(e, 1) * N, i = Math.min(Math.floor(f), N - 1), t = f - i; return { p: path.getPointAt(Math.min(e, 1)), d: toward([yaw[i] + (yaw[i + 1] - yaw[i]) * t, pitch[i] + (pitch[i + 1] - pitch[i]) * t]) }; } };
+}
+
+/** Starts the model in `host`. Returns { go, hold, turn, zoom, stop }. */
 export function start(host, { calm = false, onTouch = () => {} } = {}) {
-  const renderer = new WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+  const small = Math.min(screen.width, screen.height) < 700, renderer = new WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 1.75));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFShadowMap;
-  // Nothing in the scene moves, so the shadows are drawn once
+  // Shadows are drawn again only when the sun moves
   renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;
   renderer.toneMapping = ACESFilmicToneMapping; renderer.toneMappingExposure = 1.02;
   let draw = () => {};
-  const scene = build(() => draw(), Math.min(screen.width, screen.height) < 700 ? 2048 : 4096), camera = new PerspectiveCamera(45, 1, 0.3, 1500);
-  const controls = new OrbitControls(camera, renderer.domElement);
-  Object.assign(controls, { enableDamping: !calm, dampingFactor: 0.07, minDistance: 3, maxDistance: 210, maxPolarAngle: Math.PI * 0.49, enablePan: false, rotateSpeed: 0.55, zoomSpeed: 0.7 });
+  const scene = build(() => draw(), small ? 2048 : 4096), lights = scene.userData.light, camera = new PerspectiveCamera(45, 1, 0.3, 1700);
+  // Gold and glass reflect the sky
+  const pmrem = new PMREMGenerator(renderer), alone = new Scene(); alone.add(new Mesh(lights.dome.geometry, lights.dome.material)); let env = null;
+  const reflect = () => { const t = pmrem.fromScene(alone, 0, 1, 1700); scene.environment = t.texture; scene.environmentIntensity = 0.4; env?.dispose(); env = t; };
+  const controls = new OrbitControls(camera, renderer.domElement), spin = new Vector3(0, 1, 0);
+  Object.assign(controls, { enableDamping: !calm, dampingFactor: 0.07, enablePan: false, zoomSpeed: 0.7 });
   // The page must still scroll: the wheel zooms only with Ctrl or Cmd held, and one finger up or down scrolls.
-  renderer.domElement.addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) e.stopImmediatePropagation(); }, { capture: true });
+  renderer.domElement.addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) e.stopImmediatePropagation(); else if (!circling) { e.preventDefault(); e.stopImmediatePropagation(); zoom(Math.exp(e.deltaY * 0.002)); } }, { capture: true, passive: false });
   renderer.domElement.style.touchAction = 'pan-y';
   host.append(renderer.domElement);
 
-  let flight = null, shown = true, frame = 0, drift = !calm;
-  const size = () => { const w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w < h ? 62 : 45; camera.updateProjectionMatrix(); draw(); };
+  let flight = null, shown = true, frame = 0, drift = false, circling = true, mood = 0, lens = 1, push = null, before = 0;
+  const wide = () => (camera.aspect < 1 ? 62 : 45);
+  const focus = () => { camera.fov = wide() * lens; camera.updateProjectionMatrix(); };
+  const size = () => { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h;
+    camera.setViewOffset(w, h, 0, h * (w < h ? 0.13 : 0.05), w, h); // the words cover the foot of the picture, so lift the view
+    focus(); draw(); };
   draw = () => { if (!frame) frame = requestAnimationFrame(tick); };
+  // Hands the camera back to the visitor, circling a far place or standing at a near one
+  function settle(d, far) {
+    circling = far > FAR;
+    controls.minDistance = circling ? 12 : 0.01; controls.maxDistance = circling ? 210 : 1; controls.enableZoom = circling; controls.rotateSpeed = circling ? 0.55 : -0.32;
+    controls.minPolarAngle = circling ? 0.15 : Math.PI * 0.32; controls.maxPolarAngle = circling ? Math.PI * 0.49 : Math.PI * 0.72;
+    controls.target.copy(camera.position).addScaledVector(d, circling ? far : 0.1); controls.update();
+  }
+  const look = d => camera.lookAt(camera.position.clone().add(d));
+  function place(m) { mood = m; light(lights, m); renderer.shadowMap.needsUpdate = true; }
+  // The shadow follows the walk to the villa and the stables, which lie beyond its first reach
+  const cover = p => { const x = p.x > 130 ? 195 : 20, z = p.x > 130 ? 135 : 45; if (lights.sun.target.position.x === x) return false; lights.sun.target.position.set(x, 0, z); return true; };
   function tick(now) {
     frame = 0;
     if (!shown) return;
+    const dt = MathUtils.clamp(now - before, 0, 200); // a frame can be stamped just before a flight began
+    before = now;
     let busy = false;
     if (flight) {
-      flight.t0 ??= now;
-      const t = Math.min((now - flight.t0) / flight.ms, 1), e = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
-      camera.position.lerpVectors(flight.p0, flight.p1, e); camera.position.y += Math.sin(Math.PI * e) * flight.lift;
-      controls.target.lerpVectors(flight.q0, flight.q1, e);
-      if (t === 1) flight = null;
+      const f = flight; f.run = (f.run ?? 0) + dt;
+      const t = Math.min(f.run / f.ms, 1), e = t * t * t * (t * (t * 6 - 15) + 10), { p, d } = f.path.at(e);
+      camera.position.copy(p); look(d); lens = MathUtils.lerp(f.lens, 1, e); focus();
+      const moved = f.path.length > 90 ? t > 0.5 && cover(f.p1) : t > 0.2 && cover(f.p1);
+      if (f.mood !== f.from || moved) { const m = MathUtils.lerp(f.from, f.mood, e); if (!small || t === 1 || moved) place(m); else { mood = m; light(lights, m); } }
+      if (t === 1) { flight = null; if (f.mood !== f.from) reflect(); settle(d, f.far); drift = f.drifting; f.done?.(); }
       busy = true;
+    } else if (push) {
+      push.run += dt; const t = Math.min(push.run / push.ms, 1); lens = 1 - 0.1 * t * (2 - t); focus(); busy = t < 1; if (!busy) push = null;
     }
-    controls.autoRotate = drift && !flight; controls.autoRotateSpeed = 0.22;
-    const moved = controls.update();
+    let moved = false;
+    if (!flight) { controls.autoRotate = drift && circling; controls.autoRotateSpeed = 0.22; moved = controls.update(); }
+    lights.dome.material.uniforms.time.value += dt / 1000;
+    lights.dome.position.copy(camera.position);
     renderer.render(scene, camera);
-    if (busy || moved || drift) draw();
+    if (busy || moved || drift || flight) draw();
   }
-  controls.addEventListener('start', () => { flight = null; drift = false; onTouch(); draw(); });
+  controls.addEventListener('start', () => { if (flight) { const d = camera.getWorldDirection(new Vector3()), m = flight.mood; flight = null; if (m !== mood) { place(mood); reflect(); } settle(d, 10); } drift = false; push = null; onTouch(); draw(); });
   controls.addEventListener('change', draw);
   const ro = new ResizeObserver(size); ro.observe(host);
   const io = new IntersectionObserver(([e]) => { shown = e.isIntersecting; if (shown) draw(); }); io.observe(host);
-  addEventListener('visibilitychange', () => { if (!document.hidden) draw(); });
+  const wake = () => { if (!document.hidden) draw(); }; document.addEventListener('visibilitychange', wake);
+  reflect();
 
+  function zoom(by) {
+    drift = false; push = null; if (flight) return;
+    if (circling) { const v = camera.position.clone().sub(controls.target); v.setLength(Math.min(210, Math.max(12, v.length() * by))); camera.position.copy(controls.target).add(v); } else { lens = Math.min(1.3, Math.max(0.35, lens * by)); focus(); }
+    draw();
+  }
   return {
-    go([px, py, pz, tx, ty, tz], { still = false, drifting = false } = {}) {
-      const p1 = new Vector3(px, py, pz), q1 = new Vector3(tx, ty, tz);
-      drift = drifting && !calm;
-      // Views from the ground look up, which the controls would otherwise prevent by lifting the camera
-      controls.maxPolarAngle = Math.max(Math.PI * 0.49, Math.acos((py - ty) / p1.distanceTo(q1)) + 0.001);
-      if (calm || still) { camera.position.copy(p1); controls.target.copy(q1); flight = null; } else {
-        const far = camera.position.distanceTo(p1);
-        flight = { p0: camera.position.clone(), q0: controls.target.clone(), p1, q1, ms: Math.min(1200 + far * 14, 3400), lift: Math.min(far * 0.12, 16) };
+    /** Goes to a view. `via` marks the way there, `from` starts somewhere else, `slow` stretches the time, `done` runs on arrival. */
+    go([px, py, pz, tx, ty, tz], { via, from, light: m = 0, still = false, drifting = false, slow = 1, done } = {}) {
+      const p1 = new Vector3(px, py, pz), q1 = new Vector3(tx, ty, tz), far = p1.distanceTo(q1);
+      drift = false; push = null; flight = null; before = performance.now();
+      if (from) { camera.position.set(...from.slice(0, 3)); look(new Vector3(...from.slice(3)).sub(camera.position)); }
+      if (calm || still) {
+        lens = 1; focus(); camera.position.copy(p1); const d = q1.clone().sub(p1).normalize(); look(d); settle(d, far);
+        const moved = cover(p1); if (m !== mood || moved) { place(m); reflect(); } drift = drifting && !calm; draw(); done?.(); return;
       }
+      const path = leg(camera.position.clone(), camera.position.clone().add(camera.getWorldDirection(new Vector3())), p1, q1, via);
+      flight = { path, p1, far, from: mood, mood: m, lens, drifting, done, ms: Math.min(1700 + path.length * 42, 7600) * slow };
       draw();
     },
-    turn(angle) { const v = camera.position.clone().sub(controls.target).applyAxisAngle(new Vector3(0, 1, 0), angle); camera.position.copy(controls.target).add(v); drift = false; flight = null; draw(); },
-    zoom(by) { const v = camera.position.clone().sub(controls.target); v.setLength(Math.min(210, Math.max(3, v.length() * by))); camera.position.copy(controls.target).add(v); drift = false; flight = null; draw(); },
-    stop() { cancelAnimationFrame(frame); ro.disconnect(); io.disconnect(); renderer.dispose(); renderer.domElement.remove(); },
+    /** A slow push towards the view while a stop is read. */
+    hold(ms) { if (!calm && !flight && !circling) { push = { run: 0, ms }; before = performance.now(); draw(); } },
+    turn(angle) { drift = false; push = null; if (flight) return; const v = camera.position.clone().sub(controls.target).applyAxisAngle(spin, angle); if (circling) camera.position.copy(controls.target).add(v); else controls.target.copy(camera.position).sub(v); draw(); },
+    zoom,
+    stop() { cancelAnimationFrame(frame); ro.disconnect(); io.disconnect(); document.removeEventListener('visibilitychange', wake); controls.dispose(); env?.dispose(); pmrem.dispose(); renderer.dispose(); renderer.domElement.remove(); },
   };
 }

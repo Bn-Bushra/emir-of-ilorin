@@ -2153,5 +2153,107 @@
   "group": "city",
   "caption": "In the mosque library",
   "alt": "Blue panel of white and gold Arabic lettering above bookshelves in the mosque library"
+ },
+ "tour-kofar": {
+  "w": 1920,
+  "h": 1281,
+  "widths": [
+   700,
+   1400,
+   1920
+  ],
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "artist": "Eukoha",
+  "date": "2019-09-26",
+  "source": "https://commons.wikimedia.org/wiki/File:Emir_of_Ilorin_Palace4.jpg",
+  "group": "city",
+  "caption": "Kofar Sheikh Alimi",
+  "alt": "White gatehouse with green bands, horned corners and a gold dome, lettered Kofar Sheikh Alimi"
+ },
+ "tour-beere": {
+  "w": 1920,
+  "h": 1281,
+  "widths": [
+   700,
+   1400,
+   1920
+  ],
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "artist": "Eukoha",
+  "date": "2019-09-26",
+  "source": "https://commons.wikimedia.org/wiki/File:Emir_of_Ilorin_Palace5.jpg",
+  "group": "city",
+  "caption": "The house of Daudu Beere",
+  "alt": "Red-brown house behind a long wall, seen across open grass, with a green sign reading Kofar Daudu Beere"
+ },
+ "tour-chambers": {
+  "w": 1920,
+  "h": 1280,
+  "widths": [
+   700,
+   1400,
+   1920
+  ],
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "artist": "Akintundedaniel",
+  "date": "2025-03-15",
+  "source": "https://commons.wikimedia.org/wiki/File:Emir%27s_Palace,_Ilorin_075.jpg",
+  "group": "city",
+  "caption": "Shehu Shitta Chambers",
+  "alt": "Balcony of round green arches over a white wall with the gold words Shehu Shitta Chambers"
+ },
+ "tour-villa": {
+  "w": 1920,
+  "h": 1280,
+  "widths": [
+   700,
+   1400,
+   1920
+  ],
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "artist": "Akintundedaniel",
+  "date": "2025-03-15",
+  "source": "https://commons.wikimedia.org/wiki/File:Emir%27s_Palace,_Ilorin_102.jpg",
+  "group": "city",
+  "caption": "Sultan Saad Abubakar III Villa",
+  "alt": "Pink stone villa with balustrades and a great ribbed dome, between two fan palms"
+ },
+ "tour-shitta": {
+  "w": 4069,
+  "h": 2713,
+  "widths": [
+   700,
+   1400,
+   1920
+  ],
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "artist": "Akintundedaniel",
+  "date": "2025-03-15",
+  "source": "https://commons.wikimedia.org/wiki/File:Emir%27s_Palace,_Ilorin_003.jpg",
+  "group": "city",
+  "caption": "Kofar Shitta, from the palace side",
+  "alt": "Tall leaning white arch lettered Kofar Shitta over a blue steel gate"
+ },
+ "tour-old": {
+  "w": 1920,
+  "h": 1280,
+  "widths": [
+   700,
+   1400,
+   1920
+  ],
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "artist": "Akintundedaniel",
+  "date": "2025-03-15",
+  "source": "https://commons.wikimedia.org/wiki/File:Emir%27s_Palace,_Ilorin_100.jpg",
+  "group": "city",
+  "caption": "The plaque of the old palace mosque",
+  "alt": "Arabic lettering in green on a white wall, under the edge of a green dome"
  }
 }

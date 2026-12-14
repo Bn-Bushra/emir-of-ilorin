@@ -80,50 +80,93 @@ if (!calm && !navigator.connection?.saveData) {
   $$('[data-live]').forEach(f => near.observe(f));
 }
 
-// Palace tour: buttons and photographs here, the model itself in palace3d.js
+// Palace tour: buttons, photographs and the order of things here; the model itself in palace3d.js
 const tour = $('[data-tour]');
 if (tour) {
-  const stops = JSON.parse(tour.dataset.tour), ids = Object.keys(stops);
-  const photos = $('.tour__photos', tour), button = $('[data-tour-photo]', tour), arrive = { timer: 0 };
-  let at = 0, model = null;
+  const stops = JSON.parse(tour.dataset.tour), N = stops.length;
+  const photos = $('.tour__photos', tour), photoButton = $('[data-tour-photo]', tour), playButton = $('.tour__go [data-tour-play]', tour), list = $('#stops'), listButton = $('.tour__go [data-tour-list]', tour);
+  const marks = $$('.tour__marks i', tour), chapters = $$('.tour__chapters li', tour);
+  let at = 0, model = null, playing = false, timers = [], onScreen = true;
+  const later = (f, ms) => timers.push(setTimeout(f, ms)), clear = () => { timers.forEach(clearTimeout); timers = []; };
+  const picture = i => { const img = $(`[data-for=${stops[i].id}]`, photos); if (!img.src) img.src = img.dataset.src; return img; };
   const showPhoto = on => {
-    const img = $(`[data-for=${ids[at]}]`, photos);
-    if (on && !img.src) img.src = img.dataset.src;
-    $$('img', photos).forEach(i => i.classList.toggle('on', on && i === img));
+    const img = on && picture(at);
+    $$('img', photos).forEach(i => i.classList.toggle('on', i === img));
     tour.classList.toggle('is-photo', on);
-    button.setAttribute('aria-pressed', on);
-    button.textContent = on && model ? 'Back to the model' : 'See the photograph';
-    button.hidden = !model;
+    photoButton.setAttribute('aria-pressed', on);
+    photoButton.textContent = on ? 'Back to the model' : 'See the photograph';
+    photoButton.hidden = !model;
   };
-  const visit = (n, still) => {
-    at = (n + ids.length) % ids.length;
-    const { view, indoors } = stops[ids[at]];
-    $$('[data-stop]', tour).forEach(a => { a.hidden = a.dataset.stop !== ids[at]; });
-    tour.classList.toggle('is-moved', at > 0);
-    clearTimeout(arrive.timer);
-    showPhoto(!model && at > 0);
+  const setPlaying = on => {
+    playing = on; tour.classList.toggle('is-playing', on);
+    playButton.textContent = on ? 'Pause' : 'Play';
+  };
+  const openList = on => {
+    if (list.hidden === !on) return;
+    list.hidden = !on; listButton.setAttribute('aria-expanded', on);
+    if (on) { stay(); ($('[aria-current]', list) ?? $('button', list)).focus(); } else listButton.focus();
+  };
+  // Playing: read the stop, let the model turn into the photograph, then walk on
+  function arrive() {
+    const { indoors, read } = stops[at];
+    if (indoors) showPhoto(true);
+    if (!playing) return;
+    const ms = Math.max(5200, 2200 + read * 42);
+    model.hold(ms);
+    if (!indoors) later(() => showPhoto(true), ms);
+    later(() => (at === N - 1 ? setPlaying(false) : visit(at + 1)), indoors ? ms + 600 : ms + 4200);
+  }
+  // Stops where the visitor is
+  function stay() { clear(); setPlaying(false); }
+  function visit(n, { still = false } = {}) {
+    const from = at;
+    clear(); at = (n + N) % N;
+    const { id, view, via, light } = stops[at];
+    $$('[data-stop]', tour).forEach(a => { a.hidden = a.dataset.stop !== id; });
+    $$('.tour__list [data-tour-to]', tour).forEach((b, i) => (i === at ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+    marks.forEach((m, i) => { m.classList.toggle('past', i < at); m.classList.toggle('now', i === at); });
+    chapters.forEach((c, i) => { c.classList.toggle('on', i === light); $('button', c).setAttribute('aria-current', i === light); });
+    tour.classList.add('is-moved');
+    showPhoto(!model);
+    picture((at + 1) % N);
     if (!model) return;
-    model.go(view, { still, drifting: at === 0 });
-    const next = $(`[data-for=${ids[(at + 1) % ids.length]}]`, photos);
-    if (!next.src) next.src = next.dataset.src;
-    if (indoors) arrive.timer = setTimeout(() => showPhoto(true), calm ? 0 : 1500);
-  };
-  $('.tour__go', tour).hidden = false;
+    // One stop on follows the marked way; one stop back walks the same way in reverse; any other goes over the roofs
+    const way = at === from + 1 ? via : at === from - 1 ? [...stops[from].via].reverse() : undefined;
+    picture(at);
+    model.go(view, { via: way, light, still, slow: playing ? 1.35 : 1, done: arrive });
+  }
+  const focusSoon = b => setTimeout(() => b.focus({ preventScroll: true }), 80); // the panel must be showing first
+  const begin = () => { tour.classList.add('is-moved'); $('.tour__go', tour).hidden = false; $('.tour__chapters', tour).hidden = false; $('.tour__tools', tour).hidden = !model; };
+  const play = () => { if (playing) return stay(); setPlaying(true); if (at === N - 1) visit(0); else if (tour.classList.contains('is-started')) { showPhoto(false); arrive(); } else visit(at); tour.classList.add('is-started'); };
   tour.addEventListener('click', e => {
-    const d = e.target.closest('button')?.dataset;
+    const b = e.target.closest('button'), d = b?.dataset;
     if (!d) return;
-    if (d.tourStep) visit(at + Number(d.tourStep));
-    if (d.tourTurn) model.turn(d.tourTurn * Math.PI / 10);
-    if (d.tourZoom) model.zoom(Number(d.tourZoom));
-    if ('tourPhoto' in d) { clearTimeout(arrive.timer); showPhoto(button.getAttribute('aria-pressed') !== 'true'); }
+    if ('tourPlay' in d) { const intro = b.closest('.tour__begin'); begin(); play(); if (intro) focusSoon(playButton); }
+    if ('tourWalk' in d) { begin(); tour.classList.add('is-started'); visit(0); focusSoon($('.tour__main[data-tour-step]', tour)); }
+    if (d.tourStep) { stay(); visit(at + Number(d.tourStep)); }
+    if (d.tourTo) { stay(); openList(false); visit(Number(d.tourTo)); }
+    if (d.tourTurn) { stay(); model.turn(d.tourTurn * Math.PI / 10); }
+    if (d.tourZoom) { stay(); model.zoom(Number(d.tourZoom)); }
+    if ('tourPhoto' in d) { stay(); showPhoto(photoButton.getAttribute('aria-pressed') !== 'true'); }
+    if ('tourList' in d) openList(list.hidden);
   });
+  tour.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !list.hidden) { openList(false); return; }
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (step && list.hidden && !$('.tour__go', tour).hidden) { e.preventDefault(); stay(); visit(at + step); }
+  });
+  // Nothing plays to an empty room
+  new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; if (!onScreen && playing) stay(); }).observe(tour);
+  document.addEventListener('visibilitychange', () => { if (document.hidden && playing) stay(); });
   showPhoto(false);
   import('./palace3d.js').then(({ start }) => {
-    model = start($('.tour__model', tour), { calm, onTouch: () => tour.classList.add('is-moved') });
+    model = start($('.tour__model', tour), { calm, onTouch: () => { if (playing) stay(); } });
     tour.classList.add('is-live');
-    $('.tour__tools', tour).hidden = false;
-    visit(at, true);
-  }).catch(() => { /* No WebGL: the still and the photographs remain */ });
+    $('.tour__begin', tour).hidden = false;
+    photoButton.hidden = false;
+    // The opening: down out of the sky, then a slow circle until someone starts
+    model.go(stops[0].view, { from: [-78, 118, 236, 40, 6, 30], via: [[-40, 92, 190]], light: 0, drifting: true, slow: 1.15 });
+  }).catch(() => { /* No WebGL: the still and the photographs remain */ playButton.hidden = true; begin(); visit(0); });
 }
 
 // Picture filter

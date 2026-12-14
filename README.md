@@ -7,7 +7,7 @@ Live: https://bn-bushra.github.io/emir-of-ilorin/
 - `node build.mjs` writes the site to `dist/`. It needs no packages. An entry without a source, or a picture without a credit, stops the build.
 - `src/content.mjs` holds his life, offices, questions and sources. `src/reign.mjs` holds the years, visits, openings, turbanings, council, Baloguns and associations.
 - `src/photos.json` holds the credit, date and link for every picture.
-- `src/tour.mjs` holds the stops of the palace tour. `src/palace3d.mjs` is the 3D model, traced from satellite pictures, photographs and film. `src/town3d.mjs` holds the roofs and trees of the town around it, traced by program from a satellite picture. `public/media/model/` holds the wall lettering and medallion it uses, cut from CC0 photographs on Wikimedia Commons.
+- `src/tour.mjs` holds the chapters and stops of the palace tour, with each camera view and the way there from the stop before. After moving a view or a wall, play the tour through and check that the camera passes no wall. `src/palace3d.mjs` is the 3D model, traced from satellite pictures, photographs and film. `src/town3d.mjs` holds the roofs and trees of the town around it, traced by program from a satellite picture. `public/media/model/` holds the wall lettering and medallion it uses, cut from CC0 photographs on Wikimedia Commons.
 - `public/` holds styles, scripts, fonts and pictures.
 - Pushing to `main` publishes the site.
 
