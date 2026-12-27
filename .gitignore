@@ -4,3 +4,4 @@ incoming/
 .DS_Store
 private/
 node_modules/
+*.blend*

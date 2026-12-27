@@ -68,7 +68,7 @@ const dice = n => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v 
 const clipped = () => painted(512, 256, (g, w, h) => { g.fillStyle = '#23401a'; g.fillRect(0, 0, w, h); for (let i = 0; i < 5200; i++) { const x = dice(i) * w, y = dice(i + 0.3) * h; g.fillStyle = ['#3d6b25', '#4f8330', '#2f5720', '#679a3c', '#82ad4a'][Math.floor(dice(i + 0.6) * (y < h * 0.3 ? 5 : 4))]; g.beginPath(); g.ellipse(x, y, 5, 2.6, dice(i + 0.9) * 3.14, 0, 7); g.fill(); } g.fillStyle = '#d3271f'; for (let i = 0; i < 26; i++) { g.beginPath(); g.arc(dice(i + 70.2) * w, dice(i + 80.4) * h, 3.6, 0, 7); g.fill(); } }, 1);
 const tiled = (a, b) => painted(512, 512, (g, w) => { g.fillStyle = a; g.fillRect(0, 0, w, w); for (let j = 0; j < 8; j++) for (let i = 0; i < 4; i++) { g.fillStyle = `rgba(${dice(i + j * 9.1) > 0.5 ? '255,250,240' : '70,58,48'},${dice(i * 3 + j) * 0.1})`; g.fillRect(i * 128 + (j % 2) * 64, j * 64, 128, 64); } g.strokeStyle = b; g.lineWidth = 2.5; for (let j = 0; j < 8; j++) { g.beginPath(); g.moveTo(0, j * 64); g.lineTo(w, j * 64); for (let i = 0; i < 5; i++) { g.moveTo(i * 128 + (j % 2) * 64, j * 64); g.lineTo(i * 128 + (j % 2) * 64, j * 64 + 64); } g.stroke(); } }, 0.2);
 const speckled = () => painted(1024, 128, (g, w, h) => { g.fillStyle = '#b89d74'; g.fillRect(0, 0, w, h); for (let i = 0; i < 2600; i++) { g.fillStyle = ['rgba(116,84,48,.32)', 'rgba(224,204,168,.32)', 'rgba(150,116,74,.35)'][i % 3]; g.beginPath(); g.ellipse(dice(i) * w, dice(i + 0.4) * h, 3 + dice(i + 0.7) * 11, 2 + dice(i + 0.2) * 3, 0.7 + dice(i + 0.5) * 0.5, 0, 7); g.fill(); } g.strokeStyle = 'rgba(84,62,38,.5)'; g.lineWidth = 1.5; for (let i = 0; i < 18; i++) { g.beginPath(); g.moveTo(i * w / 18, 0); g.lineTo(i * w / 18, h); g.stroke(); } });
-const leadSheets = () => painted(1024, 256, (g, w, h) => { g.fillStyle = '#837b7b'; g.fillRect(0, 0, w, h); for (let i = 0; i < 48; i++) for (let j = 0; j < 7; j++) { g.fillStyle = `rgba(${dice(i + j * 5.3) > 0.5 ? '200,190,188' : '30,26,28'},${dice(i * 2.7 + j) * 0.08})`; g.fillRect(i * w / 48, j * h / 7, w / 48, h / 7); } g.strokeStyle = 'rgba(40,34,36,.3)'; g.lineWidth = 2; for (let i = 0; i < 48; i++) { g.beginPath(); g.moveTo(i * w / 48, 0); g.lineTo(i * w / 48, h); g.stroke(); } });
+const leadSheets = () => painted(1024, 256, (g, w, h) => { g.fillStyle = '#6d5a55'; g.fillRect(0, 0, w, h); for (let i = 0; i < 48; i++) for (let j = 0; j < 7; j++) { g.fillStyle = `rgba(${dice(i + j * 5.3) > 0.5 ? '200,190,188' : '30,26,28'},${dice(i * 2.7 + j) * 0.08})`; g.fillRect(i * w / 48, j * h / 7, w / 48, h / 7); } g.strokeStyle = 'rgba(40,34,36,.3)'; g.lineWidth = 2; for (let i = 0; i < 48; i++) { g.beginPath(); g.moveTo(i * w / 48, 0); g.lineTo(i * w / 48, h); g.stroke(); } });
 const made = {};
 const mats = () => { Object.assign(made, {
   white: mat('#ffffff', { map: grain('#f3f3f1', '120,120,115', 70, 0.12) }), plainWhite: mat('#f1f1ef'), whitewash: mat('#f1f1ef'), green: mat('#0a8162'), aqua: mat('#4dbfae'), olive: mat('#8d864d'), deep: mat('#0a6b52'),
@@ -76,7 +76,7 @@ const mats = () => { Object.assign(made, {
   bronze: mat('#8a6532', { metalness: 0.25, roughness: 0.5 }), dome: mat('#a17f4a', { metalness: 0.22, roughness: 0.55 }), iron: mat('#23302c', { roughness: 0.6 }),
   gold: mat('#e0a32e', { metalness: 0.3, roughness: 0.32, emissive: '#6a4000', emissiveIntensity: 0.28 }),
   blueRoof: mat('#3f6a8c', { roughness: 0.6 }), redRoof: mat('#8e4430', { roughness: 0.8 }), rust: mat('#8a4a2c'), slab: mat('#a39c8c', { map: grain('#ffffff', '70,80,50', 60, 0.12) }), tealRoof: mat('#76a283'), greyRoof: mat('#8d969c'), beigeRoof: mat('#b59b77'),
-  yellow: mat('#dfc684'), cream: mat('#e3cda6'), brick: mat('#a5603c'), panel: mat('#cf9a68'), grey: mat('#6d615d', { roughness: 0.6 }), copper: mat('#d08a5c', { roughness: 0.55 }), dark: mat('#241e1b'),
+  yellow: mat('#d8ca80'), cream: mat('#e3cda6'), brick: mat('#9c6450'), panel: mat('#cf9a68'), grey: mat('#6d615d', { roughness: 0.6 }), copper: mat('#d08a5c', { roughness: 0.55 }), dark: mat('#241e1b'),
   road: mat('#ffffff', { map: grain('#94877d', '60,55,50', 0, 0.04) }), earth: mat('#ffffff', { map: grain('#bf8c68', '115,65,40', 0, 0.03) }), forecourt: mat('#ffffff', { map: grain('#b18d7b', '95,65,50', 0, 0.045) }), sand: mat('#ffffff', { map: grain('#cbb192', '120,95,70', 0, 0.03) }),
   lime: mat('#b9c596', { map: grain('#ffffff', '70,80,50', 40, 0.14) }), concrete: mat('#ffffff', { map: grain('#cfc4b2', '110,100,85', 30, 0.06) }), path: mat('#b9b3a2'), leaf: mat('#4c7a35'), trim: mat('#e9d6b0'), hedge: mat('#ffffff', { map: clipped() }), court: mat('#ffffff', { map: tiled('#c2b199', '#ae9d86') }), pink: mat('#ffffff', { map: tiled('#c8a596', '#b89384') }), granite: mat('#ffffff', { roughness: 0.45, map: speckled() }), lead: mat('#ffffff', { roughness: 0.55, map: leadSheets() }), trunk: mat('#6f5440'), earth2: mat('#ffffff', { map: grain('#b08a68', '95,60,40', 0, 0.05) }), paving: mat('#ffffff', { map: grain('#b7a48a', '90,75,60', 0, 0.2) }), pavers: mat('#f0dfc4', { map: painted(512, 512, (g, w, h) => { g.fillStyle = '#8b8073'; g.fillRect(0, 0, w, h); for (let j = 0; j < 16; j++) for (let i = -1; i < 8; i++) { const v = 150 + rnd() * 34; g.fillStyle = `rgb(${v + 14},${v + 2},${v - 12})`; g.beginPath(); g.roundRect(i * 64 + (j % 2) * 32 + 2, j * 32 + 2, 60, 28, 5); g.fill(); } }, 0.5) }), redPavers: mat('#b56a58'),
   ground: mat('#ffffff', { map: grain('#b98a66', '110,60,35', 0, 0.02) }),
@@ -100,7 +100,7 @@ const many = (to, geo, m, spots) => {
   return o;
 };
 const flat = (to, w, h, m, x, y, z, ry = 0) => { const o = add(to, new PlaneGeometry(w, h), m, x, y, z, ry); o.castShadow = false; return o; };
-const extrude = (shape, depth) => new ExtrudeGeometry(shape, { depth, bevelEnabled: false, curveSegments: 6 });
+const extrude = (shape, depth) => new ExtrudeGeometry(shape, { depth, bevelEnabled: false, curveSegments: 9 });
 const label = (text, font, color, w = 1024, h = 160) => new MeshStandardMaterial({ transparent: true, roughness: 0.8, side: DoubleSide, depthWrite: false, map: painted(w, h, g => { g.font = font; g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, w / 2, h / 2, w * 0.97); }) });
 
 // A pixel of the satellite picture as a place on the ground. Roofs lean in that picture, so the height `h` moves them back.
@@ -182,7 +182,7 @@ const columns = (to, xs, y0, y1, r, z, m = M.green) => many(to, new CylinderGeom
 const row = (n, f) => Array.from({ length: n }, (_, i) => f(i));
 
 /* One wing: a pointed arcade upstairs, standing out over a wider arcade at street level */
-function wing(to, A, B, depth, { n, low, grille, hall, sign, open = 0 }) {
+function wing(to, A, B, depth, { n, low, grille, hall, sign, open = 0, steps }) {
   const [g, L] = facing(to, A, B), pitch = L / n, w = pitch * 0.8, H = 7.2;
   wall(g, L, 2.85, H, 0.3, [arcade(0, n, pitch, w, 3.25, 5, 5.22, 5.95)], -0.3);
   battlements(g, L, H, -0.26);
@@ -210,28 +210,32 @@ function wing(to, A, B, depth, { n, low, grille, hall, sign, open = 0 }) {
   if (sign) flat(g, 3, 0.3, sign, L * 0.79, 3.05, 0.02);
   // The court side: plainer, with the same arches below
   const back = new Group(); back.position.set(L, 0, -depth); back.rotation.y = Math.PI; g.add(back);
-  const bn = Math.round(L / 3.3), bp = L / bn;
-  wall(back, L, 0, H, 0.3, [...(open ? [] : [arcade(0, bn, bp, bp * 0.86, 0, 1.85, 2.05, 2.75)]), ...(open ? [arcade(0.15, open, pitch, w, 3.6, 5, 5.22, 5.95)] : [])], -0.3); if (open) { railing(back, 0.15, open, pitch, 3.6, 0.5, -0.15); columns(back, row(open, i => 0.15 + (i + 1) * pitch), 3.6, 5.03, 0.12, -0.15); } battlements(back, L, H, -0.26);
-  if (open) stair(back, L); else { columns(back, row(bn - 1, i => (i + 1) * bp), 0, 1.9, 0.16, -0.15); box(back, M.blue, L, 2.9, 0.1, L / 2, 0, -2); }
-  if (!open) for (let i = 0; i < bn; i++) { box(back, M.wood, 1.3, 1.2, 0.08, (i + 0.5) * bp, 0.95, -1.92); if ((i + 0.5) * bp > open * pitch + 0.9) box(back, M.glass, 1.5, 1.1, 0.1, (i + 0.5) * bp, 4.4, 0.01); }
+  const bn = Math.round(L / 3.3), bp = L / bn, k0 = open ? 0 : Math.ceil(14 / bp); // no arches behind the stair
+  wall(back, L, 0, H, 0.3, [...(open ? [] : [arcade(k0 * bp, bn - k0, bp, bp * 0.86, 0, 1.85, 2.05, 2.75)]), ...(open ? [arcade(0.15, open, pitch, w, 3.6, 5, 5.22, 5.95)] : [])], -0.3); if (open) { railing(back, 0.15, open, pitch, 3.6, 0.5, -0.15); columns(back, row(open, i => 0.15 + (i + 1) * pitch), 3.6, 5.03, 0.12, -0.15); } battlements(back, L, H, -0.26);
+  stair(back, L, ...steps); if (!open) { columns(back, row(bn - 1 - k0, i => (i + 1 + k0) * bp), 0, 1.9, 0.16, -0.15); box(back, M.blue, L, 2.9, 0.1, L / 2, 0, -2); }
+  if (!open) for (let i = k0; i < bn; i++) { box(back, M.wood, 1.3, 1.2, 0.08, (i + 0.5) * bp, 0.95, -1.92); if ((i + 0.5) * bp > open * pitch + 0.9) box(back, M.glass, 1.5, 1.1, 0.1, (i + 0.5) * bp, 4.4, 0.01); }
   if (hall) flat(back, 7.5, 0.6, label(hall, '700 96px "Instrument Sans",sans-serif', '#9c7a3c'), hall.length > 5 ? L - 6 : L / 2, 3.3, 0.03);
   for (const x of [0.12, L - 0.12]) { box(g, M.white, 0.24, H - 2.9, depth - 0.4, x, 2.9, -depth / 2); box(g, M.white, 0.24, 2.95, depth - 1.4, x, 0, -depth / 2 - 0.5); }
   return { g, L, H };
 }
-// The outside stair on the court side, against the gate block: one flight up to the first floor and a second above it to the roof, between solid white walls with a round opening
-function stair(to, L) {
-  const X = L - 7, run = 5.9, w = 1.35, n = 18, a = 3.3 / run, b = 3.4 / run, steps = [], shade = mat('#c3c8c4'), wallAt = (pts, z, hole, m = M.white) => { const s = new Shape(pts.map(q => new Vector2(X + q[0], q[1]))); if (hole) { const p = new Path(); p.absarc(X + hole[0], hole[1], hole[2], 0, Math.PI * 2, true); s.holes = [p]; } add(to, extrude(s, 0.16), m, 0, 0, z); };
-  for (let i = 0; i < n; i++) { const x = X + (i + 0.5) * run / n; steps.push([x, a * (i + 0.5) * run / n, 0.1 + w / 2, run / n, 0.2, w], [x, 3.3 + b * (i + 0.5) * run / n, 0.1 + w / 2, run / n, 0.2, w]); }
-  many(to, new BoxGeometry(1, 1, 1), M.concrete, steps); box(to, M.white, 1.1, 0.2, w + 0.2, X + run + 0.5, 3.15, 0.1 + w / 2); box(to, M.white, 1.5, 0.2, w + 0.2, X - 0.7, 3.2, 0.1 + w / 2);
-  const z = 0.1 + w;
-  wallAt([[-0.5, 0], [0.4, 0], [run, 2.95], [run + 1.05, 2.95], [run + 1.05, 4.3], [run, 4.3], [0, 1], [-0.5, 1]], z);
-  wallAt([[-1.5, 3.05], [0.1, 3.05], [run, 6.35], [run + 1.05, 6.35], [run + 1.05, 7.75], [run, 7.7], [0, 4.3], [-1.5, 4.3]], z);
-  // Set back between the two flights: the infill with its round opening, and the window under the stair
-  const inner = z - 0.5;
-  wallAt([[0.4, 0], [run + 1.05, 0], [run + 1.05, 6.4], [run, 6.4], [0.3, 3.2], [0.3, 0.6]], inner, [3.6, 3.75, 0.55], shade);
-  box(to, M.slot, 1.3, 1.3, 0.04, X + 3.6, 3.1, inner - 0.1); box(to, M.slot, 0.9, 0.95, 0.05, X + 4.9, 0.9, inner + 0.16); box(to, M.plainWhite, 0.04, 0.95, 0.07, X + 4.9, 0.9, inner + 0.17);
-  const ring = add(to, new TorusGeometry(0.57, 0.06, 8, 40), mat('#2c8f7c'), X + 3.6, 3.75, inner + 0.17); ring.castShadow = false;
-  box(to, M.plainWhite, 0.85, 2, 0.06, X - 1.7, 0, 0.02); many(to, new BoxGeometry(1, 1, 1), M.slot, row(21, i => [X - 2.2 + (i % 7) * 0.2, 5.5 + Math.floor(i / 7) * 0.22, 0.02, 0.13, 0.14, 0.04])); box(to, M.white, 2.2, 0.14, 0.5, X - 1.2, 6, 0.2);
+// The outside stairs on the court side, one each side of the gate block and mirrored, from AarengaTV's film of the court: they double back at half height, so two sloping white
+// parapets show in front of a wall with a round opening to each floor. The satellite picture gives their length and place. gx is where the gate block stands, dir the way out from it
+function stair(to, L, gx, dir, W) {
+  const at = q => new Vector2(gx + dir * q[0], q[1]), mid = W / 2, treads = [], n = 10, north = dir > 0, bx = (m, a, b, y, h, z, d) => box(to, m, b - a, h, d, gx + dir * (a + b) / 2, y, z);
+  const upright = (pts, z, holes = []) => { const q = new Shape(pts.map(at)); q.holes = holes; add(to, extrude(q, 0.14), M.white, 0, 0, z); };
+  for (const up of [0, 3.25]) {
+    upright([[-0.4, 1.5], [1.8, 1.5], [5.5, 0], [7.6, 0], [7.6, 1.4], [5.5, 1.4], [1.8, 2.85], [-0.4, 2.85]].map(([a, b]) => [a, b + up]), W - 0.14);
+    for (let i = 0; i < n; i++) { const d = 3.7 / n, h = 1.65 / n; treads.push([gx + dir * (5.5 - (i + 0.5) * d), up + i * h + 0.2, (mid + W) / 2 - 0.07, d, h, mid - 0.14], [gx + dir * (1.8 + (i + 0.5) * d), up + 1.65 + i * h, mid / 2, d, h + 0.12, mid]); }
+    add(to, extrude(new Shape([[1.8, 1.5], [5.5, 0], [5.5, 0.14], [1.8, 1.64]].map(([a, b]) => at([a, b + up]))), mid - 0.14), M.white, 0, 0, mid); // the smooth underside
+    bx(M.white, -0.4, 1.8, up + 1.5, 0.15, mid, W);
+  }
+  many(to, new BoxGeometry(1, 1, 1), M.concrete, treads); bx(M.white, 5.5, 7.6, 3.2, 0.15, mid, W); bx(M.white, 7.46, 7.6, 3.2, 1.35, mid, W);
+  const round = y => { const h = new Path(); h.absarc(gx + dir * 3.3, y, 0.5, 0, Math.PI * 2, true); return h; }, gap = new Path([[0.05, 1.8], [1.45, 1.8], [1.45, 4.6], [0.05, 4.6]].map(at));
+  upright([[-0.4, 0], [5.4, 0], [5.4, 2.55], [5.5, 2.95], [5.8, 3.25], [5.5, 3.3], [5.5, 7.6], [2.95, 7.6], [2.6, 7.7], [2.35, 7.9], [2.2, 8.15], [1.5, 7.95], [1.5, 4.75], [-0.4, 4.75]], mid, [round(3.35), round(6.4), gap]);
+  if (north) for (const y of [3.35, 6.4]) add(to, new TorusGeometry(0.5, 0.035, 6, 36), M.aqua, gx + dir * 3.3, y, mid + 0.14).castShadow = false;
+  bx(M.white, -0.4, 1.7, 7.5, 0.16, mid, W + 0.1); bx(M.white, 1.7, 5.5, 7.4, 0.12, mid / 2, mid); bx(M.wood, 5.6, 6.8, 5, 0.72, 0.03, 0.06); bx(M.white, 5.5, 14, 6.95, 0.12, 0.1, 0.2);
+  const [v0, v] = north ? [8.2, 18] : [9.6, 6]; many(to, new BoxGeometry(1, 1, 1), M.slot, row(v * 2, i => [gx + dir * (v0 + (i % v) * 0.34), 6.42 - Math.floor(i / v) * 0.28, 0.02, 0.24, 0.2, 0.05]));
+  if (north) { bx(M.aqua, 6.2, 7.1, 0, 2, 0.03, 0.05); } else bx(M.plainWhite, 10.4, 12.1, 0, 2.6, 0.02, 0.05); // a green door; and a doorway long since walled up
 }
 const pitched = (to, m, L, depth, x, y, z) => { const r = new Group(); for (const s of [-1, 1]) { const o = box(r, m, L, 0.08, depth / 2 + 0.1, 0, 0, s * depth / 4); o.rotation.x = s * 0.09; } r.position.set(x, y, z); to.add(r); };
 
@@ -262,33 +266,38 @@ function northBlock(to) {
 function gatehouse(to, art) {
   const [g, W] = facing(to, at(609, 776, 8.4), at(617, 815, 8.4)), D = 9.5, H = 8.34, c = W / 2;
   const openings = () => [door(c - 0.08, 3.8, 2.38, 3.62), door(c - 4.18, 1.65, 2.12, 2.93), door(c + 4.06, 1.76, 2.12, 2.93), arcade(c - 4.62, 4, 2.31, 2.02, 4.74, 6.56, 6.95, 7.52)];
+  // On the court side the arches are round
+  const round = (x, w, top) => { const p = new Path(), r = w / 2; p.moveTo(x - r, -0.2); p.lineTo(x + r, -0.2); p.lineTo(x + r, top - r); p.absarc(x, top - r, r, 0, Math.PI, false); p.closePath(); return p; };
   const face = (z, ry) => {
     const f = new Group(); f.position.set(ry ? W : 0, 0, z); f.rotation.y = ry; g.add(f);
-    wall(f, W, 0, H, 0.36, openings(), -0.36);
+    wall(f, W, 0, H, 0.36, ry ? [round(c + 0.08, 3.7, 3.7), round(c + 4.18, 1.6, 2.95), round(c - 4.06, 1.7, 2.95), openings()[3]] : openings(), -0.36);
     battlements(f, W, H, -0.24, { horns: true });
     sill(f, c - 4.62, 4, 2.31, 4.74, 0.42, 0.3, 0.42, -0.37); railing(f, c - 4.62, 4, 2.31, 5.16, 0.42, -0.18);
     columns(f, [c - 2.31, c, c + 2.31], 5.46, 6.6, 0.14, -0.18);
     return f;
   };
   const front = face(0, 0); face(-D, Math.PI);
-  // Sides, floors and the blue passages between
+  // Sides, floors and the passages between, whose walls are rough stone under blue-green paint in both films of 2023 (it was pale in 2020)
+  const pale = skin(new MeshStandardMaterial({ roughness: 0.95, map: painted(512, 512, (x, w, h) => { x.fillStyle = '#9ccacc'; x.fillRect(0, 0, w, h); for (let i = 0; i < 520; i++) { const a = dice(i) * w, b = dice(i + 0.3) * h, l = 10 + dice(i + 0.6) * 34, t = 5 + dice(i + 0.9) * 12; x.fillStyle = ['rgba(176,212,212,.45)', 'rgba(70,118,126,.26)'][i % 2]; x.beginPath(); x.ellipse(a, b, l, t, dice(i + 0.5) - 0.5, 0, 7); x.fill(); x.strokeStyle = 'rgba(48,86,94,.34)'; x.lineWidth = 1.6; x.beginPath(); x.ellipse(a, b + 2, l, t, dice(i + 0.5) - 0.5, 0.3, 2.6); x.stroke(); } }, 0.33) }), 'plaster');
   for (const x of [0.15, W - 0.15]) { box(g, M.white, 0.3, H, D - 0.7, x, 0, -D / 2); battlements(g, D - 0.3, H, -0.15, { x: x < 1 ? 0.02 : W - 0.24, ry: Math.PI / 2 }); }
-  box(g, M.blue, W - 0.6, 0.5, D - 0.7, c, 4.1, -D / 2); box(g, M.slab, W - 0.5, 0.25, D - 0.5, c, 7.95, -D / 2);
+  box(g, mat('#8fb4b6'), W - 0.6, 0.5, D - 0.7, c, 4.1, -D / 2); box(g, M.slab, W - 0.5, 0.25, D - 0.5, c, 7.95, -D / 2);
   box(g, M.ceiling, W - 0.6, 0.1, D - 0.7, c, 7.84, -D / 2);
-  for (const [x0, x1] of [[0.3, c - 5.02], [c - 3.33, c - 2], [c + 1.84, c + 3.16], [c + 4.96, W - 0.3]]) box(g, M.blue, x1 - x0, 4.1, D - 0.72, (x0 + x1) / 2, 0, -D / 2);
+  for (const [x0, x1] of [[0.3, c - 5.02], [c - 3.33, c - 2], [c + 1.84, c + 3.16], [c + 4.96, W - 0.3]]) box(g, pale, x1 - x0, 4.1, D - 0.72, (x0 + x1) / 2, 0, -D / 2); for (const z of [-3.6, -5, -6.4, -7.8]) box(g, M.plainWhite, W - 0.6, 0.18, 0.2, c, 3.93, z);
   for (const z of [-3.2, -6.4]) columns(g, [c - 2.31, c, c + 2.31], 4.6, 7.9, 0.16, z);
   box(g, M.blue, 0.1, 3.3, D - 0.8, 0.36, 4.6, -D / 2); box(g, M.wood, 0.06, 2.1, 0.9, 0.44, 4.6, -3);
   // The inner arch, rounder than the outer one, and its iron gates folded back
   for (const [x, w, r, y] of [[c - 0.08, 3.84, 1.45, 2], [c - 4.18, 1.69, 0.68, 1.9], [c + 4.06, 1.8, 0.72, 1.9]]) {
     const s = new Shape(); s.moveTo(x - w / 2, 0); s.lineTo(x + w / 2, 0); s.lineTo(x + w / 2, 4.1); s.lineTo(x - w / 2, 4.1); s.closePath();
     const p = new Path(); p.moveTo(x - r, 0); p.lineTo(x + r, 0); p.lineTo(x + r, y); p.absellipse(x, y, r, r * 1.12, 0, Math.PI, false); p.closePath(); s.holes = [p];
-    add(g, extrude(s, 0.25), [M.blue, M.green], 0, 0, -2.6);
+    add(g, extrude(s, 0.25), [pale, M.green], 0, 0, -2.6);
+    for (const k of [-1, 1]) box(g, mat('#7a6850'), Math.min(w / 2 - r, 0.5), 0.26, 0.27, x + k * (r + Math.min(w / 2 - r, 0.5) / 2 + 0.03), y - 0.13, -2.47); // a brown band where the arch springs
     for (const k of [-1, 1]) ironLeaf(g, x + k * (r - 0.03), -2.62, r * 0.98, y + r * 0.7, k);
   }
   // The greeting over the gate, as it is written on the wall
   flat(front, 8.46, 3, art('gate.webp'), c - 0.08, 3.27, 0.035);
   box(front, M.slot, 0.28, 0.34, 0.14, c - 0.1, 4.68, 0.1);
-  flat(front, 0.56, 0.16, label('SUFHI GATE', '700 110px "Instrument Sans",sans-serif', '#6d6455', 640), c + 2.36, 1.88, 0.02);
+  // The metal plate below it, its print half faded: "Shehu Gate", read from a film of 2023
+  box(front, mat('#ffffff', { map: painted(512, 150, (x, w, h) => { const f = x.createLinearGradient(0, 0, 0, h); f.addColorStop(0, '#a3968a'); f.addColorStop(0.6, '#b0a7a0'); f.addColorStop(1, '#c3cbd8'); x.fillStyle = f; x.fillRect(0, 0, w, h); x.font = '800 104px "Instrument Sans",sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; const t = x.createLinearGradient(0, 30, 0, 120); t.addColorStop(0, 'rgba(226,220,212,.35)'); t.addColorStop(1, '#eceae8'); x.fillStyle = t; x.fillText('SHEHU GATE', w / 2, h / 2 + 8, w * 0.92); }, 1) }), 0.78, 0.23, 0.02, c + 2.36, 1.77, 0.045);
 
   // The tower
   const t = new Group(); t.position.set(c + 0.08, 0, -1.67 - 2.46); g.add(t);
@@ -327,13 +336,13 @@ function ironLeaf(to, x, z, w, h, side) {
 
 /* The round wall before the gate and the four pillars inside it, one for each war won */
 function pillars(to) {
-  const worn = mat('#ffffff', { map: painted(512, 512, (c, w, h) => { c.fillStyle = '#0d8463'; c.fillRect(0, 0, w, h); for (let i = 0; i < 5200; i++) { c.fillStyle = rnd() > 0.5 ? 'rgba(0,50,40,.1)' : 'rgba(170,240,215,.09)'; c.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 5, 1 + rnd() * 2); } for (let i = 0; i < 12; i++) { c.fillStyle = `rgba(${rnd() > 0.6 ? '170,100,75' : '190,205,195'},.3)`; const x = rnd() * w, y = rnd() * h; for (let j = 0; j < 12; j++) c.fillRect(x + rnd() * 34, y + rnd() * 16, 2 + rnd() * 8, 1 + rnd() * 5); } }, 0.5) });
+  const worn = mat('#ffffff', { map: painted(512, 512, (c, w, h) => { c.fillStyle = '#286a5a'; c.fillRect(0, 0, w, h); for (let i = 0; i < 9000; i++) { const x = rnd() * w, y = rnd() * h, d = 1.5 + rnd() * 3, e = 1.5 + rnd() * 3; c.fillStyle = 'rgba(0,30,24,.2)'; c.fillRect(x + 0.5, y + 1.5, d, e); c.fillStyle = 'rgba(120,205,180,.12)'; c.fillRect(x, y, d, e); } for (let i = 0; i < 12; i++) { c.fillStyle = `rgba(${rnd() > 0.6 ? '170,100,75' : '190,205,195'},.3)`; const x = rnd() * w, y = rnd() * h; for (let j = 0; j < 12; j++) c.fillRect(x + rnd() * 34, y + rnd() * 16, 2 + rnd() * 8, 1 + rnd() * 5); } }, 0.5) });
   const [x, z] = at(574.6, 780.4), g = new Group(); g.position.set(x - 0.84, 0, z - 0.17); g.scale.set(1.22, 1, 1.22); to.add(g);
   const curve = (pts, h, m, w) => { const s = new Shape(); const o = pts.map(p => p[0]), i = pts.map(p => p[1]).reverse(); [...o, ...i].forEach(([a, b], k) => (k ? s.lineTo(a, -b) : s.moveTo(a, -b))); s.closePath(); const e = add(g, extrude(s, h), m, 0, w, 0); e.rotation.x = -Math.PI / 2; };
   // A circle cut flat on the side that faces the gate, where it opens. The outline comes from the satellite picture and the film.
   const rim = new CatmullRomCurve3([[582.9, 774.8], [579.7, 771.4], [576.1, 770.5], [573, 772.3], [569, 776.7], [567.1, 781], [567, 785], [568.4, 788], [573.2, 789.2], [579.5, 789.9], [581.5, 785.9], [581.7, 780]].map(q => { const [a, b] = at(...q); return new Vector3(a - x, 0, b - z); }), false, 'centripetal').getSpacedPoints(110);
   const band = t => rim.map((q, i) => { const a = rim[Math.max(i - 1, 0)], b = rim[Math.min(i + 1, rim.length - 1)], k = Math.hypot(b.x - a.x, b.z - a.z); return [[q.x, q.z], [q.x + (b.z - a.z) / k * t, q.z - (b.x - a.x) / k * t]]; });
-  curve(band(0.24), 1.22, worn, 0); curve(band(0.28), 0.05, M.greyRoof, 1.22);
+  curve(band(0.24), 1.22, worn, 0); const rimTop = mat('#6b9385'); curve(band(0.27), 0.03, rimTop, 1.22);
   // The wall that ties the basin to the gatehouse climbs with the ground
   const tail = new CatmullRomCurve3([[583.6, 773], [592, 770.8], [600, 769], [610, 766.5]].map(q => { const [a, b] = at(...q); return new Vector3(a, 0, b); })).getSpacedPoints(24);
   const sheet = (m, rows) => { // joins neighbouring points into one smooth skin; each row lists the points across it
@@ -343,24 +352,35 @@ function pillars(to) {
   };
   const line = tail.map((p, i) => { const a = tail[Math.max(i - 1, 0)], b = tail[Math.min(i + 1, tail.length - 1)], k = Math.hypot(b.x - a.x, b.z - a.z) || 1; return { x: p.x, z: p.z, u: (b.z - a.z) / k, v: -(b.x - a.x) / k, low: lift(p.x, p.z) - 0.2, top: 1.22 + i / (tail.length - 1) * (RISE - 0.1) }; });
   for (const e of [-0.12, 0.12]) sheet(worn, line.map(q => [[q.x + q.u * e, q.low, q.z + q.v * e], [q.x + q.u * e, q.top, q.z + q.v * e]]));
-  const grey = mat('#8d969c'); sheet(grey, line.map(q => [[q.x - q.u * 0.14, q.top, q.z - q.v * 0.14], [q.x - q.u * 0.14, q.top + 0.05, q.z - q.v * 0.14], [q.x + q.u * 0.14, q.top + 0.05, q.z + q.v * 0.14], [q.x + q.u * 0.14, q.top, q.z + q.v * 0.14]]));
+  sheet(rimTop, line.map(q => [[q.x - q.u * 0.14, q.top, q.z - q.v * 0.14], [q.x - q.u * 0.14, q.top + 0.05, q.z - q.v * 0.14], [q.x + q.u * 0.14, q.top + 0.05, q.z + q.v * 0.14], [q.x + q.u * 0.14, q.top, q.z + q.v * 0.14]]));
   sheet(worn, [line[0], line[0]].map((q, i) => [[q.x + q.u * (i ? 0.12 : -0.12), q.low, q.z + q.v * (i ? 0.12 : -0.12)], [q.x + q.u * (i ? 0.12 : -0.12), q.top, q.z + q.v * (i ? 0.12 : -0.12)]]));
   block(g, M.concrete, M.concrete, band(0.12).map(q => q[1]), 0.3);
-  const worn2 = mat('#c9c5b8');
-  // Four short carved posts with forked heads in a row, on a raised floor: one green, three white with a green band
-  [[0.75, 1.15, 0.03, 1], [0.35, 0.4, 0.1, 0], [-0.05, -0.4, 0, 0], [-0.5, -1.05, -0.05, 0]].forEach(([a, b, lean, green]) => {
-    const q = new Group(), one = green ? M.green : worn2; q.position.set(a, 0.3, b); q.rotation.x = lean; q.scale.set(0.82, 1, 0.82); g.add(q);
-    add(q, new CylinderGeometry(0.085, 0.095, 0.74, 12), one, 0, 0.37, 0); for (let i = 0; i < (green ? 9 : 2); i++) { const o = add(q, new TorusGeometry(0.088, 0.014, 5, 14), one, 0, green ? 0.06 + i * 0.075 : 0.08 + i * 0.56, 0); o.rotation.x = Math.PI / 2 + 0.2; }
-    if (!green) add(q, new CylinderGeometry(0.095, 0.095, 0.26, 12), M.deep, 0, 0.36, 0);
-    for (const k of [-1, 1]) { const o = add(q, new SphereGeometry(0.05, 10, 8), mat('#55504a'), 0, 0.79, k * 0.07); o.scale.set(1, 1.7, 0.8); }
-  });
+  const lime = mat('#e4e1d6'), paint = mat('#22705f'), dark = mat('#33302b');
+  // Four carved wooden posts in a row on the raised floor. Each differs: a ribbed green one, then three white ones with a green
+  // band and two prongs. Every outline is [radius, height], and the green band runs between two of its heights.
+  // An extra point just inside both ends of every stretch keeps the light flat along it, so collars look cut and not blown up.
+  const crisp = pts => pts.flatMap((v, i) => { const n = pts[i + 1], mix = k => [v[0] + (n[0] - v[0]) * k, v[1] + (n[1] - v[1]) * k]; return n ? [v, mix(0.06), mix(0.94)] : [v]; });
+  const turned = (q, m, pts) => add(q, new LatheGeometry(crisp(pts).map(v => new Vector2(...v)), 18), m, 0, 0, 0);
+  const prongs = (q, y, gap, h, r) => { for (const k of [-1, 1]) { const o = add(q, new CylinderGeometry(r * 0.8, r, h, 10), lime, 0, y + h / 2 - 0.03, k * gap); o.rotation.x = k * 0.07; add(q, new SphereGeometry(r * 0.8, 10, 8), lime, 0, y + h - 0.03, k * (gap + h * 0.035)); } };
+  const ring = (r, y, h = 0.05) => [[r - 0.012, y], [r + 0.008, y + 0.008], [r + 0.008, y + h - 0.008], [r - 0.012, y + h]];
+  const posts = [
+    [0.75, 1.15, 0.05, q => { turned(q, paint, [[0.07, 0], [0.066, 0.26], ...row(12, i => [[0.058, 0.27 + i * 0.045], [0.07, 0.292 + i * 0.045]]).flat(), [0.055, 0.83], [0, 0.86]]); }],
+    [0.35, 0.4, 0.06, q => {
+      turned(q, lime, [[0.065, 0], [0.066, 0.22]]); turned(q, paint, [[0.066, 0.22], [0.08, 0.24], [0.078, 0.44], [0.066, 0.46]]); turned(q, lime, [[0.066, 0.46], ...ring(0.076, 0.47, 0.06), ...ring(0.076, 0.56, 0.04), ...ring(0.078, 0.64), [0.062, 0.7], [0.062, 0.8], [0, 0.8]]); prongs(q, 0.8, 0.032, 0.11, 0.032);
+      for (let i = 0; i < 6; i++) add(q, new BoxGeometry(0.012, 0.012, 0.11), M.deep, 0.078, 0.265 + i * 0.03, 0).rotation.x = 0.6;
+      for (const y of [0.34, 0.6]) add(q, new SphereGeometry(0.016, 8, 6), dark, 0.075, y, 0); for (const y of [0.05, 0.11, 0.17]) add(q, new BoxGeometry(0.01, 0.012, 0.07), dark, 0.064, y, 0).rotation.x = 0.5;
+    }],
+    [-0.05, -0.4, 0, q => { turned(q, lime, [[0.07, 0], [0.066, 0.27]]); turned(q, paint, [[0.066, 0.27], [0.082, 0.28], [0.082, 0.31], [0.074, 0.33], [0.074, 0.47]]); turned(q, lime, [[0.074, 0.47], ...ring(0.088, 0.475, 0.06), [0.08, 0.545], ...ring(0.088, 0.555, 0.04), [0.082, 0.62], [0.088, 0.8], [0, 0.8]]); for (const k of [-1, 1]) add(q, new BoxGeometry(0.02, 0.12, 0.028), dark, k * 0.067, 0.395, 0); prongs(q, 0.8, 0.055, 0.13, 0.03); }],
+    [-0.5, -1.05, -0.04, q => { turned(q, lime, [[0.075, 0], [0.07, 0.13]]); turned(q, paint, [[0.07, 0.13], [0.092, 0.15], [0.084, 0.2], [0.094, 0.23], [0.085, 0.27], [0.094, 0.31], [0.088, 0.36]]); turned(q, lime, [[0.088, 0.36], ...ring(0.1, 0.365, 0.05), [0.076, 0.44], [0.082, 0.54], ...ring(0.1, 0.555), ...ring(0.1, 0.625), [0.08, 0.7], [0.092, 0.76], [0, 0.77]]); prongs(q, 0.77, 0.066, 0.17, 0.03); add(q, new CylinderGeometry(0.03, 0.03, 0.01, 10), dark, 0, 0.772, 0); }],
+  ];
+  posts.forEach(([a, b, lean, make], i) => { const q = new Group(); q.position.set(a, 0.3, b); q.rotation.x = lean; q.scale.set(0.82, 1, 0.82); g.add(q); make(q); if (i) add(g, new CylinderGeometry(0.13, 0.17, 0.02, 11), lime, a, 0.305, b); });
 }
 
 /* ---------- Painted Hausa patterns on the two halls of the court ---------- */
 function patterns(kind, w, h) {
   const k = 90, dark = '#6f675c', mid = '#98907f', pale = '#e9e6da';
   return new MeshStandardMaterial({ roughness: 0.9, map: painted(Math.round(w * k), Math.round(h * k), g => {
-    g.scale(k, k); g.fillStyle = '#dec583'; g.fillRect(0, 0, w, h); g.lineJoin = 'round';
+    g.scale(k, k); g.fillStyle = '#d8ca80'; g.fillRect(0, 0, w, h); g.lineJoin = 'round';
     const line = (c, t) => { g.strokeStyle = c; g.lineWidth = t; g.stroke(); };
     const star = (x, y, r, pinch = 0.2) => { g.beginPath(); for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 - Math.PI / 2, b = a + Math.PI / 4; g.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r * 1.2); g.quadraticCurveTo(x + Math.cos(b) * r * pinch, y + Math.sin(b) * r * pinch, x + Math.cos(a + Math.PI / 2) * r, y + Math.sin(a + Math.PI / 2) * r * 1.2); } g.closePath(); };
     // Crossed loops over a four-pointed star
@@ -378,7 +398,7 @@ function patterns(kind, w, h) {
     if (kind === 'stars') {
       // Distances run back from the corner beside the verse wall
       const at = l => w - l;
-      for (let l = 5.49; l < w; l += 1.77) { filled(at(l), 1.24, 0.87, 0.75); filled(at(l), 2.57, 0.3, 0.52); }
+      for (const l of [5.7, 7.3, 8.9]) { filled(at(l), 1.24, 0.87, 0.75); filled(at(l), 2.57, 0.3, 0.52); }
       post(at(4.46), 0.72, h, 0.72); post(at(2), 0.72, h, 0.72); knot(at(3.05), 1.25, 0.62);
       { const x = at(3.05); g.beginPath(); g.moveTo(x, 2.02); g.lineTo(x, 2.35); line(dark, 0.07); star(x, 2.75, 0.24, 0.3); g.fillStyle = pale; g.fill(); line(dark, 0.07); for (const k of [-1, 1]) { g.beginPath(); g.arc(x + k * 0.27, 2.84, 0.07, 0, 7); line(dark, 0.05); } g.beginPath(); g.moveTo(x, 3); g.lineTo(x, 3.35); line(dark, 0.06); }
       chain(at(0.9), 0.93, 0.62, 3); spear(at(0.22), 0.4, 2.85);
@@ -426,24 +446,25 @@ function court(to, art) {
     const N = 5, q = row(N + 1, j => row(N + 1, i => [(i + (i % N ? (rnd() - 0.5) * 0.35 : 0)) * w / N, (j + (j % N ? (rnd() - 0.5) * 0.35 : 0)) * h / N])); for (let i = 0; i <= N; i++) { q[N][i][0] = q[0][i][0]; q[i][N][1] = q[i][0][1]; }
     const crack = (a, b, t) => { c.beginPath(); c.moveTo(...a); for (let k = 1; k < 9; k++) c.lineTo(a[0] + (b[0] - a[0]) * k / 9 + (rnd() - 0.5) * 7, a[1] + (b[1] - a[1]) * k / 9 + (rnd() - 0.5) * 7); c.lineTo(...b); c.strokeStyle = 'rgba(150,112,78,.35)'; c.lineWidth = t * 2.6; c.stroke(); c.strokeStyle = 'rgba(88,66,48,.85)'; c.lineWidth = t; c.stroke(); };
     for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) { if (i < N) crack(q[j][i], q[j][i + 1], 2.4); if (j < N) crack(q[j][i], q[j + 1][i], 2.4); if (i < N && j < N && rnd() > 0.72) crack(q[j][i], q[j + 1][i + 1], 1.3); } }, 1 / 15) });
-  ground(to, skin(slabs, 'concrete'), [[641, 773], [645, 750], [700, 742], [722, 775], [726, 830], [712, 838], [655, 845], [645, 812]].map(p => at(...p)), 0.05);
+  ground(to, skin(slabs, 'concrete'), [[638, 773], [643, 738], [700, 736], [722, 775], [726, 830], [712, 838], [655, 845], [645, 812]].map(p => at(...p)), 0.05);
   // The low green kerb by the gate where an old building stood
   { const [g] = facing(to, at(645, 776), at(654, 824));
     const k = new Shape([[0, 0], [1.9, 0.2], [1.6, 1.5], [0.2, 1.75]].map(q => new Vector2(...q))); k.holes = [new Path([[0.2, 0.2], [1.65, 0.38], [1.42, 1.32], [0.36, 1.52]].map(q => new Vector2(...q)))]; const o = add(g, extrude(k, 0.3), M.aqua, 0.9, 0, -0.6); o.rotation.x = -Math.PI / 2; const e = box(g, M.earth, 1.35, 0.16, 1.25, 1.85, 0, -1.45); e.castShadow = false;
-    // The drain that has broken open between the kerb and the lamp post
-    const crack = []; for (let i = 0; i < 26; i++) { const t = i / 25; crack.push([1.4 - t * 0.6 + Math.sin(i * 2.1) * 0.07, 0.055, -0.4 + t * 2.2 - (t > 0.2 ? 0 : 0), 0.12 + Math.abs(Math.sin(i * 1.7)) * 0.14, 0.03, 0.3, Math.sin(i * 3.3) * 0.5]); } many(g, new BoxGeometry(1, 1, 1), M.dark, crack).castShadow = false; }
+  }
+  // The broken drain and its row of loose covers, from the kerb to the house's corner
+  { const [g, L] = facing(to, at(647, 781), at(645.5, 746)), q = []; box(g, M.dark, L, 0.02, 0.62, L / 2, 0.045, 0).castShadow = false; for (let x = 0.3; x < L; x += 0.62) { const n = Math.round(x * 10), loose = x > L * 0.62 && x < L * 0.8; if (loose && dice(n) > 0.45) continue; q.push([x, loose ? 0.16 : 0.07, (dice(n + 0.3) - 0.5) * (loose ? 0.5 : 0.06), 0.56, 0.09, 0.8, (dice(n + 0.6) - 0.5) * (loose ? 1.2 : 0.06)]); } many(g, new BoxGeometry(1, 1, 1), M.concrete, q); }
   // The verse wall is the base line here: x runs along it from the north hall, z out into the court. All of this was solved from one photograph and one film frame together.
   const [g, , O, e, nrm] = (() => { const A = at(719, 785, 5), B = at(726, 836, 5), [g, L] = facing(to, A, B), e = [(B[0] - A[0]) / L, (B[1] - A[1]) / L]; return [g, L, A, e, [-e[1], e[0]]]; })();
   const spot = (x, z) => [O[0] + e[0] * x + nrm[0] * z, O[1] + e[1] * x + nrm[1] * z];
   // North hall: stars, posts and knots facing the gate, and a second painted face over a ledge towards the verse wall
   {
-    const H = 5.96, D = 11.5, Z = 4.7, [q, L] = facing(to, spot(-15.3, Z), spot(-2.7, Z)); let x;
+    const H = 5.96, D = 11.5, Z = 4.7, [q, L] = facing(to, spot(-12.2, Z), spot(-2.7, Z)); let x;
     box(q, M.yellow, L - 0.04, H, D, L / 2, 0, -D / 2 - 0.02); flat(q, L, H, patterns('stars', L, H), L / 2, H / 2, 0.01); loops(q, L, H, -0.2, 0.9, M.yellow);
     box(q, M.rust, L - 0.4, 0.12, D - 0.4, L / 2, H, -D / 2 - 0.1);
-    for (let l = 5.3; l < L - 0.5; l += 1.2) { const s = new Shape(); x = L - l; s.moveTo(x - 0.46, 0.06); s.lineTo(x + 0.46, 0.06); s.lineTo(x + 0.46, 2.62); s.quadraticCurveTo(x + 0.42, 2.8, x + 0.25, 2.8); s.lineTo(x - 0.25, 2.8); s.quadraticCurveTo(x - 0.42, 2.8, x - 0.46, 2.62); s.closePath(); add(q, new ShapeGeometry(s), M.dark, 0, 0, 0.02).castShadow = false; box(q, M.beigeRoof, 0.9, 0.34, 0.04, x, 0.06, 0.02); }
+    for (const [l0, l1] of [[4.95, 5.72], [5.98, 6.93], [7.17, 7.78], [8, 9.3]]) { const s = new Shape(); x = L - (l0 + l1) / 2; const u = (l1 - l0) / 2, v = u - 0.21; s.moveTo(x - u, 0.06); s.lineTo(x + u, 0.06); s.lineTo(x + u, 2.62); s.quadraticCurveTo(x + (u - 0.04), 2.8, x + v, 2.8); s.lineTo(x - v, 2.8); s.quadraticCurveTo(x - (u - 0.04), 2.8, x - u, 2.62); s.closePath(); add(q, new ShapeGeometry(s), M.dark, 0, 0, 0.02).castShadow = false; box(q, M.beigeRoof, 0.9, 0.34, 0.04, x, 0.06, 0.02); }
     x = L - 3.05; window4(q, x, 1, 0.03, 0.95, 1.3); box(q, M.yellow, 1.5, 0.08, 0.3, x, 2.44, 0.14);
     x = L - 0.9; const leaf = (w, h, m, z, y = 0) => { const s = new Shape(); s.moveTo(x - w, y); s.lineTo(x + w, y); s.lineTo(x + w, h - w); s.absarc(x, h - w, w, 0, Math.PI, false); s.closePath(); add(q, new ShapeGeometry(s), m, 0, 0, z).castShadow = false; };
-    const lime = mat('#a3bb42'); leaf(0.62, 2.82, M.deep, 0.02); leaf(0.57, 2.77, lime, 0.03); box(q, M.slot, 1.1, 2.18, 0.03, x, 0.02, 0.03); leaf(0.37, 1.88, lime, 0.07, 0.22); leaf(0.25, 1.72, M.slot, 0.08, 0.35);
+    const lime = mat('#a5c83a'); leaf(0.62, 2.82, M.deep, 0.02); leaf(0.57, 2.77, lime, 0.03); box(q, M.slot, 1.1, 2.18, 0.03, x, 0.02, 0.03); leaf(0.37, 1.88, lime, 0.07, 0.22); leaf(0.25, 1.72, M.slot, 0.08, 0.35);
     for (let i = 0; i < 4; i++) { const b = add(q, new CylinderGeometry(0.1, 0.1, 0.03, 12), M.slot, x, 2.46, 0.05); b.scale.set(0.45, 1, 2.1); b.rotation.set(Math.PI / 2, i * Math.PI / 4, 0); }
     const [f, K] = facing(to, spot(-2.7, Z), spot(-2.7, 0)), U = H; flat(f, K, U, patterns('side', K, U), K / 2, U / 2, 0.01); loops(f, K, H, -0.2, 0.9, M.yellow);
     const n = 6, p = K / n, y = 3.06, s = new Shape(); s.moveTo(0, y); s.lineTo(K, y); s.lineTo(K, 2.5); for (let i = n - 1; i >= 0; i--) { const c = (i + 0.5) * p, w = p / 2 - 0.08; s.lineTo(c + w, 2.5); s.absarc(c, 2.56, w, 0, Math.PI, false); s.lineTo(i * p, 2.5); } s.closePath(); add(f, extrude(s, 0.4), M.yellow, 0, 0, 0);
@@ -517,7 +538,7 @@ function court(to, art) {
     // Widths come from the satellite picture, which shows this front obliquely; openings were then solved against one frame of film
     const A = at(707.2, 844.7, 6.4), B = at(653, 850, 6.4), [g, L] = facing(to, A, B), H = 6.4, D = 11.5, E = 9.2, x0 = 0.86, P = 1.88, F = 2.5;
     const p = new Path(); p.moveTo(x0 + 0.1, 3.3); p.lineTo(x0 + 4 * P - 0.1, 3.3); for (let i = 3; i >= 0; i--) { const x = x0 + i * P; p.lineTo(x + P - 0.1, 4.64); p.absarc(x + P / 2, 4.64, P / 2 - 0.1, 0, Math.PI, false); p.lineTo(x + 0.1, 4.64); } p.closePath();
-    wall(g, E, F, H, 0.3, [p], -0.3, M.white, M.aqua); battlements(g, E, H, -0.26); flat(g, 2.75, 0.34, label('SHEHU SHITTA CHAMBERS', '800 96px "Instrument Sans",sans-serif', '#a98442'), 3.75, 2.7, 0.02); box(g, M.white, E, 0.2, 2, E / 2, F, -1.1); for (const x of [0.12, E - 0.12]) { box(g, M.white, 0.24, H - F, 2, x, F, -1.1); box(g, mat('#6f9da0'), 0.2, H - F - 0.5, 1.6, x + (x < 1 ? 0.08 : -0.08), F + 0.25, -1.15); }
+    wall(g, E, F, H, 0.3, [p], -0.3, M.white, M.aqua); battlements(g, E, H, -0.26); flat(g, 2.75, 0.34, label('SHEHU SHITTA CHAMBERS', '800 104px "Instrument Sans",sans-serif', '#6a4034'), 3.75, 2.7, 0.02); box(g, M.white, E, 0.2, 2, E / 2, F, -1.1); for (const x of [0.12, E - 0.12]) { box(g, M.white, 0.24, H - F, 2, x, F, -1.1); box(g, mat('#6f9da0'), 0.2, H - F - 0.5, 1.6, x + (x < 1 ? 0.08 : -0.08), F + 0.25, -1.15); }
     sill(g, x0, 4, P, 3.1, 0.2, 0.15, 0.36, -0.31, M.aqua); box(g, M.aqua, 4 * P + 0.1, 0.24, 0.06, x0 + 2 * P, 2.88, 0); railing(g, x0, 4, P, 3.3, 0.45, -0.15); columns(g, row(3, i => x0 + (i + 1) * P), 3.5, 4.74, 0.11, -0.15, M.aqua); for (const x of [2.6, 4.5, 6.4]) window4(g, x, 3.55, -1.9, 1, 1.2); box(g, mat('#2c8f7c'), E - 0.3, 3.2, 0.1, E / 2, 2.7, -1.95); box(g, M.ceiling, E, 0.2, 2, E / 2, 5.95, -1.1);
     box(g, M.white, E - 1.55, F, 1.4, (E + 1.55) / 2, 0, -1.4); for (const x of [3.14, 5.79]) window4(g, x, 1.15, -0.7, 1, 1.04); box(g, M.slot, 1.25, 2.01, 0.06, 8.27, 0.1, -0.69); { const leaf = box(g, M.plainWhite, 0.66, 2, 0.05, 8.58, 0.1, -0.64); leaf.castShadow = false; } box(g, M.aqua, 1.6, 0.12, 0.5, 8.27, 0, -0.5); for (const x of [1.68, 4.5, 7.2, E - 0.15]) box(g, M.white, 0.28, F, 0.75, x, 0, -0.42);
     // Beside the south hall the upper floor runs on over a blue iron gate with a round head
@@ -531,11 +552,32 @@ function court(to, art) {
     pitched(g, M.rust, L - 0.6, D - 2.4, L / 2, H - 0.25, -D / 2 - 0.8);
   }
   // Long metal roof north of the court, the courtyard ranges behind, and the round hut
-  const plain = [[[645, 712], [661, 712], [684, 716], [676, 764], [645, 756], 4.6, 'white', 'greyRoof'], [[686, 701], [842, 703], [842, 732], [686, 734], 4, 'yellow', 'rust'], [[756, 860], [790, 860], [788, 905], [767, 905], [767, 892], [755, 892], 6.4, 'lime', 'tealRoof'],
+  courtHouse(to, spot(-12.2, 4.7)); const plain = [[[686, 701], [842, 703], [842, 732], [686, 734], 4, 'yellow', 'rust'], [[756, 860], [790, 860], [788, 905], [767, 905], [767, 892], [755, 892], 6.4, 'lime', 'tealRoof'],
     [[792, 803], [822, 803], [842, 838], [836, 888], [790, 886], 4.2, 'yellow', 'blueRoof'], [[792, 890], [824, 892], [822, 935], [786, 930], 4, 'yellow', 'redRoof'], [[765, 800], [790, 803], [788, 850], [772, 848], 3.6, 'white', 'slab'], [[720, 905], [752, 900], [755, 862], [722, 862], 8, 'yellow', 'slab']];
   for (const p of plain) { const roof = p.pop(), w = p.pop(), h = p.pop(); block(to, M[w], M[roof], p.map(q => at(...q, h)), h); }
   ground(to, M.sand, [[766, 740], [819, 740], [819, 795], [766, 795]].map(p => at(...p)), 0.06);
   const [hx, hz] = at(794, 774, 3); add(to, new CylinderGeometry(2.6, 2.6, 2.3, 28), M.yellow, hx, 1.15, hz); add(to, new ConeGeometry(3.5, 1.9, 28), M.rust, hx, 3.2, hz);
+}
+// The white house in the court's north corner and the wall beside it, from SirVick TV's film of 2023; AarengaTV's of 2020 shows it cream, under an older roof. The satellite picture gives the size of the roof
+function courtHouse(to, end) {
+  const [g, W] = facing(to, at(646, 749, 6.2), at(674, 756, 6.2)), D = 13, E = 5.72, Y = 6.95, wallz = -1.3, teal = mat('#1d7f78'), cream = M.white, tile = mat('#ffffff', { roughness: 0.6, side: DoubleSide, map: painted(256, 256, (c, w, h) => { c.fillStyle = '#26352f'; c.fillRect(0, 0, w, h); for (let j = 0; j < 8; j++) { c.fillStyle = 'rgba(6,12,10,.75)'; c.fillRect(0, j * 32, w, 7); c.fillStyle = 'rgba(120,150,138,.28)'; c.fillRect(0, j * 32 + 7, w, 4); c.fillStyle = 'rgba(8,16,13,.45)'; for (let i = 0; i < 8; i++) c.fillRect(i * 32 + (j % 2) * 16, j * 32, 4, 32); } }, 0.5) });
+  box(g, cream, W - 0.7, E, D + wallz - 0.2, W / 2, 0, (wallz - D) / 2);
+  // Garage doors of four leaves, under a balcony on teal posts
+  for (const [a, b] of [[0.9, 3.9], [5.1, 8]]) { box(g, teal, b - a, 2.35, 0.08, (a + b) / 2, 0.03, wallz); for (let i = 1; i < 4; i++) box(g, M.deep, 0.03, 2.3, 0.03, a + (b - a) * i / 4, 0.05, wallz + 0.045); }
+  box(g, cream, W - 0.3, 0.3, 1.25, W / 2, 2.72, wallz / 2 - 0.05); { const bars = [], n = 6, w = (W - 0.4) / n; for (let i = 0; i < n; i++) { const x = 0.2 + (i + 0.5) * w; bars.push([x, 3.42, -0.12, w - 0.1, 0.04, 0.04, 0]); for (const t of [0.75, -0.75, 0, Math.PI / 2]) if (i % 2) bars.push([x, 3.42, -0.12, 0.8, 0.035, 0.035, t]); for (let k = 0; k <= 8; k++) if (!(i % 2)) bars.push([x - w / 2 + 0.06 + k * (w - 0.12) / 8, 3.42, -0.12, 0.03, 0.66, 0.03, 0]); bars.push([0.2 + i * w, 3.42, -0.12, 0.08, 0.74, 0.08, 0]); } for (const [x, y, z, a, b, c, t] of bars) box(g, M.plainWhite, a, b, c, x, y - b / 2, z).rotation.z = t; box(g, teal, W - 0.4, 0.06, 0.07, W / 2, 3.84, -0.12); box(g, M.plainWhite, W - 0.4, 0.05, 0.06, W / 2, 3.06, -0.12); } for (const x of [0.2, W / 2, W - 0.2]) add(g, new CylinderGeometry(0.05, 0.05, E - 3, 8), teal, x, (E + 3) / 2, -0.12);
+  for (const x of [0.25, 0.53, 0.8]) { box(g, M.beigeRoof, 1.36, 1.26, 0.06, W * x, 3.72, wallz); box(g, M.glass, 1.24, 1.14, 0.06, W * x, 3.78, wallz + 0.02); box(g, M.slot, 0.05, 1.14, 0.03, W * x, 3.78, wallz + 0.06); }
+  // Dark green metal tiles, hipped towards the court, over a blue-green fascia; a pale cap closes the end of the ridge
+  { const v = [[-0.5, E, 0.45], [W + 0.5, E, 0.45], [W + 0.5, E, -D - 0.3], [-0.5, E, -D - 0.3], [W / 2, Y + 1, -3.6], [W / 2, Y + 1, -D - 0.3]], tri = [[0, 1, 4], [1, 2, 5], [1, 5, 4], [3, 0, 4], [3, 4, 5], [2, 3, 5]], pos = [], uv = [];
+    tri.forEach(([a, b, c], n) => { for (const k of [a, b, c]) { const [x, y, z] = v[k]; pos.push(x, y, z); uv.push(n ? z : x, Math.hypot(y - E, n ? Math.min(x + 0.5, W + 0.5 - x) : 0.45 - z)); } });
+    const roof = new BufferGeometry(); roof.setAttribute('position', new Float32BufferAttribute(pos, 3)); roof.setAttribute('uv', new Float32BufferAttribute(uv, 2)); roof.computeVertexNormals(); add(g, roof, tile);
+    const edge = mat('#2f6673'); box(g, edge, W + 1, 0.16, 0.05, W / 2, E - 0.12, 0.44); for (const x of [-0.5, W + 0.5]) box(g, edge, 0.05, 0.16, D + 0.75, x, E - 0.12, 0.075 - D / 2); box(g, M.white, W + 0.9, 0.05, D + 0.6, W / 2, E - 0.06, 0.08 - D / 2); box(g, M.plainWhite, 0.3, 0.16, 0.3, W / 2, Y + 0.92, -3.6);
+    box(g, cream, W - 0.7, 0.3, D + wallz - 0.2, W / 2, E - 0.2, (wallz - D) / 2); }
+  // A landing at its west side, on a teal post, with a dark way in below
+  box(g, cream, 1.3, 0.22, 2.4, -0.3, 2.72, -2.6); railing(g, -0.95, 1, 1.25, 2.94, 0.9, -1.45); box(g, teal, 0.22, 2.72, 0.12, -0.75, 0, -1.6); { const e = new Group(); e.position.set(0.35, 0, -2.6); e.rotation.y = -Math.PI / 2; g.add(e); box(e, M.dark, 0.9, 2.05, 0.05, 0, 0, 0.01); }
+  // The wall from the house to the north hall: a brown door by the house, and a small round-headed way through at the far end
+  const c = W - 0.35, r = g.rotation.y, A = [g.position.x + Math.cos(r) * c + Math.sin(r) * wallz, g.position.z - Math.sin(r) * c + Math.cos(r) * wallz], [w, K] = facing(to, A, end), p = new Path(), m = K - 0.75; p.moveTo(m - 0.42, 0.02); p.lineTo(m + 0.42, 0.02); p.lineTo(m + 0.42, 1.75); p.absarc(m, 1.75, 0.42, 0, Math.PI, false); p.closePath();
+  add(w, new CylinderGeometry(0.045, 0.06, 6.2, 10), M.greyRoof, K - 1.9, 3.1, 0.7); box(w, M.concrete, 0.5, 0.14, 0.5, K - 1.9, 0, 0.7); box(w, M.slot, 0.6, 0.05, 0.85, K - 1.9, 6.2, 0.85).rotation.x = 0.45;
+  wall(w, K, 0, 2.9, 0.22, [p], -0.22, cream, M.plainWhite); box(w, M.beigeRoof, K, 0.07, 0.3, K / 2, 2.9, -0.11); box(w, M.wood, 0.95, 2.2, 0.06, 0.85, 0.02, 0.01); box(w, cream, 0.25, 2.9, 0.3, 1.75, 0, -0.05);
 }
 // The paved lane from the square to the villa's yard, from Theresa Adido's film: the "Shitta Gate" wall, the yellow building's side, the green school (Madrasat Sheikh Alimi) at the end, and a tin shed.
 // The satellite picture places them; sizes of windows and of the shed are judged by eye from the film.
@@ -564,7 +606,7 @@ function lanePast(to) {
   // The school. From the lane: a shaded bay with paired windows, pipes and an arched way in; a bay with a tall barred window over the door; then a blank wing with the name on it
   { const gr = on([768, 896]), [x0, z0] = at(767, 887), [, z1] = at(767, 898.5), [w0, w1] = at(762.5, 909), x2 = at(779, 900)[0], H = 6.4, d = w1 - z1; box(gr, M.lime, x2 - x0, H, z1 - z0, (x0 + x2) / 2, 0, (z0 + z1) / 2); box(gr, M.lime, x2 - w0, H + 0.35, d, (w0 + x2) / 2, 0, (z1 + w1) / 2); box(gr, M.slab, x2 - w0 + 0.1, 0.1, d + 0.1, (w0 + x2) / 2, H + 0.35, (z1 + w1) / 2); box(gr, M.slab, x2 - x0 + 0.5, 0.12, z1 - z0, (x0 + x2) / 2 - 0.2, H, (z0 + z1) / 2);
     const [g, L] = facing(gr, [x0, z0], [x0, z1]), [f, F] = facing(gr, [w0, z1], [w0, w1]), shade = mat('#8d9a76'), iron = [];
-    flat(f, F * 0.86, F * 0.86 * 0.1, label('MADRASAT SHEIKH ALIMI', '800 92px "Instrument Sans",sans-serif', '#4c5340', 1280, 128), F / 2, 5.45, 0.004);
+    flat(f, F * 0.86, F * 0.86 * 0.1, label('MADRASAT SHEIKH ALIMI', '800 92px "Instrument Sans",sans-serif', '#4c5340', 1280, 128), F / 2, 5.45, 0.004); flat(f, F * 0.6, F * 0.075, label('مدرسة   الشيخ   عالم', '700 84px "Geeza Pro","Noto Kufi Arabic",sans-serif', '#4c5340', 1024, 128), F / 2, 5.95, 0.004);
     box(g, shade, L * 0.52, H - 0.5, 0.03, L * 0.26, 0, 0.01); for (const x of [L * 0.13, L * 0.39]) { pane(g, x, 4.05, 0.62, 0.95); pane(g, x, 2.35, 0.62, 0.4); } unit(g, L * 0.4, 1.75); { const a = new Shape(); a.moveTo(-0.5, 0); a.lineTo(0.5, 0); a.lineTo(0.5, 1.75); a.quadraticCurveTo(0, 2.1, -0.5, 1.75); a.closePath(); add(g, new ShapeGeometry(a), M.dark, L * 0.16, 0, 0.035); }
     for (const x of [0.06, L * 0.27, L * 0.52]) add(g, new CylinderGeometry(0.055, 0.055, H - 0.1, 8), M.plainWhite, x, H / 2, 0.09); box(g, M.lime, L * 0.48, 0.2, 0.22, L * 0.76, 3.05, 0.08);
     box(g, M.glass, 1.05, 1.75, 0.03, L * 0.76, 3.55, 0.02); for (let i = 0; i < 5; i++) iron.push([L * 0.76 - 0.525 + i * 0.2625, 4.425, 0.05, 0.035, 1.75, 0.03]); for (let i = 0; i < 5; i++) iron.push([L * 0.76, 3.55 + i * 0.4375, 0.05, 1.08, 0.035, 0.03]); many(g, new BoxGeometry(1, 1, 1), M.iron, iron);
@@ -657,7 +699,7 @@ function chalet(to) {
   bushes(to, row(70, i => { const a = i * 2.4, q = 1.75 * Math.sqrt(i / 70), w = 0.4 + rnd() * 0.1, h = 0.36 + rnd() * 0.1; return [bx + Math.cos(a) * q, 0.52, bz + Math.sin(a) * q, w, h, 0.4, a]; }).filter((q, i) => i % 2));
   palms(to, [[1036, 990, 4.5], [1060, 998, 4.5]].map(([a, b, h]) => [...at(a, b), h])); fanPalms(to, [[...at(1045, 1066, 2), 4.9, 0], [...at(1036.5, 1097, 2), 6.1, 0.07]]);
   const [tx, tz] = at(1160, 1036), t = new Group(); t.position.set(tx, 0, tz); t.rotation.y = -0.2; to.add(t); const steel = mat('#777a7c'); for (const a of [-1.5, 1.5]) for (const b of [-1.5, 1.5]) box(t, steel, 0.14, 9, 0.14, a, 0, b);
-  for (const y of [2.8, 5.8, 8.8]) for (const k of [-1.5, 1.5]) { box(t, steel, 3, 0.1, 0.08, 0, y, k); box(t, steel, 0.08, 0.1, 3, k, y, 0); } box(t, steel, 4.6, 0.12, 4.6, 0, 9, 0); box(t, M.greyRoof, 2.7, 1.9, 2.7, 0, 9.12, 0);
+  for (const y of [2.8, 5.8, 8.8]) for (const k of [-1.5, 1.5]) { box(t, steel, 3, 0.1, 0.08, 0, y, k); box(t, steel, 0.08, 0.1, 3, k, y, 0); } box(t, steel, 4.6, 0.12, 4.6, 0, 9, 0); box(t, mat('#ffffff', { map: painted(256, 256, (c, w, h) => { c.fillStyle = '#b9ae9c'; c.fillRect(0, 0, w, h); for (let i = 0; i < 32; i++) { c.fillStyle = i % 2 ? 'rgba(60,45,35,.3)' : 'rgba(255,250,240,.2)'; c.fillRect(i * 8, 0, 4, h); } for (let i = 0; i < 40; i++) { c.fillStyle = 'rgba(122,62,34,.4)'; c.fillRect(dice(i) * w, dice(i + 0.5) * h * 0.7, 6 + dice(i + 0.2) * 40, 12 + dice(i + 0.8) * 90); } }) }), 2.7, 1.9, 2.7, 0, 9.12, 0);
 }
 // The villa's yard, from a guided walk on film and the satellite picture: the hall gate, the weathered yellow wall, the garage house, the red tank tower, the Gwandu house, and what was parked there
 function yard(to) {
@@ -678,22 +720,28 @@ function yard(to) {
     const st = []; for (let i = 0; i < 16; i++) st.push([L + 0.8, (i + 1) * 0.1, -1 - i * 0.3, 1.3, (i + 1) * 0.2, 0.32]); many(g, new BoxGeometry(1, 1, 1), M.concrete, st); box(g, M.concrete, 1.5, 0.2, 3, L + 0.8, 3, -7.2); const rl = []; for (let i = 0; i < 16; i += 2) rl.push([L + 1.42, (i + 1) * 0.2 + 0.45, -1 - i * 0.3, 0.04, 0.9, 0.04]); for (let i = 0; i < 6; i++) rl.push([L + 1.5, 3.65, -5.9 - i * 0.5, 0.04, 0.9, 0.04]); many(g, new BoxGeometry(1, 1, 1), M.green, rl); const hand = box(g, M.green, 0.06, 0.06, 5.7, L + 1.42, 2.65, -3.2); hand.rotation.x = 0.588; box(g, M.green, 0.06, 0.06, 2.8, L + 1.5, 4.08, -7.2); }
   // The tank tower of red steel between the two houses
   { const [x, z] = at(987, 1128), t = new Group(), red = mat('#8d3f35'), q = []; t.position.set(x, 0, z); t.rotation.y = -0.7; to.add(t); for (const a of [-1.1, 1.1]) for (const b of [-1.1, 1.1]) q.push([a, 4, b, 0.12, 8, 0.12]); for (const y of [2, 4, 6, 8]) for (const k of [-1.1, 1.1]) q.push([0, y, k, 2.2, 0.08, 0.08], [k, y, 0, 0.08, 0.08, 2.2]); many(t, new BoxGeometry(1, 1, 1), red, q); add(t, new CylinderGeometry(1.15, 1.15, 2.1, 22), M.dark, 0, 9.1, 0); dome(t, M.dark, 1.15, 0, 10.15, 0, 0.3); }
-  // The Gwandu house: balconies behind round arches with iron rails, a tall middle bay, and gables along the eaves. The film shows its southern half and the middle;
-  // the roof in the satellite picture is the same on both sides of a notch, so the other half is its mirror image.
-  { const walls = mat('#dcc795', { map: grain('#ffffff', '120,95,55', 40, 0.1) }), white = mat('#e9e3d4'), red = mat('#c4584a', { roughness: 0.7 }), DEEP = 1.7, F = 3.15, [g, L] = house([985, 1112], [921, 1055], 9.8, 6.2, '#cf7a66', walls, DEEP), mid = L / 2, arch = 3.7, off = 3.75;
+  // The Gwandu house: balconies behind round arches with iron rails, a tall middle bay, and gables along the eaves. SirVick TV's film of 2023 shows the whole front.
+  { const walls = mat('#dcc795', { map: grain('#ffffff', '120,95,55', 40, 0.1) }), white = mat('#e9e3d4'), red = mat('#c4584a', { roughness: 0.7 }), DEEP = 1.7, F = 3.15, [g, L] = house([985, 1112], [921, 1055], 9.8, 6.2, '#cf7a66', walls, DEEP), mid = L / 2, arch = 3.7, off = 3.75, p0 = mid + off - 1.95, p1 = mid + off + 1.6;
+    const porch = new Path(); porch.moveTo(p0, 0.02); porch.lineTo(p1, 0.02); porch.lineTo(p1, 2.2); porch.quadraticCurveTo(p1, 2.72, p1 - 0.55, 2.72); porch.lineTo(p0 + 0.35, 2.72); porch.quadraticCurveTo(p0, 2.72, p0, 2.4); porch.closePath();
     const round = (x, r, spring) => { const q = new Path(); q.moveTo(x - r, F + 0.16); q.lineTo(x + r, F + 0.16); q.lineTo(x + r, spring); q.absarc(x, spring, r, 0, Math.PI, false); q.closePath(); return q; };
-    wall(g, L, 0, F, 0.3, [], -0.3, walls, walls); wall(g, L, F, 6.2, 0.3, [round(mid - off, arch / 2, 4.05), round(mid, 0.95, 4.75), round(mid + off, arch / 2, 4.05)], -0.3, walls, walls); box(g, walls, L, 0.2, DEEP, mid, F - 0.05, -DEEP / 2); for (const x of [0.15, L - 0.15]) box(g, walls, 0.3, 6.2, DEEP, x, 0, -DEEP / 2);
+    wall(g, L, 0, F, 0.3, [porch], -0.3, walls, walls); wall(g, L, F, 6.2, 0.3, [round(mid - off, arch / 2, 4.05), round(mid, 0.95, 4.75), round(mid + off, arch / 2, 4.05)], -0.3, walls, walls); box(g, walls, L, 0.2, DEEP, mid, F - 0.05, -DEEP / 2); for (const x of [0.15, L - 0.15]) box(g, walls, 0.3, 6.2, DEEP, x, 0, -DEEP / 2);
     box(g, white, L + 0.05, 0.14, 0.1, mid, F - 0.02, 0.03); for (const x of [mid - 1.6, mid + 1.6]) box(g, white, 0.3, 6.2, 0.2, x, 0, 0.08);
-    const rails = []; for (const [x, w] of [[mid - off, arch], [mid, 1.9], [mid + off, arch]]) { for (const y of [F + 0.28, F + 0.95]) rails.push([x, y, -0.12, w, 0.045, 0.045]); for (let k = 0; k <= w / 0.16; k++) rails.push([x - w / 2 + k * 0.16, F + 0.6, -0.12, 0.022, 0.7, 0.022]); } many(g, new BoxGeometry(1, 1, 1), M.iron, rails);
+    const silver = mat('#c9cccd', { roughness: 0.45 }), panelled = mat('#ffffff', { map: painted(128, 256, (c, w, h) => { c.fillStyle = '#e2d8bf'; c.fillRect(0, 0, w, h); c.strokeStyle = '#6b5236'; c.lineWidth = 5; for (const x of [12, 70]) for (const [y, k] of [[14, 130], [160, 82]]) c.strokeRect(x, y, 46, k); }, 1) });
+    const rails = []; for (const [x, w] of [[mid - off, arch], [mid, 1.9], [mid + off, arch]]) { for (const y of [F + 0.28, F + 0.95]) rails.push([x, y, -0.12, w, 0.045, 0.045]); for (let k = 0; k <= w / 0.16; k++) rails.push([x - w / 2 + k * 0.16, F + 0.6, -0.12, 0.022, 0.7, 0.022]); } many(g, new BoxGeometry(1, 1, 1), silver, rails);
     box(g, white, L - 0.6, 0.08, DEEP - 0.3, mid, 5.98, -DEEP / 2 - 0.1); for (const [x, r, y] of [[mid - off, arch / 2, 4.05], [mid, 0.95, 4.75], [mid + off, arch / 2, 4.05]]) { add(g, new TorusGeometry(r + 0.05, 0.07, 6, 28, Math.PI), white, x, y, 0.02); for (const k of [-1, 1]) box(g, white, 0.14, y - F - 0.1, 0.1, x + k * (r + 0.05), F + 0.1, 0.02); }
-    { const b = new Group(), shade = mat('#b39c6c'); b.position.z = -DEEP; g.add(b); for (const k of [-1, 0, 1]) box(b, shade, k ? arch + 0.6 : 2.6, 2.8, 0.02, mid + k * off, F + 0.15, 0.01); for (const k of [-1, 1]) { box(b, M.wood, 0.95, 2.1, 0.07, mid + k * off - k * 0.75, F + 0.15, 0.03); win(b, mid + k * off + k * 0.75, F + 0.95, 1, 1.2); } box(b, M.wood, 0.95, 2.1, 0.07, mid, F + 0.15, 0.03); }
-    for (const k of [-1, 1]) { for (const d of [7.3, 10.6]) { win(g, mid + k * d, 4.15, 1.25, 1.3); win(g, mid + k * d, 0.95, 1.25, 1.2); } win(g, mid + k * off, 0.95, 1.5, 1.2); }
-    box(g, white, 1.9, 2.6, 0.08, mid, 0, 0.03); box(g, M.wood, 1.4, 2.35, 0.08, mid, 0, 0.06); box(g, M.slab, 3, 0.16, 1.2, mid, 0, 0.6);
+    { const b = new Group(), shade = mat('#c9b58a'); b.position.z = -DEEP; g.add(b); for (const k of [-1, 0, 1]) box(b, shade, k ? arch + 0.6 : 2.6, 2.8, 0.02, mid + k * off, F + 0.15, 0.01); for (const k of [-1, 1]) { box(b, panelled, 1, 2.1, 0.07, mid + k * off + k * 0.85, F + 0.15, 0.03); win(b, mid + k * off - k * 0.7, F + 0.95, 1.5, 1.2); box(b, M.slot, 0.16, 0.3, 0.14, mid + k * off + k * 0.18, F + 1.45, 0.1); } box(b, M.wood, 0.95, 2.1, 0.07, mid, F + 0.15, 0.03); }
+    for (const k of [-1, 1]) { for (const d of [7.3, 10.6]) { win(g, mid + k * d, 4.15, 1.25, 1.3); win(g, mid + k * d, 0.95, 1.25, 1.2); } } win(g, mid - off, 0.95, 1.5, 1.2);
+    // Below: a pale door under the middle bay, then a porch with rounded corners, a window and a door inside and a low rail
+    box(g, white, 1.1, 2.3, 0.05, mid + 0.65, 0.05, 0.02); box(g, panelled, 0.92, 2.15, 0.06, mid + 0.65, 0.1, 0.04); for (const x of [p0 - 0.06, p1 + 0.06]) box(g, walls, 0.12, F - 0.1, DEEP, x, 0, -DEEP / 2 - 0.02);
+    { const b = new Group(); b.position.z = -DEEP; g.add(b); win(b, p0 + 0.95, 0.95, 1.5, 1.2); box(b, panelled, 1, 2.1, 0.07, p1 - 0.8, 0.05, 0.03); const q = []; for (let x = p0 + 0.05; x < p1 - 1.4; x += 0.18) q.push([x, 0.42, -0.15, 0.03, 0.7, 0.03]); for (const y of [0.1, 0.78]) q.push([(p0 + p1 - 1.35) / 2, y, -0.15, p1 - p0 - 1.35, 0.04, 0.04]); many(g, new BoxGeometry(1, 1, 1), silver, q); }
     const gable = (x, w, h, y = 6.1) => { const tri = e => { const q = new Shape(); q.moveTo(-w / 2 - e, -e * 0.4); q.lineTo(w / 2 + e, -e * 0.4); q.lineTo(0, h + e); q.closePath(); return q; }; add(g, extrude(tri(0.22), 4.4), red, x, y + 0.12, -3.55); add(g, extrude(tri(0), 0.12), walls, x, y, 0.82); const t = Math.atan2(h, w / 2), l = Math.hypot(h, w / 2) + 0.3; for (const k of [-1, 1]) { const o = box(g, white, l, 0.16, 0.16, 0, 0, 0); o.position.set(x + k * w / 4, y + h / 2 + 0.1, 0.92); o.rotation.z = -k * t; } };
-    for (const k of [-1, 1]) { gable(mid + k * off, 4.6, 1.75); gable(mid + k * 8.9, 3.4, 1.15); } gable(mid, 2.9, 0.9);
-    flat(g, 4.4, 0.46, label('ABDULLAHI GWANDU', '800 112px "Instrument Sans",sans-serif', '#4b3a2c'), mid - 8.9, 2.72, 0.03);
+    for (const k of [-1, 1]) { gable(mid + k * off, 4.6, 1.75); gable(mid + k * 8.9, 3.4, 1.15); }
+    // Between them a parapet with two horns, and an endless knot in white metal
+    { const s = new Shape([[-1.5, 5.6], [1.5, 5.6], [1.62, 7.75], [1.25, 7.75], [1.0, 6.75], [-1.0, 6.75], [-1.25, 7.75], [-1.62, 7.75]].map(q => new Vector2(...q))); add(g, extrude(s, 0.35), walls, mid, 0, 0.05);
+      const k = new Group(); k.position.set(mid, 7.15, 0.46); k.rotation.z = Math.PI / 4; g.add(k); for (const t of [-0.42, -0.14, 0.14, 0.42]) { box(k, M.plainWhite, 1.05, 0.075, 0.05, 0, t - 0.0375, 0); box(k, M.plainWhite, 0.075, 1.05, 0.05, t, -0.525, 0.012); } for (const a of [0, 1, 2, 3]) for (const t of [-0.28, 0.28]) { const o = add(k, new TorusGeometry(0.14, 0.036, 6, 14, Math.PI), M.plainWhite, 0, 0, 0); o.rotation.z = a * Math.PI / 2; const c = Math.cos(o.rotation.z), n = Math.sin(o.rotation.z); o.position.set(c * t - n * 0.52, n * t + c * 0.52, 0); } }
+    for (const x of [mid - 7.8, mid + 7.4]) flat(g, 3.3, 0.36, label('ABDULLAHI GWANDU VILLA', '800 104px "Instrument Sans",sans-serif', '#3f3a26', 1200, 128), x, F + 0.36, 0.03);
     // Black and white kerb with a low hedge in front of it
-    const n = Math.round(L / 0.6); for (const c of [0, 1]) many(g, new BoxGeometry(0.6, 0.2, 0.16), c ? M.plainWhite : M.dark, row(n, i => [(i + 0.5) * 0.6, 0.1, 1.75]).filter((q, i) => i % 2 === c && Math.abs(q[0] - mid) > 1.6)); bushes(g, row(26, i => [0.6 + i * (L - 1.2) / 25, 0.3, 1.2, 0.36, 0.3, 0.34, i]).filter(q => Math.abs(q[0] - mid) > 2)); }
+    const n = Math.round(L / 0.6); for (const c of [0, 1]) many(g, new BoxGeometry(0.6, 0.2, 0.16), c ? M.plainWhite : M.dark, row(n, i => [(i + 0.5) * 0.6, 0.1, 1.75]).filter((q, i) => i % 2 === c && (q[0] < mid - 0.3 || q[0] > p1))); bushes(g, row(44, i => [0.6 + i * (L - 1.2) / 43, 0.62, 1.05, 0.5, 0.62, 0.48, i]).filter(q => q[0] < mid - 0.6 || q[0] > p1 + 0.3)); }
   // Hedges and kerb along the south side, palms and shrubs by the hall gate, and a steel mast behind the trees
   { const line = [[824, 984], [850, 1012], [880, 1036], [908, 1062]].map(q => at(...q)); line.slice(1).forEach((b, i) => { const a = line[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]), ry = Math.atan2(a[1] - b[1], b[0] - a[0]); box(to, M.hedge, L, 1.2, 1.1, (a[0] + b[0]) / 2, 0, (a[1] + b[1]) / 2, ry); for (let k = 0, n = Math.round(L / 0.6); k < n; k++) { const t = (k + 0.5) / n; box(to, k % 2 ? M.plainWhite : M.dark, L / n, 0.2, 0.18, a[0] + (b[0] - a[0]) * t - Math.sin(ry) * 0.9, 0, a[1] + (b[1] - a[1]) * t - Math.cos(ry) * 0.9, ry); } }); }
   bushes(to, [[1050, 1001, 1], [1056, 1004, 0.8], [1074, 1009, 0.9], [1080, 1010, 0.7], [1104, 1012, 0.8], [1116, 1014, 0.7], [1030, 1006, 1.1]].map(([a, b, q], i) => { const [x, z] = at(a, b); return [x, q * 0.7, z, q, q, q, i]; }));
@@ -769,13 +817,16 @@ const wallC = (to, w, h, d, holes, z, m, e = M.cream) => { const s = new Shape()
 function minaret(to, x, z) {
   const g = new Group(), oct = (m, r0, r1, h, y) => add(g, new CylinderGeometry(r1, r0, h, 8).rotateY(Math.PI / 8), m, 0, y + h / 2, 0);
   const shaft = made.shaft ??= mat('#ffffff', { map: painted(128, 256, (c, w, h) => { c.fillStyle = '#e0cba8'; c.fillRect(0, 0, w, h); c.strokeStyle = 'rgba(120,98,72,.4)'; c.lineWidth = 1.5; for (let j = 0; j < 8; j++) { c.strokeRect(-4, j * 32, w + 8, 32); c.beginPath(); c.moveTo(j % 2 ? 40 : 88, j * 32); c.lineTo(j % 2 ? 40 : 88, j * 32 + 32); c.stroke(); } }, [8, 3]) });
-  { const p = new Shape(); p.moveTo(-2.3, 0); p.lineTo(2.3, 0); p.lineTo(2.3, 4.9); p.lineTo(-2.3, 4.9); p.closePath(); add(g, extrude(p, 4.6), ashlar(), 0, 0, -2.3); } box(g, M.brick, 4.8, 0.7, 4.8, 0, 4.85, 0); box(g, M.cream, 4.2, 0.9, 4.2, 0, 5.5, 0);
+  { const p = new Shape(), a = x > 0 ? -2.2 : -2; p.moveTo(a, 0); p.lineTo(a + 4.2, 0); p.lineTo(a + 4.2, 4.9); p.lineTo(a, 4.9); p.closePath(); add(g, extrude(p, 4.2), ashlar(), 0, 0, z > 0 ? -2.2 : -2); }
+  // It stands on the roof's corner: a cream plinth, a fat brick roll, two thin steps, then the leaning foot with its tapered panels
+  oct(M.cream, 2.46, 2.46, 0.5, 5.48); oct(M.brick, 2.46, 2.56, 0.1, 5.95); oct(M.brick, 2.56, 2.56, 0.15, 6.05); oct(M.brick, 2.56, 2.47, 0.1, 6.2); oct(M.cream, 2.46, 2.45, 0.08, 6.3); oct(M.cream, 2.41, 2.4, 0.08, 6.37);
+  const plate = (to, m, foot, head, h, d) => { const p = new Shape(); p.moveTo(-foot, 0); p.lineTo(foot, 0); p.lineTo(head, h); p.lineTo(-head, h); p.closePath(); return add(to, extrude(p, d), m, 0, 0, 0); };
   oct(M.cream, 2.35, 1.85, 2, 6.4); oct(shaft, 1.85, 1.72, 1.6, 8.4);
-  for (let i = 0; i < 8; i++) { const f = new Group(); f.rotation.y = i * Math.PI / 4; g.add(f); for (const [m, w, h, out] of [[M.brick, 0.92, 1.45, 0], [M.trim, 0.46, 1.02, 0.03]]) { const p = box(f, m, w, h, 0.08, 0, 0, 2.1 * 0.924 + out); p.position.y = 7.4; p.rotation.x = -0.245; } } oct(M.brick, 1.85, 1.85, 0.2, 10);
+  for (let i = 0; i < 8; i++) { const f = new Group(); f.rotation.y = i * Math.PI / 4; g.add(f); for (const [m, a, b, h, y, out] of [[M.brick, 0.4, 0.29, 1.4, 6.72, 0], [M.trim, 0.17, 0.09, 0.95, 6.93, 0.03]]) { const p = plate(f, m, a, b, h, 0.08); p.position.set(0, y, (2.35 - (y - 6.4) * 0.25) * 0.924 - 0.04 + out); p.rotation.x = -0.227; } } oct(M.brick, 1.85, 1.85, 0.2, 10);
   const rail = made.rail ??= mat('#ffffff', { side: DoubleSide, alphaTest: 0.5, map: painted(256, 192, (c, w, h) => { c.strokeStyle = '#dcc6a0'; c.lineWidth = 13; c.strokeRect(6, 6, w - 12, h - 12); c.lineWidth = 8; for (const x of [46, 128, 210]) for (const y of [52, 140]) { for (const a of [0, Math.PI / 4]) { c.save(); c.translate(x, y); c.rotate(a); c.strokeRect(-25, -25, 50, 50); c.restore(); } } for (const x of [87, 169]) { c.beginPath(); c.arc(x, 96, 22, 0, 7); c.stroke(); } }, [8, 1]) });
   const gallery = (y, r) => { // the flare, its framed panels, the balcony and its pierced rail
     oct(M.brick, r + 0.07, r + 0.07, 0.16, y); oct(M.cream, r, r * 1.38, 1.7, y + 0.16); oct(M.brick, r * 1.42, r * 1.62, 0.3, y + 1.86); oct(M.cream, r * 1.5, r * 1.7, 0.22, y + 2.16); oct(M.brick, r * 1.74, r * 1.74, 0.5, y + 2.38); { const o = add(g, new CylinderGeometry(r * 1.63, r * 1.63, 0.9, 8, 1, true).rotateY(Math.PI / 8), rail, 0, y + 3.37, 0); o.castShadow = false; } box(g, M.dark, 0.42, 1.15, 0.2, 0, y + 2.9, r * 0.86);
-    for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, f = new Group(); f.rotation.y = a; g.add(f); const p = box(f, M.brick, 0.62, 1.05, 0.08, 0, y + 0.48, r * 1.18 * 0.94); p.rotation.x = 0.27; const q = box(f, M.cream, 0.3, 0.72, 0.08, 0, y + 0.64, r * 1.18 * 0.94 + 0.03); q.rotation.x = 0.27; const b = a + Math.PI / 8; box(g, M.brick, 0.2, 1.05, 0.2, Math.sin(b) * r * 1.66, y + 2.88, Math.cos(b) * r * 1.66); }
+    for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, f = new Group(); f.rotation.y = a; g.add(f); for (const [m, a, b, h, up, out] of [[M.brick, 0.25, 0.35, 1.05, 0.46, 0], [M.cream, 0.1, 0.17, 0.72, 0.62, 0.03]]) { const lean = Math.atan2(r * 0.38 * 0.924, 1.7), p = plate(f, m, a, b, h, 0.08); p.position.set(0, y + up, (r + r * 0.38 * (up - 0.16) / 1.7) * 0.924 - 0.04 + out); p.rotation.x = lean; } const b = a + Math.PI / 8; box(g, M.brick, 0.2, 1.05, 0.2, Math.sin(b) * r * 1.66, y + 2.88, Math.cos(b) * r * 1.66); }
   };
   oct(shaft, 1.62, 1.5, 10.6, 10.1); gallery(20.7, 1.5); oct(shaft, 1.38, 1.26, 11.9, 24.1); gallery(35.95, 1.26); oct(M.cream, 0.98, 0.95, 2.3, 39.35); oct(M.brick, 1.2, 1.2, 0.22, 41.6);
   add(g, new ConeGeometry(1.08, 5.8, 8).rotateY(Math.PI / 8), M.gold, 0, 44.7, 0); add(g, new CylinderGeometry(0.03, 0.03, 0.9), M.gold, 0, 47.8, 0);
@@ -784,19 +835,19 @@ function minaret(to, x, z) {
 }
 /* A flat slab with its four corners cut off, and the stepped brick cornice built from three of them */
 const slab = (to, m, half, cut, y, h) => { const p = new Shape(), c = half - cut; [[-c, -half], [c, -half], [half, -c], [half, c], [c, half], [-c, half], [-half, c], [-half, -c]].forEach((q, i) => (i ? p.lineTo(...q) : p.moveTo(...q))); p.closePath(); return add(to, extrude(p, h).rotateX(-Math.PI / 2), m, 0, y, 0); };
-const cornice = (to, half, cut, y0, y1) => { const h = y1 - y0; slab(to, M.brick, half - 0.3, cut, y0, h * 0.3); slab(to, M.brick, half - 0.12, cut, y0 + h * 0.3, h * 0.45); slab(to, M.brick, half, cut, y0 + h * 0.75, h * 0.22); slab(to, M.cream, half - 0.1, cut, y1 - 0.02, 0.02); };
+const cornice = (to, half, cut, y0, y1, m = M.brick) => { const h = y1 - y0; slab(to, m, half - 0.3, cut, y0, h * 0.3); slab(to, m, half - 0.12, cut, y0 + h * 0.3, h * 0.45); slab(to, m, half, cut, y0 + h * 0.75, h * 0.22); slab(to, M.cream, half - 0.1, cut, y1 - 0.02, 0.02); };
 // Cut stone with joints of a true size, on the mosque and the houses in its court
-const ashlar = () => made.ashlar ??= skin(new MeshStandardMaterial({ roughness: 0.85, map: painted(256, 256, (x, w) => { for (let j = 0; j < 4; j++) for (let i = -1; i < 3; i++) { x.fillStyle = ['#dfcfb2', '#d9c8aa', '#e2d3b8', '#dccbaf'][(i + 4 + j * 3) % 4]; x.fillRect(i * 128 + (j % 2) * 64, j * 64, 128, 64); } x.strokeStyle = 'rgba(120,98,72,.55)'; x.lineWidth = 2; for (let j = 0; j < 4; j++) { x.strokeRect(-9, j * 64, w + 18, 64); for (let i = 0; i < 3; i++) { x.beginPath(); x.moveTo(i * 128 + (j % 2) * 64, j * 64); x.lineTo(i * 128 + (j % 2) * 64, j * 64 + 64); x.stroke(); } } }, [0.56, 0.56]) }), 'stone');
+const ashlar = () => made.ashlar ??= skin(new MeshStandardMaterial({ roughness: 0.85, map: painted(256, 256, (x, w) => { for (let j = 0; j < 4; j++) for (let i = -1; i < 3; i++) { x.fillStyle = ['#dfd3b3', '#d9ccab', '#e2d7b9', '#dccfb0'][(i + 4 + j * 3) % 4]; x.fillRect(i * 128 + (j % 2) * 64, j * 64, 128, 64); } x.strokeStyle = 'rgba(120,98,72,.55)'; x.lineWidth = 2; for (let j = 0; j < 4; j++) { x.strokeRect(-9, j * 64, w + 18, 64); for (let i = 0; i < 3; i++) { x.beginPath(); x.moveTo(i * 128 + (j % 2) * 64, j * 64); x.lineTo(i * 128 + (j % 2) * 64, j * 64 + 64); x.stroke(); } } }, [0.56, 0.56]) }), 'stone');
 /* Ilorin Central Mosque. Heights and widths were solved from four photographs of the west side together, with the plan from the satellite picture, then checked on a photograph of the south side: half the points fell within 11 cm. */
 function mosque(art) {
   const g = new Group();
   // Raised straps in cream: small square rings joined by kinked bars, which leave large and small eight-pointed stars in turn. A ring every 23 cm, sixteen across a side panel
   const lattice = new MeshStandardMaterial({ roughness: 0.85, map: painted(512, 512, (c, w) => {
-    const p = w / 2; c.fillStyle = '#a14d2b'; c.fillRect(0, 0, w, w); c.lineJoin = 'miter';
+    const p = w / 2; c.fillStyle = '#a9653a'; c.fillRect(0, 0, w, w); c.lineJoin = 'miter';
     const net = (dx, dy, ink, wide) => { c.strokeStyle = ink; c.lineWidth = wide * p; for (let i = -1; i < 3; i++) for (let j = -1; j < 3; j++) {
       const x = i * p + dx, y = j * p + dy, k = (i + j) % 2 ? -1 : 1, q = 0.195 * p; c.strokeRect(x - q, y - q, q * 2, q * 2);
       for (const turn of [0, 1]) { c.beginPath(); for (const [a, b] of [[0.2, 0.2], [0.36, 0.2], [0.5, -0.01], [0.64, 0.2], [0.8, 0.2]]) turn ? c.lineTo(x + b * k * p, y + a * p) : c.lineTo(x + a * p, y + b * k * p); c.stroke(); } } };
-    net(3, 7, '#5f2814', 0.15); net(0, 0, '#ecd9ae', 0.15); net(0, 0, '#c9b184', 0.018);
+    net(3, 7, '#6b3a1c', 0.15); net(0, 0, '#f0e0b4', 0.15); net(0, 0, '#cfba8a', 0.018);
   }, 2.2) });
   // Bands that could not be read in any photograph stay plain: no invented letters on a mosque
   const surround = mat('#b98068', { roughness: 0.8 }), pane = mat('#b9b4a8', { roughness: 0.5 });
@@ -809,17 +860,17 @@ function mosque(art) {
   const sago = new BufferGeometry(); { const p = []; for (let i = 0; i < 34; i++) { const a = i * 2.4, c = Math.cos(a), n = Math.sin(a), up = 1.15 - i / 34 * 1.05, q = (r, y, w) => [c * r - n * w, y, n * r + c * w], at = t => [1.05 * t, up * t - 0.75 * t * t * (0.5 + up * 0.5)]; for (let k = 0; k < 16; k++) { const t = (k + 1.5) / 17.5, [r0, y0] = at(t), [r1, y1] = at(Math.min(1, t + 0.045)), w = 0.17 * Math.sin(Math.PI * (t * 0.85 + 0.1)); for (const e of [-1, 1]) p.push(...q(r0, y0, 0), ...q(r1, y1, 0), ...q(r0 + 0.09, y0 + 0.03, e * w)); } } sago.setAttribute('position', new Float32BufferAttribute(p, 3)); sago.computeVertexNormals(); }
   const takbir = art('takbir.webp');
   const unread = mat('#ffffff', { map: grain('#b56136', '90,40,20', 0, 0.1) });
-  const verse = { south: art('south.webp'), west: art('west.webp'), westRight: art('west-right.webp'), southRight: art('south-right.webp'), southLeft: art('south-left.webp'), northRight: art('north-right.webp'), north: art('north.webp'), northLeft: art('north-left.webp'), east: art('east.webp'), eastFlank: art('east-flank.webp'), eastRight: art('east-right.webp') };
+  const verse = { south: art('south.webp'), west: art('west.webp'), westRight: art('west-right.webp'), southRight: art('south-right.webp'), southLeft: art('south-left.webp'), northRight: art('north-right.webp'), north: art('north.webp'), northLeft: art('north-left.webp'), east: art('east.webp'), eastFlank: art('east-flank.webp'), eastFlankLeft: art('east-flank-left.webp'), eastRight: art('east-right.webp'), eastLeft: art('east-left.webp') };
   const stone = ashlar();
   const plinth = new MeshStandardMaterial({ roughness: 0.7, map: painted(128, 64, (x, w, h) => { for (let i = 0; i < 8; i++) for (let j = 0; j < 4; j++) { x.fillStyle = ['#b9a68d', '#a38d74', '#cdbda4', '#93806b'][(i * 3 + j * 5 + (i * j) % 3) % 4]; x.fillRect(i * 16, j * 16, 15, 15); } }, [6, 1]) });
   const tiles = new MeshStandardMaterial({ color: '#ffffff', metalness: 0.32, roughness: 0.34, emissive: '#5a3600', emissiveIntensity: 0.25, map: painted(1024, 256, (x, w, h) => { x.fillStyle = '#e0a838'; x.fillRect(0, 0, w, h); for (let i = 0; i < 64; i++) for (let j = 0; j < 14; j++) { x.fillStyle = `rgba(${rnd() > 0.5 ? '255,225,140' : '120,70,0'},${rnd() * 0.14})`; x.fillRect(i * 16, j * 18.3, 16, 18.3); } x.strokeStyle = 'rgba(110,66,8,.2)'; x.lineWidth = 1; for (let i = 0; i < 64; i++) { x.beginPath(); x.moveTo(i * 16, 0); x.lineTo(i * 16, h); x.stroke(); } for (let j = 0; j < 14; j++) { x.beginPath(); x.moveTo(0, j * 18.3); x.lineTo(w, j * 18.3); x.stroke(); } }) });
   box(g, M.path, 58, 0.3, 58, 0, 0, 0);
   // A plain wall whose stone joints keep their true size
-  const block = (to, w, h, d, x, y, z) => { const p = new Shape(); p.moveTo(-w / 2, 0); p.lineTo(w / 2, 0); p.lineTo(w / 2, h); p.lineTo(-w / 2, h); p.closePath(); return add(to, extrude(p, d), stone, x, y, z - d / 2); };
+  const block = (to, w, h, d, x, y, z) => { const p = new Shape(); p.moveTo(-w / 2, 0); p.lineTo(w / 2, 0); p.lineTo(w / 2, h); p.lineTo(-w / 2, h); p.closePath(); const o = add(to, extrude(p, d), stone, x, y, z - d / 2), u = o.geometry.attributes.uv, n = o.geometry.attributes.normal; for (let i = 0; i < u.count; i++) if (Math.abs(n.getX(i)) > 0.9) u.setXY(i, u.getY(i), u.getX(i)); return o; }; // courses run level on the short faces too
   const A = 23.9, L1 = 5.55, B = 19.9, L2 = 7.48, C = 16.4, L3 = 9.47, D = 8.7, L4 = 16.13;
   // Three stepped roofs, the top one with its corners cut
-  const core = 20.9; box(g, stone, core * 2, L1 - 1, core * 2, 0, 0.2, 0); box(g, M.trim, A * 2 - 0.9, 0.25, A * 2 - 0.9, 0, 4.72, 0); cornice(g, A, 0.01, 4.85, L1);
-  box(g, M.cream, B * 2 - 0.7, L2 - L1, B * 2 - 0.7, 0, L1 - 0.3, 0); cornice(g, B, 0.01, 6.86, L2);
+  const core = 20.9; box(g, stone, core * 2, L1 - 1, core * 2, 0, 0.2, 0); { const low = new Group(); low.scale.x = (A + 0.35) / A; low.position.x = 0.35; g.add(low); box(low, M.trim, A * 2 - 0.9, 0.25, A * 2 - 0.9, 0, 4.72, 0); cornice(low, A, 0.01, 4.85, L1); } // the lowest roof reaches 0.7 m further on the Mecca side
+  box(g, M.cream, B * 2 - 0.7, L2 - L1, B * 2 - 0.7, 0, L1 - 0.3, 0); cornice(g, B, 0.01, 6.86, L2, M.trim);
   slab(g, stone, C - 0.35, 2.6, L2 - 0.3, L3 - L2); cornice(g, C, 2.7, 8.84, L3);
   // The tower under the dome: square at the foot, eight-sided under its cornice, so each corner is cut to a long triangle
   { const h = D - 0.45, c = h - 1.9, y0 = L3, y1 = 15.35, P = [], U = [], tri = (...v) => v.forEach(([x, y, z]) => { P.push(x, y, z); U.push(x + z, y); });
@@ -830,7 +881,7 @@ function mosque(art) {
     const f = new Group(); f.rotation.y = k * Math.PI / 2; g.add(f);
     // Side arcades: four striped arches each side of the porch, three ribbed domes on each of the two lower roofs
     // The arcades are open walks behind a low wall, with windows and a carved door at the back and a lantern under the ceiling
-    const face = A - 0.45; if (k !== 1) for (const s of [-1, 1]) {
+    const face = A + (k === 1 ? 0.13 : -0.45); if (k !== 1) for (const s of [-1, 1]) {
       const sp = new Shape(); sp.moveTo(-5.75, 0); sp.lineTo(5.75, 0); sp.lineTo(5.75, 4.5); sp.lineTo(-5.75, 4.5); sp.closePath(); sp.holes = row(4, i => roundDoor((i - 1.5) * 1.99, 0.8, 3.12, 0.6)); add(f, extrude(sp, 0.4), stone, s * 13.7, 0.35, face - 0.28);
       box(f, M.pink, 11.4, 0.3, face - core, s * 13.7, 0.2, (face + core) / 2); block(f, 0.4, 4.4, 3, s * 8.1, 0.3, 22.3); box(f, gloom, 11.3, 4.25, 0.04, s * 13.7, 0.5, core + 0.02); box(f, gloom, 0.04, 4.25, 2.1, s * 8.33, 0.5, 22); box(f, gloom, 11.3, 0.04, 2.2, s * 13.7, 4.68, 22.05);
       for (let i = 0; i < 4; i++) {
@@ -842,7 +893,7 @@ function mosque(art) {
     }
     for (const s of [-1, 1]) for (let i = 0; i < 3; i++) { melon(f, M.copper, 1.55, s * (9.65 + i * 3.7), L1 - 0.15, 21.9, 14, 0.83); melon(f, M.copper, 1.58, s * (8 + i * 3.58), L2 - 0.15, 16.5, 14, 0.81); }
     // The porch: star lattice in frames, five arches with a tall one in the middle, plain stone on its short sides
-    const z = 26.46, W = 16.32, T = 9.58, arches = [[-4.82, 0.77, 3.55], [-2.63, 0.77, 3.55], [0, 1.21, 5.05], [2.63, 0.77, 3.55], [4.82, 0.77, 3.55]];
+    const z = k === 1 ? 27.5 : 26.46, W = 16.32, T = 9.58, arches = [[-4.82, 0.77, 3.55], [-2.63, 0.77, 3.55], [0, 1.21, 5.05], [2.63, 0.77, 3.55], [4.82, 0.77, 3.55]];
     if (k !== 1) wallC(f, W, 9.1, 0.5, arches.map(a => roundDoor(...a)), z - 0.5, stone, M.cream);
     const lace = (x0, x1, y0, y1, holes = []) => { const p = new Shape(); p.moveTo(x0, y0); p.lineTo(x1, y0); p.lineTo(x1, y1); p.lineTo(x0, y1); p.closePath(); p.holes = holes; const o = add(f, new ShapeGeometry(p), lattice, 0, 0, z + 0.03); o.castShadow = false; };
     const bar = (x, y, w, h) => box(f, M.trim, w, h, 0.1, x, y, z + 0.02);
@@ -858,18 +909,19 @@ function mosque(art) {
     const band = (m, w, x, zz, ry) => { const o = new Group(); o.position.set(x, 0, zz); o.rotation.y = ry; f.add(o); box(o, M.trim, w, 1.36, 0.08, 0, 7.54, 0); flat(o, w - 0.26, 1.1, m, 0, 8.22, 0.05); const r = add(o, new CylinderGeometry(0.12, 0.12, w + 0.2, 8).rotateZ(Math.PI / 2), M.brick, 0, 7.14, 0.03); r.castShadow = false; };
     const side = ['south', 'east', 'north', 'west'][k]; if (k !== 1) band(verse[side] || unread, 16.14, 0, z + 0.03, 0);
     else {
-      // The wall towards Mecca: no doors. Its middle stands forward with a great medallion, and small square windows take the place of the arcades
-      const e = z + 1.3, panel = (w, h, d, x, y, zz) => { block(f, w, h, d, x, y, zz); };
-      panel(W, 9.1, 0.5, 0, 0, z - 0.25); panel(8.5, 9.1, 1.6, 0, 0, z + 0.47);
+      // The wall towards Mecca: no doors. Two photographs with a known lens put it a metre further out than the porches. Its middle stands forward with a great medallion, and small square windows take the place of the arcades
+      const e = z + 0.9, panel = (w, h, d, x, y, zz) => { block(f, w, h, d, x, y, zz); };
+      panel(W, 9.1, 0.5, 0, 0, z - 0.25); panel(8.5, 9.1, 1.2, 0, 0, z + 0.27);
       const lace2 = (x0, x1, zz, y0 = 0.75, y1 = 6.82) => { const p = new Shape(); p.moveTo(x0, y0); p.lineTo(x1, y0); p.lineTo(x1, y1); p.lineTo(x0, y1); p.closePath(); const o = add(f, new ShapeGeometry(p), lattice, 0, 0, zz + 0.03); o.castShadow = false; for (const x of [x0, x1]) box(f, M.trim, 0.12, y1 - y0 + 0.18, 0.1, x, y0 - 0.08, zz + 0.02); for (const y of [y0 - 0.12, y1 - 0.02]) box(f, M.trim, x1 - x0 + 0.12, 0.12, 0.1, (x0 + x1) / 2, y, zz + 0.02); };
-      for (const s of [-1, 1]) { const [p, q] = s < 0 ? [-8.04, -4.37] : [4.37, 8.04]; lace2(p, q, z); band(s > 0 ? verse.eastFlank : unread, 3.8, s * 6.2, z + 0.03, 0); lace2(...(s < 0 ? [-4.09, -2.82] : [2.82, 4.09]), e - 0.03, 1.76); }
+      for (const s of [-1, 1]) { const [p, q] = s < 0 ? [-8.04, -4.37] : [4.37, 8.04]; lace2(p, q, z); band(s > 0 ? verse.eastFlank : verse.eastFlankLeft, 3.8, s * 6.2, z + 0.03, 0); lace2(...(s < 0 ? [-4.09, -2.82] : [2.82, 4.09]), e - 0.03, 1.76); }
       lace2(-4.09, 4.09, e - 0.03, 0.4, 1.44); // the strip of stars that runs below the medallion
-      band(verse.east, 8.4, 0, e, 0); // The short sides of the middle bay carry stars in both panels, three rings across, and no writing
-      for (const s of [-1, 1]) { const p = new Shape(); p.moveTo(-0.34, 0.75); p.lineTo(0.34, 0.75); p.lineTo(0.34, 6.82); p.lineTo(-0.34, 6.82); p.closePath(); const x = s * 4.26, c = z + 0.65, o = add(f, new ShapeGeometry(p), lattice, x + s * 0.02, 0, c, s * Math.PI / 2); o.castShadow = false;
-        for (const q of [-0.4, 0.4]) box(f, M.trim, 0.05, 6.3, 0.1, x, 0.64, c + q); for (const y of [0.63, 6.8]) box(f, M.trim, 0.05, 0.12, 0.8, x, y, c); box(f, M.trim, 0.06, 1.36, 0.94, x, 7.54, c); const t = new Shape(); t.moveTo(-0.34, 7.67); t.lineTo(0.34, 7.67); t.lineTo(0.34, 8.77); t.lineTo(-0.34, 8.77); t.closePath(); add(f, new ShapeGeometry(t), lattice, x + s * 0.04, 0, c, s * Math.PI / 2).castShadow = false; box(f, M.brick, 0.14, 0.2, 1.26, x, 7.04, c); }
+      band(verse.east, 8.4, 0, e, 0); // The short sides of the middle bay carry stars in both panels, and no writing
+      for (const s of [-1, 1]) { const p = new Shape(); p.moveTo(-0.23, 0.75); p.lineTo(0.23, 0.75); p.lineTo(0.23, 6.82); p.lineTo(-0.23, 6.82); p.closePath(); const x = s * 4.26, c = z + 0.43, o = add(f, new ShapeGeometry(p), lattice, x + s * 0.02, 0, c, s * Math.PI / 2); o.castShadow = false;
+        for (const q of [-0.28, 0.28]) box(f, M.trim, 0.05, 6.3, 0.1, x, 0.64, c + q); for (const y of [0.63, 6.8]) box(f, M.trim, 0.05, 0.12, 0.62, x, y, c); box(f, M.trim, 0.06, 1.36, 0.68, x, 7.54, c); const t = new Shape(); t.moveTo(-0.23, 7.67); t.lineTo(0.23, 7.67); t.lineTo(0.23, 8.77); t.lineTo(-0.23, 8.77); t.closePath(); add(f, new ShapeGeometry(t), lattice, x + s * 0.04, 0, c, s * Math.PI / 2).castShadow = false; box(f, M.brick, 0.14, 0.2, 0.88, x, 7.04, c); }
       flat(f, 4.9, 5.07, takbir, 0, 4.24, e + 0.03); for (const x of [-2.51, 2.51]) box(f, M.trim, 0.14, 5.22, 0.1, x, 1.64, e); for (const y of [1.62, 6.8]) box(f, M.trim, 5.16, 0.12, 0.1, 0, y, e);
       for (const [o, y, h] of [[0.06, 9.03, 0.2], [0.22, 9.21, 0.26], [0.35, 9.45, 0.19]]) box(f, M.brick, 8.5 + o * 2, h, 1.8, 0, y, e - 0.9 + o);
       for (const s of [-1, 1]) {
+        block(f, 4.42, 4.7, 4.6, s * 21.4, 0.2, face - 2.18);
         block(f, 11.4, 4.45, 2.6, s * 13.7, 0.35, face - 1.18);
         // Tall narrow windows of four leaded panes in pink stone surrounds, and an iron door: on the north side it is the Chief Imam's office
         for (const [x, w] of [[9.35, 1.05], [10.85, 0.62], [12.8, 0.62], [14.4, 0.62], [16.4, 0.62], [18.05, 0.62]]) { const door = w > 1, h = 2.95, y0 = door ? 0.45 : 0.6; box(f, surround, w + 0.42, h + 0.05, 0.07, s * x, y0, face + 0.13); box(f, surround, w + 0.75, 0.36, 0.1, s * x, y0 + h, face + 0.14); box(f, door ? M.dark : M.slot, w, h, 0.06, s * x, y0, face + 0.15);
@@ -879,11 +931,11 @@ function mosque(art) {
       }
     }
     for (const s of [-1, 1]) { const p = new Shape(); p.moveTo(-4.35, 0); p.lineTo(4.35, 0); p.lineTo(4.35, 9.1); p.lineTo(-4.35, 9.1); p.closePath(); const o = add(f, extrude(p, 0.4), stone, s * (W / 2 - 0.4), 0, z - 4.35, s * Math.PI / 2); band(verse[side + (s > 0 ? 'Right' : 'Left')] || unread, 8.5, s * (W / 2 + 0.03), z - 4.35, s * Math.PI / 2); }
-    // A tall narrow window in the short wall beside the Chief Imam's door
-    if (k === 1) { box(f, surround, 0.08, 3, 1.04, W / 2 + 0.02, 0.6, z - 1.5); box(f, surround, 0.12, 0.34, 1.35, W / 2 + 0.03, 3.6, z - 1.5); box(f, M.slot, 0.06, 2.95, 0.62, W / 2 + 0.06, 0.6, z - 1.5); for (let i = 0; i < 5; i++) box(f, pane, 0.06, 0.05, 0.62, W / 2 + 0.08, 0.6 + i * 0.725, z - 1.5); }
+    // A tall narrow window in each short wall: north beside the Chief Imam's door, south under the verse
+    if (k === 1) for (const [s, c] of [[1, z - 1.5], [-1, z - 2.1]]) { box(f, surround, 0.08, 3, 1.04, s * (W / 2 + 0.02), 0.6, c); box(f, surround, 0.12, 0.34, 1.35, s * (W / 2 + 0.03), 3.6, c); box(f, M.slot, 0.06, 2.95, 0.62, s * (W / 2 + 0.06), 0.6, c); for (let i = 0; i < 5; i++) box(f, pane, 0.06, 0.05, 0.62, s * (W / 2 + 0.08), 0.6 + i * 0.725, c); }
     box(f, M.cream, W - 0.4, 0.3, 8.7, 0, T - 0.4, z - 4.4); box(f, stone, W - 0.6, 3.6, 0.3, 0, 5.6, z - 8.55);
     for (const [o, y, h] of [[0.06, 9.03, 0.18], [0.22, 9.21, 0.24], [0.35, 9.45, 0.13]]) { box(f, M.brick, W + o * 2, h, 0.6, 0, y, z - 0.3 + o); for (const s of [-1, 1]) box(f, M.brick, 0.6, h, 8.7, s * (W / 2 - 0.3 + o), y, z - 4.35); }
-    const gd = add(f, new SphereGeometry(2.81, 36, 20, 0, Math.PI * 2, 0, Math.PI * 0.55), tiles, 0, T + 0.42, z - 3.6); gd.scale.y = 1.185; collar(f, 2.81, 0, T + 0.42, z - 3.6, 1.185); finial(f, 0, 13.2, z - 3.6, 0.77);
+    const dz = z - (k === 1 ? 4.2 : 3.6), gd = add(f, new SphereGeometry(2.81, 36, 20, 0, Math.PI * 2, 0, Math.PI * 0.55), tiles, 0, T + 0.42, dz); gd.scale.y = 1.185; collar(f, 2.81, 0, T + 0.42, dz, 1.185); finial(f, 0, 13.2, dz, 0.77);
     if (k !== 1) for (let i = 0; i < 3; i++) box(f, tread, 12, 0.14, 2.1 - i * 0.42, 0, 0.12 + i * 0.14, z + 1 - i * 0.21);
     if (k === 3) for (const s of [-1, 1]) {
       // West court: tiled planters beside the steps, and fenced beds with a pair of lanterns in front of the arcades
@@ -904,7 +956,7 @@ function mosque(art) {
       many(f, new CylinderGeometry(0.15, 0.2, 0.6, 9), M.trunk, at4.map(([x, zz]) => [x, 0.6, zz])); many(f, sago, mat('#4d7a38', { side: DoubleSide }), at4.map(([x, zz], i) => [x, 0.9, zz, 1.3, 1.45, 1.3, i * 1.3]));
     }
     // Great grey half-dome, with its ring of little pierced windows
-    const ring = add(f, new CylinderGeometry(7.25, 7.25, 0.75, 48), M.cream, 0, L3 + 0.3, 8.7); ring.castShadow = false; add(f, new CylinderGeometry(7.5, 7.35, 0.4, 48), M.brick, 0, L3 + 0.85, 8.7); for (let i = 0; i < 13; i++) { const a = (i - 6) * 0.235, w = box(f, M.brick, 0.5, 0.5, 0.1, Math.sin(a) * 7.25, L3 + 0.08, 8.7 + Math.cos(a) * 7.25); w.rotation.y = a; }
+    const ring = add(f, new CylinderGeometry(7.25, 7.25, 0.75, 48), M.cream, 0, L3 + 0.3, 8.7); ring.castShadow = false; add(f, new CylinderGeometry(7.5, 7.35, 0.4, 48), M.trim, 0, L3 + 0.85, 8.7); for (let i = 0; i < 13; i++) { const a = (i - 6) * 0.235, w = box(f, M.brick, 0.5, 0.5, 0.1, Math.sin(a) * 7.25, L3 + 0.08, 8.7 + Math.cos(a) * 7.25); w.rotation.y = a; }
     dome(f, M.lead, 7.4, 0, L3 + 1.05, 8.9, 0.67);
     dome(f, M.lead, 2.8, 10.85, L3, 10.85, 1.04);
   }
@@ -921,7 +973,7 @@ function grounds(g) {
   const red = [], pale = [], rail = [], post = [], small = [], soil = mat('#4a3628'), white = mat('#ddd8cc', { roughness: 0.6 });
   const kerb = (ax, az, bx, bz, y = 0.08) => { const l = Math.hypot(bx - ax, bz - az), n = Math.round(l / 0.75), ry = Math.atan2(az - bz, bx - ax); for (let i = 0; i < n; i++) (i % 2 ? pale : red).push([ax + (bx - ax) * (i + 0.5) / n, y, az + (bz - az) * (i + 0.5) / n, l / n * 0.99, 1, 1, ry]); };
   const R = 28.3; for (const s of [-1, 1]) for (const t of [-1, 1]) { kerb(s * 9, t * R, s * R, t * R, 0.34); kerb(s * R, t * 9, s * R, t * R, 0.34); }
-  for (const [x0, x1, z0, z1] of [[10.3, 24.7, 30.1, 33.6], [-26.8, -11.5, 31.2, 34.4], [8.5, 27, -33.6, -31], [-27, -11.5, -33.8, -31], [31.7, 34.8, -28, -11], [31.7, 34.8, -8, 0.5]]) {
+  for (const [x0, x1, z0, z1] of [[10.3, 24.7, 30.1, 33], [-24, -9, 29.9, 32.7], [8.5, 27, -33.6, -31], [-25.6, -9.4, -31.9, -29.4], [31.7, 34.8, -28, -11], [31.7, 34.8, -8, 0.5], [-31.5, -29, -24.4, -10], [-31.3, -28.8, 12.7, 28.4], [-31.7, -28.4, -48.8, -34.4], [-58, -34.7, -31.6, -28.8], [-58.4, -35.2, 31.9, 34.6], [-31.7, -28.1, -31.6, -28]]) {
     const w = x1 - x0, d = z1 - z0, long = w > d, n = Math.round(Math.max(w, d) / 1.15); box(g, soil, w, 0.12, d, (x0 + x1) / 2, 0.02, (z0 + z1) / 2);
     const edge = [[x0, z0, x1, z0], [x1, z0, x1, z1], [x1, z1, x0, z1], [x0, z1, x0, z0]]; for (const [a, b, c, e] of edge) { kerb(a, b, c, e); const l = Math.hypot(c - a, e - b), ry = Math.atan2(b - e, c - a), m = Math.round(l / 0.32); for (const y of [0.45, 0.95]) rail.push([(a + c) / 2, y - 0.1, (b + e) / 2, l, 1, 1, ry]); for (let i = 0; i < m; i++) post.push([a + (c - a) * i / m, 0.5, b + (e - b) * i / m]); }
     for (let i = 0; i < n; i++) { const t = (i + 0.5) / n, o = (i % 2 - 0.5) * 0.7; small.push([long ? x0 + w * t : (x0 + x1) / 2 + o, 0.4, long ? (z0 + z1) / 2 + o : z0 + d * t, 0.62 + (i * 7 % 4) * 0.08]); }
@@ -934,65 +986,124 @@ function grounds(g) {
   for (const [x, z] of [[17.15, -4.9], [4.8, 17.15], [-4.3, 17.15], [3.6, -17.15], [-4.7, -17.15], [-17.15, -4.6]]) { box(g, white, 1.25, 2.1, 1.25, x, 7.45, z); for (const a of [-0.31, 0.31]) for (const b of [-0.31, 0.31]) add(g, new CylinderGeometry(0.24, 0.24, 0.03, 16), M.dark, x + a, 9.57, z + b); }
 }
 
-function mosqueGate(to, [x, z], ry, arabic, english, number) {
-  const g = new Group(); g.position.set(x, 0.6, z); g.rotation.y = ry; to.add(g);
+function mosqueGate(to, art, [x, z], ry, arabic, english, number) { // local +z faces the road
+  const g = new Group(); const wide = number !== 2, steps = [0, 0, 0, 0, 4, 7, 8][number], rise = steps > 4 ? 0.11 : 0.15, floor = steps > 4 ? steps * rise : 0.6; // Gates 5 and 6 stand over a lower stretch of road
+  g.position.set(x, floor, z); g.rotation.y = ry; to.add(g);
   const M2 = made.gate ??= (() => {
-    const eight = (c, x, y, r) => { for (const a of [0, Math.PI / 4]) { c.save(); c.translate(x, y); c.rotate(a); c.strokeRect(-r, -r, r * 2, r * 2); c.restore(); } };
     return {
-      stone: skin(new MeshStandardMaterial({ roughness: 0.75, map: painted(512, 512, (c, w, h) => { c.fillStyle = '#b9a184'; c.fillRect(0, 0, w, h); for (let j = 0; j < 8; j++) for (let i = -1; i < 4; i++) { c.fillStyle = ['#e2cfb0', '#dcc7a6', '#e6d5b8', '#d8c3a3'][Math.floor(rnd() * 4)]; c.fillRect(i * 170.7 + (j % 2) * 85 + 1.5, j * 64 + 1.5, 168, 61); } for (let i = 0; i < 90; i++) { c.fillStyle = 'rgba(150,110,70,.07)'; c.fillRect(rnd() * w, rnd() * h, 30 + rnd() * 90, 2); } }, 0.36) }), 'stone'),
-      iron: new MeshStandardMaterial({ transparent: true, side: DoubleSide, roughness: 0.5, alphaTest: 0.4, map: painted(512, 768, (c, w, h) => {
-        // Twelve-pointed stars in four framed panels, and a fan in the head of the arch
-        c.strokeStyle = '#23211f'; c.lineWidth = 11; c.strokeRect(6, 6, w - 12, h - 12); c.beginPath(); c.moveTo(0, 300); c.lineTo(w, 300); c.moveTo(0, 530); c.lineTo(w, 530); c.moveTo(w / 2, 300); c.lineTo(w / 2, h); c.lineWidth = 20; c.stroke();
-        c.lineWidth = 8; for (const [x, y] of [[128, 415], [384, 415], [128, 650], [384, 650]]) { eight(c, x, y, 42); eight(c, x, y, 78); for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; c.beginPath(); c.moveTo(x + Math.cos(a) * 56, y + Math.sin(a) * 56); c.lineTo(x + Math.cos(a) * 118, y + Math.sin(a) * 112); c.stroke(); } }
-        for (const r of [130, 175, 220]) { c.beginPath(); c.arc(w / 2, 300, r, Math.PI, 0); c.stroke(); } eight(c, w / 2, 150, 46); eight(c, w / 2, 150, 84);
-      }) }),
-      star: (() => { const q = new Shape(); for (let k = 0; k < 16; k++) { const a = k * Math.PI / 8, r = k % 2 ? 0.13 : 0.2; (k ? q.lineTo.bind(q) : q.moveTo.bind(q))(Math.cos(a) * r, Math.sin(a) * r); } q.closePath(); const p = new Path(); p.absarc(0, 0, 0.035, 0, 7, true); q.holes = [p]; return extrude(q, 0.05); })(),
-      black: mat('#2b2624', { roughness: 0.4 }), rib: mat('#b98a1f', { metalness: 0.3, roughness: 0.4 }), marble: mat('#e9d5bb', { roughness: 0.4 }), red: mat('#8c4330', { roughness: 0.4 }), cap: mat('#b8582c', { roughness: 0.7 }), coping: mat('#5a322b'),
+      stone: skin(new MeshStandardMaterial({ roughness: 0.75, map: painted(512, 512, (c, w, h) => { c.fillStyle = '#b9a184'; c.fillRect(0, 0, w, h); for (let j = 0; j < 8; j++) for (let i = -1; i < 4; i++) { c.fillStyle = ['#e2d5b3', '#dccdaa', '#e6dabb', '#d8c9a7'][Math.floor(rnd() * 4)]; c.fillRect(i * 170.7 + (j % 2) * 85 + 1.5, j * 64 + 1.5, 168, 61); } for (let i = 0; i < 90; i++) { c.fillStyle = 'rgba(150,110,70,.07)'; c.fillRect(rnd() * w, rnd() * h, 30 + rnd() * 90, 2); } }, 0.36) }), 'stone'),
+      // Doors as photographed: eight long petals whose edges cross into a star, in framed panels over a solid kick plate, a fan in the great arch
+      ...Object.fromEntries([['', '#36424a'], ['Grey', '#74777a']].flatMap(([q, ink]) => [['iron' + q, 512, 1168, [-1, 1], [0.271, 0.464, 0.688, 0.908], ink], ['ironSide' + q, 384, 1050, [0], [0.32, 0.636, 0.92], ink]]).map(([name, W, H, cols, bars, ink]) => [name, new MeshStandardMaterial({ transparent: true, side: DoubleSide, roughness: 0.5, alphaTest: 0.4, map: painted(W, H, (c, w, h) => {
+        const rose = (x, y, a, b) => { c.lineWidth = 9; for (let k = 0; k < 8; k++) { const t = k * Math.PI / 4, n = Math.cos(t), m = Math.sin(t), to = (l, o, e) => c[l](x + (n * o - m * e) * a, y + (m * o + n * e) * b); c.beginPath(); to('moveTo', 0.2, 0.2); to('lineTo', 0.8, 0.2); to('lineTo', 0.96, 0); to('lineTo', 0.8, -0.2); to('lineTo', 0.2, -0.2); if (k % 2) { to('moveTo', 0.96, 0); to('lineTo', 1.4, 0); } c.stroke(); } };
+        c.strokeStyle = c.fillStyle = ink; c.lineWidth = 34; c.strokeRect(6, 6, w - 12, h - 12); const y = bars.map(v => v * h); c.lineWidth = 20; for (const v of y) { c.beginPath(); c.moveTo(0, v); c.lineTo(w, v); c.stroke(); } c.fillRect(0, y.at(-1), w, h);
+        if (cols.length > 1) { c.fillRect(w / 2 - 14, y[0], 28, h); for (const q of [150, 195, 240]) { c.lineWidth = 9; c.beginPath(); c.ellipse(w / 2, y[0], q, q * 1.24, 0, Math.PI, 0); c.stroke(); } for (let k = 1; k < 8; k++) { const t = Math.PI * k / 8; c.beginPath(); c.moveTo(w / 2 + Math.cos(t) * 150, y[0] - Math.sin(t) * 186); c.lineTo(w / 2 + Math.cos(t) * 250, y[0] - Math.sin(t) * 310); c.stroke(); } c.clearRect(w / 2 - 98, y[0] - 212, 196, 200); rose(w / 2, y[0] - 112, 100, 100); }
+        const from = cols.length > 1 ? y : [0.05 * h, ...y]; for (let n = 1; n < from.length; n++) for (const k of cols) rose(w / 2 + k * w / 4, (from[n - 1] + from[n]) / 2, cols.length > 1 ? 108 : 160, (from[n] - from[n - 1]) / 2 - 12);
+      }) })])),
+      // An eight-pointed star ringed by eight small diamonds
+      star: (() => { const out = [], q = new Shape(); for (let k = 0; k < 16; k++) { const a = k * Math.PI / 8, r = k % 2 ? 0.1 : 0.135; q[k ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r); } q.closePath(); const p = new Path(); p.absarc(0, 0, 0.03, 0, 7, true); q.holes = [p]; out.push(q); for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4, d = new Shape(); [[0.115, 0], [0.16, 0.042], [0.205, 0], [0.16, -0.042]].forEach(([u, v], n) => d[n ? 'lineTo' : 'moveTo'](Math.cos(a) * u - Math.sin(a) * v, Math.sin(a) * u + Math.cos(a) * v)); d.closePath(); out.push(d); } return extrude(out, 0.05); })(),
+      name: art('gate2-name.webp'), knot: Object.assign(art('gate-knot.webp'), { side: DoubleSide }),
+      black: mat('#2b2624', { roughness: 0.4 }), apron: mat('#ffffff', { map: painted(256, 256, (c, w, h) => { c.fillStyle = '#8d4a35'; c.fillRect(0, 0, w, h); for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { c.fillStyle = ['#b0603f', '#a85a3c', '#b66847'][Math.floor(rnd() * 3)]; c.fillRect(i * 32 + 1, j * 32 + 1, 30, 30); } }, 0.6) }), copper: mat('#e0ad74', { metalness: 0.25, roughness: 0.38 }), rib: mat('#bd8149', { metalness: 0.25, roughness: 0.45 }), marble: mat('#e9d5bb', { roughness: 0.4 }), red: mat('#8a4b38', { roughness: 0.4 }), cap: mat('#a0654f', { roughness: 0.7 }), coping: mat('#5a322b'),
     };
   })();
-  // Pointed arch in stepped bands of marble, red against cream like a chequer board
-  const bands = (f, x, z, r, spring, w, n) => [[0, 0.09], [1, 0]].forEach(([b, out]) => {
-    const q = r + b * w / 2;
-    for (let i = 0; i < n; i++) { const a = Math.PI * (i + 0.5) / n, lift = 1 + 0.1 * (1 - Math.abs(Math.cos(a))), o = box(f, (i + b) % 2 ? M2.marble : M2.red, w / 2, Math.PI * (q + w / 4) / n * 1.06, 0.16, x + Math.cos(a) * (q + w / 4), 0, z - 0.06 + (1 - b) * -0.06); o.position.y = spring + Math.sin(a) * (q + w / 4) * lift; o.rotation.z = a; }
-    const k = Math.max(3, Math.round(spring / 0.42)); for (const s of [-1, 1]) for (let i = 0; i < k; i++) box(f, (i + b + k) % 2 ? M2.marble : M2.red, w / 2, spring / k * 1.005, 0.16, x + s * (q + w / 4), i * spring / k, z - 0.06 + (1 - b) * -0.06);
+  // Pointed arch in three stepped orders of marble: a chequer round the head, level courses down the jambs, the lowest one red
+  const POINT = 0.21, bands = (f, x, z, r, spring, w, n) => [0, 1, 2].forEach(b => {
+    const t = w / 3, q = r + b * t, out = z - 0.3 + b * 0.13;
+    for (let i = 0; i < n; i++) { const a = Math.PI * (i + 0.5) / n, lift = 1 + POINT * (1 - Math.abs(Math.cos(a))), o = box(f, (i + b) % 2 ? M2.marble : M2.red, t * 1.12, Math.PI * (q + t / 2) / n * 1.12, 0.26, x + Math.cos(a) * (q + t / 2), 0, out); o.position.y = spring + Math.sin(a) * (q + t / 2) * lift; o.rotation.z = a; }
+    const k = Math.round(spring / 0.29) | 1; for (const s of [-1, 1]) for (let i = 0; i < k; i++) box(f, i % 2 ? M2.marble : M2.red, t * 1.01, spring / k * 1.003, 0.26, x + s * (q + t / 2), i * spring / k, out);
   });
-  const point = (x, r, spring) => { const p = new Path(); p.moveTo(x - r, 0.01); p.lineTo(x + r, 0.01); for (let i = 0; i <= 20; i++) { const a = i / 20 * Math.PI; p.lineTo(x + Math.cos(a) * r, spring + Math.sin(a) * r * (1 + 0.1 * (1 - Math.abs(Math.cos(a))))); } p.closePath(); return p; };
-  const grille = (f, x, r, spring, z) => { const H = spring + r * 1.1, q = new Shape(point(x, r, spring).getPoints()), o = add(f, new ShapeGeometry(q, 1), M2.iron, 0, 0, z), u = o.geometry.attributes.uv, v = o.geometry.attributes.position; for (let i = 0; i < u.count; i++) u.setXY(i, (v.getX(i) - x + r) / (2 * r), v.getY(i) / H); };
-  for (const [q, t] of [[2.5, 0], [-2.5, Math.PI]]) {
+  const point = (x, r, spring) => { const p = new Path(); p.moveTo(x - r, 0.01); p.lineTo(x + r, 0.01); for (let i = 0; i <= 20; i++) { const a = i / 20 * Math.PI; p.lineTo(x + Math.cos(a) * r, spring + Math.sin(a) * r * (1 + POINT * (1 - Math.abs(Math.cos(a))))); } p.closePath(); return p; };
+  const grille = (f, x, r, spring, z, m) => { const H = spring + r * (1 + POINT), q = new Shape(point(x, r, spring).getPoints()), o = add(f, new ShapeGeometry(q, 1), m, 0, 0, z), u = o.geometry.attributes.uv, v = o.geometry.attributes.position; for (let i = 0; i < u.count; i++) u.setXY(i, (v.getX(i) - x + r) / (2 * r), v.getY(i) / H); };
+  // Measured on Gate 2 from three photographs and checked against its roof in the satellite picture; photographs of the other gates show the same design
+  const HW = 2.42, HD = 2.55, TOP = 6.56, SX = 3.84;
+  const [leaf, side] = wide && number !== 3 ? [M2.ironGrey, M2.ironSideGrey] : [M2.iron, M2.ironSide];
+  for (const [q, t] of [[HD, 0], [-HD, Math.PI]]) {
     const f = new Group(); f.position.z = q; f.rotation.y = t; g.add(f);
-    wallC(f, 6.6, 6.3, 0.5, [point(0, 1.45, 2.75)], -0.5, M2.stone); bands(f, 0, 0.1, 1.45, 2.75, 0.84, 17); grille(f, 0, 1.45, 2.75, -0.3);
+    wallC(f, HW * 2, TOP, 0.5, [point(0, 1.75, 3.64)], -0.5, M2.stone); bands(f, 0, 0.05, 1.12, 3.64, 0.63, 17); if (!t) grille(f, 0, 1.13, 3.64, -0.42, leaf); // the arch on the court side stands open
     for (const k of [-1, 1]) {
-      // Side walls step down, then slope away, under a dark coping
-      const line = [[3.3, 5.1], [4.75, 5.1], [4.75, 4.55], [7.6, 3.25]], w = new Shape(); w.moveTo(k * 3.3, 0); w.lineTo(k * 7.6, 0); [...line].reverse().forEach(([a, b]) => w.lineTo(k * a, b)); w.closePath(); w.holes = [point(k * 5.35, 0.78, 1.75)]; add(f, extrude(w, 0.4), M2.stone, 0, 0, -0.6);
-      line.slice(1).forEach(([a, b], i) => { const [c, d] = line[i], l = Math.hypot(a - c, b - d), o = box(f, M2.coping, l + 0.1, 0.09, 0.5, k * (a + c) / 2, 0, -0.4); o.position.y = (b + d) / 2; o.rotation.z = k * Math.atan2(b - d, a - c); });
-      if (number === 1 && t) { // on the court side each wing has a plain door under one striped arch, with a lamp on either hand
-        for (let i = 0; i < 9; i++) { const a = Math.PI * (i + 0.5) / 9, o = box(f, i % 2 ? M2.marble : M2.red, 0.3, 0.33, 0.14, k * 5.35 + Math.cos(a) * 0.93, 0, -0.16); o.position.y = 1.75 + Math.sin(a) * 1.0; o.rotation.z = a; }
-        box(f, M2.stone, 1.6, 2.7, 0.06, k * 5.35, 0, -0.62); box(f, M2.black, 0.95, 2.1, 0.06, k * 5.35, 0.05, -0.56); for (const e of [-1, 1]) box(f, M2.black, 0.2, 0.1, 0.12, k * 5.35 + e * 1.05, 2.95 - e * k * 0.12, -0.14); box(f, M2.red, 1.5, 0.15, 0.5, k * 5.35, 0, -0.05);
-      } else { bands(f, k * 5.35, -0.1, 0.78, 1.75, 0.6, 13); grille(f, k * 5.35, 0.78, 1.75, -0.42); }
-      for (let i = 0; i < 5; i++) add(f, M2.star, M2.black, k * 2.72, 1.5 + i * 0.5, 0);
-      const disc = add(f, new CylinderGeometry(0.34, 0.34, 0.06, 32), M.deep, k * 2.5, 4.25, 0.02); disc.rotation.x = Math.PI / 2;
-      if (number) flat(f, 0.6, 0.6, new MeshStandardMaterial({ transparent: true, depthWrite: false, map: painted(128, 128, c => { c.textAlign = 'center'; c.fillStyle = '#f4efe0'; const [a, b] = k < 0 ? ['GATE', number] : ['باب', '٠١٢٣٤٥٦'[number]]; c.font = '700 30px "Instrument Sans",sans-serif'; c.fillText(a, 64, k < 0 ? 48 : 104); c.fillStyle = '#e3b54e'; c.font = '700 58px "Instrument Sans",sans-serif'; c.fillText(b, 64, k < 0 ? 100 : 64); }) }), k * 2.5, 4.25, 0.06);
-      // Knot finials beside the name
-      for (const a of [0, 1.1, 2.2]) { const o = add(f, new TorusGeometry(0.15, 0.022, 6, 20), M2.black, k * 2.55, 5.85, 0.03); o.scale.x = 0.6; o.rotation.z = a; } box(f, M2.black, 0.5, 0.03, 0.03, k * 2.75, 5.84, 0.03);
+      if (!t) {
+      // Side walls step down, slope away, then turn forward a little and run level to a brick post, all under a dark coping
+      const line = [[HW, 5.85], [3.6, 5.85], [3.6, 5.38], [5.08, 4.49]], w = new Shape(); w.moveTo(k * HW, 0); w.lineTo(k * 5.08, 0); [...line].reverse().forEach(([a, b]) => w.lineTo(k * a, b)); w.holes = [point(k * SX, 1.2, 2.87)]; add(f, extrude(w, 0.4), M2.stone, 0, 0, -0.42);
+      line.slice(1).forEach(([a, b], i) => { const [c, d] = line[i], l = Math.hypot(a - c, b - d), o = box(f, M2.coping, l + 0.1, 0.09, 0.5, k * (a + c) / 2, 0, -0.22); o.position.y = (b + d) / 2; o.rotation.z = k * Math.atan2(b - d, a - c); });
+      box(f, M2.stone, 0.3, 4.4, 0.36, k * 5.12, 0, -0.22); // closes the wedge behind the bend
+      if (wide) {
+        // Fitted to three photographs together: the wing slopes forward to the road, turns back level with the front and ends in a pier. Gate 6's right wing runs straight on to the road; Gate 3 was fitted to two moments of a film of November 2026, to about 5 pixels
+        const plan = number === 6 && k > 0 ? [[5.08, -0.02, 4.49], [5.7, 0.95, 3.5], [6.4, 2.5, 3.5]] : number === 3 ? [[5.08, -0.02, 4.49], [6.76, 1.62, 3.38], [8.98, 2.09, 3.38]] : [[5.08, -0.02, 4.49], [6.13, 1.85, 2.95], [8.54, 2.1, 2.95]];
+        for (let i = 1; i < 3; i++) {
+          const [a, b] = k > 0 ? [plan[i - 1], plan[i]] : [plan[i], plan[i - 1]], dx = Math.abs(b[0] - a[0]), dz = b[1] - a[1], l = Math.hypot(dx, dz), e = new Group(), w = new Shape();
+          e.position.set(k * a[0], 0, a[1]); e.rotation.y = -Math.atan2(dz, dx); f.add(e); w.moveTo(0, -floor); w.lineTo(l, -floor); w.lineTo(l, b[2]); w.lineTo(0, a[2]); w.closePath(); add(e, extrude(w, 0.38), M2.stone, 0, 0, -0.38);
+          const o = box(e, M2.coping, Math.hypot(l, b[2] - a[2]) + 0.08, 0.09, 0.5, l / 2, 0, -0.19); o.position.y = (a[2] + b[2]) / 2 + 0.03; o.rotation.z = Math.atan2(b[2] - a[2], l);
+          if (i === 2) { const n = k > 0 ? l : 0; box(e, M2.red, 0.13, a[2] + floor - 0.02, 0.05, n - k * 0.07, -floor, 0.005); box(e, M2.stone, 0.42, a[2] + floor, 0.46, n + k * 0.2, -floor, -0.19); box(e, M2.coping, 0.5, 0.09, 0.56, n + k * 0.2, a[2] - 0.01, -0.19); }
+        }
+        // The boundary wall runs up behind the pier
+        { const X = plan[2][0] - 0.2, W = 10.4 - X; box(f, M2.stone, W, 1.9 + floor, 0.3, k * (X + W / 2), -floor, -0.1); box(f, M2.cap, W + 0.1, 0.14, 0.46, k * (X + W / 2), 1.9, -0.1); box(f, M2.red, W, 0.12, 0.34, k * (X + W / 2), 0.5, -0.1); }
+        // A black lantern on the wing's inner corner
+        const [u, v, h] = plan[1], y = h + 0.08, X = k * (u + 0.1), Z = v - 0.3; add(f, new CylinderGeometry(0.03, 0.05, 0.18, 8), M2.black, X, y + 0.09, Z); add(f, new CylinderGeometry(0.15, 0.07, 0.36, 6), M2.black, X, y + 0.36, Z); add(f, new ConeGeometry(0.19, 0.2, 6), M2.black, X, y + 0.64, Z);
+      } else { const e = new Group(), turn = 0.42, q = new Shape(), L = 0.78; e.position.set(k * 5.08, 0, -0.02); e.rotation.y = -k * turn; f.add(e); q.moveTo(0, 0); q.lineTo(k * L, 0); q.lineTo(k * L, 4.08); q.lineTo(0, 4.49); q.closePath(); add(e, extrude(q, 0.38), M2.stone, 0, 0, -0.38); const o = box(e, M2.coping, L + 0.06, 0.09, 0.5, k * L / 2, 0, -0.19); o.position.y = 4.29; o.rotation.z = -k * 0.485;
+        const x = 5.08 + Math.cos(turn) * L, z = Math.sin(turn) * L - 0.02, p = new Shape(); p.moveTo(k * x, 0); p.lineTo(k * 9, 0); p.lineTo(k * 9, 4.08); p.lineTo(k * x, 4.08); p.closePath(); add(f, extrude(p, 0.38), M2.stone, 0, 0, z - 0.38); box(f, M2.coping, 9.25 - x, 0.09, 0.5, k * (x + 9.25) / 2, 4.05, z - 0.19); box(f, M2.red, 0.24, 4.06, 0.44, k * 9.1, 0, z - 0.19); }
+      bands(f, k * SX, 0.03, 0.67, 2.87, 0.58, 13); grille(f, k * SX, 0.68, 2.87, -0.36, side);
+      // Behind, a single striped arch lies flat on the wall over three steps; Gate 1 has a lamp on either hand
+      const e = new Group(); e.position.z = -0.42; e.rotation.y = Math.PI; f.add(e); const c = -k * SX;
+      { const o = new Group(); o.position.x = c; e.add(o); wallC(o, 2.62, 4.42, 0.05, [point(0, 0.97, 2.87)], -0.02, M2.stone, M2.stone); }
+      if (number === 1) { for (const h of [-1, 1]) box(e, M2.black, 0.2, 0.1, 0.12, c + h * 1.05, 2.95 + h * k * 0.12, 0.06); }
+      const [R, Y] = [0.86, 2.87];
+      for (let i = 0; i < 11; i++) { const a = Math.PI * (i + 0.5) / 11, o = box(e, i % 2 ? M2.marble : M2.red, 0.3, Math.PI * (R + 0.15) / 11 * 1.1, 0.06, c + Math.cos(a) * (R + 0.15), 0, 0.05); o.position.y = Y + Math.sin(a) * (R + 0.15) * (1 + POINT * (1 - Math.abs(Math.cos(a)))); o.rotation.z = a; }
+      for (const h of [-1, 1]) for (let i = 0; i < 7; i++) box(e, i % 2 ? M2.marble : M2.red, 0.3, Y / 7, 0.06, c + h * (R + 0.15), i * Y / 7, 0.05);
+      for (let i = 0; i < 3; i++) box(e, M2.cap, 2.3 + i * 0.35, i < 2 ? 0.17 : 0.6, 0.6 + i * 0.32, -k * (HW + (2.3 + i * 0.35) / 2 + 0.12), i < 2 ? -0.17 * (i + 1) : -0.94, 0.3 + i * 0.16);
+      }
+      for (const [y, q] of [[4.3, 0.9], [3.78, 1.12], [3.15, 1.4], [2.52, 1.12], [1.98, 0.9]]) if (t || k > 0 || y > 2 || number !== 2) add(f, M2.star, M2.black, k * 2.07, y, 0).scale.set(q, q, 1); // the lowest on the left has gone from Gate 2
+      const disc = add(f, new CylinderGeometry(0.28, 0.28, 0.06, 32), M.deep, k * 2.07, 5.26, 0.02); disc.rotation.x = Math.PI / 2;
+      if (number) flat(f, 0.52, 0.52, new MeshStandardMaterial({ transparent: true, depthWrite: false, map: painted(128, 128, c => { c.textAlign = 'center'; c.fillStyle = '#e3b54e'; const [a, b] = k < 0 ? ['GATE', number] : ['باب', '٠١٢٣٤٥٦'[number]]; c.font = '700 30px "Instrument Sans",sans-serif'; c.fillText(a, 64, k < 0 ? 48 : 104); c.font = '700 58px "Instrument Sans",sans-serif'; c.fillText(b, 64, k < 0 ? 100 : 64); }) }), k * 2.07, 5.26, 0.06);
+      if (number === 3 && !t) { const X = k > 0 ? 3.35 : -3.6; box(f, M2.marble, 2.06, 0.52, 0.03, X, 4.3, 0); flat(f, 1.6, 0.25, label('مدخل النساء', '700 118px "Geeza Pro","Noto Kufi Arabic",sans-serif', '#5e2a22', 1024, 160), X, 4.67, 0.035); flat(f, 1.75, 0.2, label('WOMEN ENTRANCE', 'italic 800 100px "Alegreya",Georgia,serif', '#5e2a22', 1024, 117), X, 4.43, 0.035); }
+      flat(f, k * -0.59, 0.59, M2.knot, k * 2, 6.23, 0.012);
     }
-    flat(f, 4.1, 0.56, label(arabic, '700 118px "Geeza Pro","Noto Kufi Arabic",sans-serif', '#1d1a18', 1024, 170), 0, 5.95, 0.02); flat(f, 3.5, 0.34, label(english, '700 96px "Instrument Sans",sans-serif', '#1d1a18', 1024, 110), 0, 5.52, 0.02);
+    // Gate 2's name is the real lettering, cut from a CC0 photograph
+    if (number === 2) flat(f, 3.16, 0.72, M2.name, -0.1, 6.2, 0.012); else {
+    flat(f, 3.3, 0.5, label(arabic, '700 118px "Geeza Pro","Noto Kufi Arabic",sans-serif', '#1d1a18', 1024, 170), 0, 6.34, 0.02); flat(f, 2.9, 0.26, label(english, '700 96px "Instrument Sans",sans-serif', '#1d1a18', 1024, 110), 0, 6.02, 0.02); }
   }
-  for (const k of [-1, 1]) box(g, M2.stone, 0.5, 6.3, 4.2, k * 3.05, 0, 0);
-  for (let i = 0; i < 4; i++) box(g, M2.cap, 17 + i * 0.7, 0.15, 6.4 + i * 0.7, 0, -0.15 * i - 0.14, 0);
+  for (const k of [-1, 1]) { const o = new Group(); o.position.x = k * HW; o.rotation.y = k * Math.PI / 2; g.add(o); wallC(o, HD * 2 - 0.02, TOP, 0.4, [], -0.41, M2.stone, M2.stone); wallC(o, HD * 2 - 0.9, TOP, 0.02, [], -0.43, M2.stone, M2.stone); }
+  box(g, M2.cap, HW * 2 + 0.5, 0.17, HD + 1, 0, -0.17, -HD / 2 - 0.2); box(g, M2.cap, HW * 2 + 0.9, 0.5, HD + 1.4, 0, -0.67, -HD / 2 - 0.2); box(g, M2.cap, HW * 2, 0.5, HD * 2, 0, -0.51, 0); if (number === 4 || number === 5) box(g, M2.black, 0.3, 0.22, 0.2, 1.5, TOP + 0.55, HD + 0.25); // two steps up from the court
+  if (number < 4) { const [run, W, drop] = number === 1 ? [3, 14.6, 0.56] : number === 3 ? [3.6, 17.4, 0.5] : [2.6, 18.8, 0.42], q = new Shape(); [[0, 0], [run, -drop], [run, -0.7], [0, -0.7]].forEach((v, i) => (i ? q.lineTo(...v) : q.moveTo(...v))); q.closePath(); const o = add(g, extrude(q, W), M2.apron, W / 2, -0.03, HD - 0.4); o.rotation.y = -Math.PI / 2; } // a red tiled apron slopes to the road, with no steps
+  // Between the wings each step has a pale worn nosing
+  else for (let i = 0; i < steps; i++) { const d = 0.75 + i * 0.3, X = 5.2 + Math.min(1, i * 0.16) * (number === 6 ? 0.55 : 0.9), W = number === 6 ? X * 2 + 0.3 : X * 2; box(g, M2.cap, W, rise + 0.01, d + 0.7, number === 6 ? -0.15 : 0, -rise * (i + 1), HD + (d - 0.7) / 2); box(g, M2.marble, W, 0.018, 0.03, number === 6 ? -0.15 : 0, -rise * i - 0.02, HD + d + 0.002); }
   // Terracotta cornice flaring out under the dome
-  for (const [y, t, o] of [[6.3, 0.1, 0.12], [6.4, 0.14, 0.2], [6.54, 0.14, 0.32], [6.68, 0.14, 0.46], [6.82, 0.1, 0.54]]) box(g, M2.cap, 6.6 + o * 2, t, 5 + o * 2, 0, y, 0);
-  const R = 2.4; dome(g, M.gold, R, 0, 6.9, 0, 0.98);
-  for (let i = 0; i < 18; i++) { const o = add(g, new TorusGeometry(R, 0.035, 5, 18, Math.PI / 2), M2.rib, 0, 6.9, 0, i * Math.PI / 9); o.scale.y = 0.98; }
+  for (const [y, t, o] of [[0, 0.09, 0.08], [0.09, 0.12, 0.15], [0.21, 0.13, 0.26], [0.34, 0.12, 0.36], [0.46, 0.09, 0.42]]) box(g, M2.cap, HW * 2 + o * 2, t, HD * 2 + o * 2, 0, TOP + y, 0);
+  const R = 2.1, Y = TOP + 0.5, q = 1.16; dome(g, M2.copper, R, 0, Y, 0, q);
+  for (let i = 0; i < 16; i++) { const o = add(g, new TorusGeometry(R, 0.035, 5, 18, Math.PI / 2), M2.rib, 0, Y, 0, i * Math.PI / 8); o.scale.y = q; }
 }
 
+// East of the north gate the palace wall runs beside the road, white with every stone outlined in black, under a rippled top, with a square turret at its near end. From the same film; its line is from the satellite picture
+function pavedWall(to) {
+  const paved = mat('#ffffff', { map: painted(512, 512, (c, w, h) => {
+    c.fillStyle = '#e9e8e4'; c.fillRect(0, 0, w, h); c.strokeStyle = '#1d1f22'; c.lineWidth = 6; c.lineJoin = 'round';
+    const N = 9, R = 13, at = (i, j) => { const a = ((i % N) + N) % N, b = ((j % R) + R) % R, k = a * 17 + b * 5; return [(i + (j % 2 ? 0.5 : 0) + (dice(k + 0.2) - 0.5) * 0.55) * w / N, (j + (dice(k + 0.7) - 0.5) * 0.6) * h / R]; };
+    for (let j = -1; j <= R; j++) for (let i = -1; i <= N; i++) { const p = at(i, j), q = at(i + 1, j), d = at(i + (dice(i * 3 + j * 11) > 0.5 && j % 2 ? 1 : 0), j + 1); c.beginPath(); c.moveTo(...p); c.lineTo(...q); c.moveTo(...p); c.lineTo(...d); c.stroke(); }
+  }, 0.36) }), rule = mat('#5f9a92'), line = px([[716, 487], [730, 480], [746, 479], [764, 484], [800, 495], [838, 508]]);
+  const ripple = (L, H, seed) => { const q = new Shape(); q.moveTo(0, 0); q.lineTo(L, 0); const n = Math.max(2, Math.round(L / 0.7)); for (let i = n; i > 0; i--) { const a = i / n * L, b = (i - 1) / n * L, y = o => H + dice(o * 7 + seed) * 0.3; if (i === n) q.lineTo(L, y(i)); q.quadraticCurveTo((a + b) / 2, Math.max(y(i), y(i - 1)) + 0.34, b, y(i - 1)); } q.closePath(); return q; };
+  line.slice(1).forEach((b, i) => { const [g, L] = facing(to, b, line[i]); add(g, extrude(ripple(L + 0.1, 2.35, i), 0.3), paved, 0, 0, -0.3); });
+  const [x, z] = px([[727, 482]])[0], g = new Group(), W = 4.6; ground(to, M.forecourt, px([[598, 474], [622, 424], [860, 492], [838, 508], [764, 486], [730, 482], [702, 484]]), 0.026); g.position.set(x, 0, z); g.rotation.y = 0.3; to.add(g);
+  box(g, M.white, W - 0.3, 1.5, W - 0.3, 0, 2.7, 0); box(g, rule, W, 0.14, W, 0, 4.1, 0);
+  for (let i = 0; i < 4; i++) { const f = new Group(); f.rotation.y = i * Math.PI / 2; g.add(f); { const q = new Shape(); q.moveTo(0, 0); q.lineTo(W, 0); q.lineTo(W, 2.7); q.lineTo(0, 2.7); q.closePath(); add(f, extrude(q, 0.3), paved, -W / 2, 0, W / 2 - 0.3); } add(f, extrude(ripple(W, 0.42, i + 20), 0.25), M.white, -W / 2, 4.24 + i * 0.002, W / 2 - 0.25); }
+}
 /* The palace's outer gates: white and green over a stone foot, with a gold dome. Proportions from two photographs of Kofar Sheikh Alimi, width from the satellite picture. */
-function kofar(to, [x, z], ry, title) {
+function kofar(to, [x, z], ry, title, north) { // the north gate's stone, planters and shut gates come from its own photograph
   const g = new Group(); g.position.set(x, 0, z); g.rotation.y = ry; to.add(g);
-  const stone = mat('#ffffff', { map: painted(512, 256, (c, w, h) => { c.fillStyle = '#8d7361'; c.fillRect(0, 0, w, h); for (let j = 0; j < 22; j++) for (let i = -1; i < 12; i++) { c.fillStyle = ['#a9745a', '#b98d72', '#c9ad90', '#96705c', '#d3c0a6', '#a5826a'][Math.floor(rnd() * 6)]; c.fillRect(i * 46 + (j % 3) * 15 + 1, j * 11.7 + 1, 44, 10); } }, [1.6, 1.2]) }), aqua = mat('#9ed9e2'), green = mat('#13a07c'), red = mat('#9a4a38'), tan = mat('#a08a68');
+  // Both gates were repainted by December 2026, when two films show them: strong blue bands, dark lines and discs, dark green arches
+  const aqua = mat(north ? '#1f86bb' : '#2879ab'), green = mat(north ? '#2a6458' : '#176a58'), rule = north ? mat('#24526c') : green, disc = north ? mat('#333d44') : mat('#1f5148'), red = mat('#9a4a38'), tan = mat('#c2a27c'), clad = mat('#ffffff', { map: painted(256, 128, (c, w, h) => { c.fillStyle = '#a58c6c'; c.fillRect(0, 0, w, h); for (let i = 0; i < 16; i++) { c.fillStyle = ['#bfa583', '#b99e7b', '#c5ac8b', '#b69a77'][Math.floor(rnd() * 4)]; c.fillRect(i * 16 + 1, 0, 14.5, h); } for (let i = 0; i < 60; i++) { c.fillStyle = 'rgba(90,62,36,.13)'; c.fillRect(rnd() * w, rnd() * h, 3, 14); } }, [0.6, 1]) });
+  const ledge = mat('#ffffff', { map: painted(512, 256, (c, w, h) => { c.fillStyle = '#7d5f47'; c.fillRect(0, 0, w, h); for (let j = 0; j < 20; j++) for (let i = 0; i < w;) { const l = 18 + rnd() * 70; c.fillStyle = rnd() > 0.86 ? '#dccbb0' : ['#b8926f', '#c6a27d', '#a98261', '#bd9973', '#9f7a5b'][Math.floor(rnd() * 5)]; c.fillRect(i + 1, j * 12.8 + 1, l - 1.5, 11.4); i += l; } }, [0.55, 0.9]) });
   // Corners rise to a sharp point and step down; a stepped block stands in the middle of each side
   const crown = (f, L, y, at, back = 0) => { const s = new Shape(), q = [[0, 0], [0, 1.22], [0.16, 1.1], [0.75, 0.52], [0.75, 0.4], [0.95, 0.4], [0.95, 0.28], [L / 2 - 0.62, 0.28], [L / 2 - 0.62, 0.42], [L / 2 - 0.42, 0.42], [L / 2 - 0.42, 0.62], [L / 2, 0.62]]; q.forEach((v, i) => (i ? s.lineTo(...v) : s.moveTo(...v))); [...q].reverse().forEach(([a, b]) => s.lineTo(L - a, b)); s.closePath(); add(f, extrude(s, 0.28), M.white, at, y, -0.28 - back); };
-  const round = (f, m, x, y, r = 0.33) => { const o = add(f, new CylinderGeometry(r, r, 0.07, 26), green, x, y, 0.04); o.rotation.x = Math.PI / 2; for (const a of [-1, 1]) { const b = add(f, new TorusGeometry(r * 0.2, 0.028, 6, 14), M.plainWhite, x, y, 0.09); b.scale.set(1, 3.1, 1); b.rotation.z = a * Math.PI / 4; } for (let i = 0; i < 2; i++) { const b = box(f, M.plainWhite, 0.03, r * 1.7, 0.02, 0, 0, 0); b.position.set(x, y, 0.09); b.rotation.z = i * Math.PI / 2; } };
-  const foot = (f, w, h, d, x, z) => { const b = new BoxGeometry(w, h, d), p = b.attributes.position; for (let i = 0; i < p.count; i++) if (p.getY(i) < 0) { p.setX(i, p.getX(i) + Math.sign(p.getX(i)) * 0.28); p.setZ(i, p.getZ(i) + Math.sign(p.getZ(i)) * 0.28); } b.computeVertexNormals(); add(f, b, stone, x, h / 2, z); };
+  // Green discs with a white knot: two long loops crossed, and four points between them
+  const knot = made.knot ??= (() => { const out = [], turn = (q, t) => q.map(([u, v]) => [u * Math.cos(t) - v * Math.sin(t), u * Math.sin(t) + v * Math.cos(t)]), draw = (S, q) => { const o = new S(); q.forEach((v, i) => (i ? o.lineTo(...v) : o.moveTo(...v))); o.closePath(); return o; };
+    // Two long loops cross over a hollow four-pointed star. Each part has its own depth, so no two faces share a plane.
+    const loop = r => [...row(13, i => [0.78 + Math.sin(i * Math.PI / 12) * r, Math.cos(i * Math.PI / 12) * r]), ...row(13, i => [-0.78 - Math.sin(i * Math.PI / 12) * r, -Math.cos(i * Math.PI / 12) * r])];
+    const star = (tip, waist) => row(8, i => { const a = i * Math.PI / 4, r = i % 2 ? waist : tip; return [Math.cos(a) * r, Math.sin(a) * r]; });
+    for (const t of [1, 3]) { const o = draw(Shape, turn(loop(0.155), t * Math.PI / 4)); o.holes = [draw(Path, turn(loop(0.09), t * Math.PI / 4))]; out.push(o); }
+    const o = draw(Shape, star(0.76, 0.375)); o.holes = [draw(Path, star(0.57, 0.3))]; out.push(o);
+    return out.map((s, i) => extrude([s], 0.09 - i * 0.008)); })();
+  const round = (f, m, x, y, r = 0.33) => { const o = add(f, new CylinderGeometry(r, r, 0.07, 26), disc, x, y, 0.04); o.rotation.x = Math.PI / 2; for (const k of knot) add(f, k, M.plainWhite, x, y, 0.07).scale.set(r, r, 0.4); };
+  // Black iron gates: a grid of squares, each holding an eight-petalled star whose lines run on into the next
+  const lattice = made.lattice ??= [[2, 4], [1, 4]].map(([a, b]) => new MeshStandardMaterial({ transparent: true, side: DoubleSide, roughness: 0.5, alphaTest: 0.35, map: painted(a * 200, b * 200, (c, w, h) => { c.strokeStyle = '#17191a'; for (let i = 0; i < a; i++) for (let j = 0; j < b; j++) { const X = i * 200 + 100, Y = j * 200 + 100; c.lineWidth = 12; c.strokeRect(i * 200, j * 200, 200, 200); c.lineWidth = 8; for (let k = 0; k < 8; k++) { const t = k * Math.PI / 4, q = (l, u, v) => c[l](X + (u * Math.cos(t) - v * Math.sin(t)) * 94, Y + (u * Math.sin(t) + v * Math.cos(t)) * 94); c.beginPath(); q('moveTo', 0.2, 0.2); q('lineTo', 0.8, 0.2); q('lineTo', 0.98, 0); q('lineTo', 0.8, -0.2); q('lineTo', 0.2, -0.2); if (k % 2) { q('moveTo', 0.98, 0); q('lineTo', 1.45, 0); } c.stroke(); } } c.lineWidth = 26; c.strokeRect(0, 0, w, h); }) }));
+  const foot = (f, w, h, d, x, z) => { const b = new BoxGeometry(w, h, d), p = b.attributes.position; for (let i = 0; i < p.count; i++) if (p.getY(i) < 0) { p.setX(i, p.getX(i) + Math.sign(p.getX(i)) * (north ? 0 : 0.1)); p.setZ(i, p.getZ(i) + Math.sign(p.getZ(i)) * (north ? 0 : 0.1)); } b.computeVertexNormals(); add(f, b, ledge, x, h / 2, z); };
   // Solved from one photograph with its lens known, then tested on another: typically 3 cm out. The wings differ in length and stand a little forward.
   const W = 6, H = 7.25, D = 4.5, VH = 3.5, VD = 5.3, AHEAD = 0.2, MID = D / 2 + AHEAD - VD / 2, long = k => (k < 0 ? 4.33 : 4.7);
   for (const [q, r] of [[D / 2, 0], [-D / 2, Math.PI]]) {
@@ -1000,32 +1111,41 @@ function kofar(to, [x, z], ry, title) {
     const side = (o, dir) => dir > 0 ? [[1.5 + o, 0], [1.22 + o, 2.4], [1 + o, 4.95]] : [[-1 - o, 4.95], [-1.22 - o, 2.4], [-1.5 - o, 0]], ring = (S, o) => { const p = new S(), a = side(o, 1), b = side(o, -1); p.moveTo(...a[0]); p.lineTo(...a[1]); p.lineTo(...a[2]); p.absarc(0, 4.95, 1 + o, 0, Math.PI, false); p.lineTo(...b[1]); p.lineTo(...b[2]); p.closePath(); return p; };
     wallC(f, W, H, 0.4, [ring(Path, 0)], -0.4, M.white, aqua); crown(f, W, H, -W / 2);
     const trim = ring(Shape, 0.2); trim.holes = [ring(Path, 0)]; add(f, extrude(trim, 0.16), M.white, 0, 0, 0); const line = ring(Shape, 0.32); line.holes = [ring(Path, 0.2)]; add(f, extrude(line, 0.1), green, 0, 0, 0);
+    for (const k of [-1, 1]) { const q = new Shape(); [[1.5, 0], [1.87, 0], [1.56, 2.75], [1.42, 2.6], [1.24, 2.3]].forEach(([a, b], i) => (i ? q.lineTo(k * a, b) : q.moveTo(k * a, b))); q.closePath(); add(f, extrude(q, 0.19), green, 0, 0, 0); } // below, the green broadens and covers the white
     // The green line round the arch is cut like teeth
     const teeth = []; for (let i = 0; i <= 16; i++) { const a = i / 16 * Math.PI; teeth.push([Math.cos(a) * 1.37, 4.95 + Math.sin(a) * 1.37, a]); } for (let i = 1; i < 9; i++) for (const k of [-1, 1]) teeth.push([k * (1.37 + i * 0.025), 4.95 - i * 0.28, 0]);
     for (const [a, b, c] of teeth) { const o = box(f, green, 0.1, 0.14, 0.1, 0, 0, 0); o.position.set(a, b, 0.05); o.rotation.z = c; }
-    { const key = new Shape(); [[-0.22, 6.05], [0.22, 6.05], [0.5, 6.82], [-0.5, 6.82]].forEach((v, i) => (i ? key.lineTo(...v) : key.moveTo(...v))); key.closePath(); add(f, extrude(key, 0.2), green, 0, 0, 0); const inner = new Shape(); [[-0.17, 5.85], [0.17, 5.85], [0.27, 6.45], [-0.27, 6.45]].forEach((v, i) => (i ? inner.lineTo(...v) : inner.moveTo(...v))); inner.closePath(); add(f, extrude(inner, 0.3), M.plainWhite, 0, 0, 0); const fan = new Shape(); [[-0.5, 6], [0.5, 6], [0.95, 6.66], [-0.95, 6.66]].forEach((v, i) => (i ? fan.lineTo(...v) : fan.moveTo(...v))); fan.closePath(); add(f, new ShapeGeometry(fan), aqua, 0, 0, 0.02); }
-    box(f, aqua, W + 0.02, 0.6, 0.04, 0, 6.65, 0); box(f, green, W + 0.2, 0.12, 0.2, 0, H - 0.08, 0.02); for (const k of [-1, 1]) box(f, green, W / 2 - 0.85, 0.12, 0.2, k * (W / 4 + 0.475), 6.59, 0.02);
-    flat(f, 2.5, 0.31, label(title, '700 100px "Instrument Sans",sans-serif', '#3b3a30', 1024, 127), 0, 6.95, 0.05); for (const k of [-1, 1]) round(f, green, k * 2.04, 5.87);
+    { const key = new Shape(); [[-0.22, 6.05], [0.22, 6.05], [0.5, 6.82], [-0.5, 6.82]].forEach((v, i) => (i ? key.lineTo(...v) : key.moveTo(...v))); key.closePath(); add(f, extrude(key, 0.2), green, 0, 0, 0); const inner = new Shape(); [[-0.17, 5.85], [0.17, 5.85], [0.27, 6.45], [-0.27, 6.45]].forEach((v, i) => (i ? inner.lineTo(...v) : inner.moveTo(...v))); inner.closePath(); add(f, extrude(inner, 0.3), M.plainWhite, 0, 0, 0); const fan = new Shape(); [[-0.95, 5.84], [0.95, 5.84], [1.56, 6.66], [-1.56, 6.66]].forEach((v, i) => (i ? fan.lineTo(...v) : fan.moveTo(...v))); fan.closePath(); add(f, new ShapeGeometry(fan), aqua, 0, 0, 0.02); }
+    box(f, aqua, W + 0.02, 0.6, 0.04, 0, 6.65, 0); box(f, rule, W + 0.2, 0.12, 0.2, 0, H - 0.08, 0.02); for (const k of [-1, 1]) box(f, rule, W / 2 - 1.42, 0.12, 0.2, k * (W / 4 + 0.76), 6.59, 0.02);
+    if (!north || !r) flat(f, 2.5, 0.31, label(title, '700 100px "Instrument Sans",sans-serif', '#3b3a30', 1024, 127), 0, 6.95, 0.05); for (const k of [-1, 1]) round(f, green, k * 2.04, 5.87);
     // The balcony over the passage, with its rail
     { const b = new Group(); b.position.z = -0.25; f.add(b); box(b, aqua, 2.2, 1.2, 0.12, 0, 3.22, -0.07); round(b, green, 0, 3.82, 0.32); } many(f, new BoxGeometry(0.03, 0.42, 0.03), M.iron, row(13, i => [(i - 6) * 0.165, 4.63, -0.3])); box(f, M.iron, 2.1, 0.05, 0.05, 0, 4.84, -0.3);
     for (const k of [-1, 1]) {
       const w = new Group(), V = long(r ? -k : k), m = k * (1.24 - V / 2), win = k * (3.04 - V / 2); w.position.set(k * (W / 2 + V / 2), 0, r ? -(MID - VD / 2) - D / 2 : AHEAD); f.add(w);
-      wallC(w, V, VH, 0.35, [roundDoor(m, 0.46, 1.95)], -0.35, M.white, M.brick); crown(w, V, VH, -V / 2); box(w, green, V + 0.16, 0.1, 0.16, 0, VH - 0.06, 0.02);
-      for (const [a, b] of [[-V / 2, m - 0.66], [m + 0.66, V / 2]]) { foot(w, b - a, 2.25, 0.24, (a + b) / 2, 0.03); box(w, green, b - a + 0.1, 0.1, 0.4, (a + b) / 2, 2.25, 0.08); }
+      wallC(w, V, VH, 0.35, [roundDoor(m, 0.46, 1.95)], -0.35, M.white, M.brick); crown(w, V, VH, -V / 2); box(w, rule, V + 0.16, 0.1, 0.16, 0, VH - 0.06, 0.02);
+      for (const [a, b] of [[-V / 2, m - 0.66], [m + 0.66, V / 2]]) { foot(w, b - a, 2.25, 0.24, (a + b) / 2, 0.03); box(w, rule, b - a + 0.1, 0.1, 0.4, (a + b) / 2, 2.25, 0.08); }
       const t = add(w, new TorusGeometry(0.58, 0.09, 6, 18, Math.PI), green, m, 1.95, 0.2); t.castShadow = false; for (let i = 0; i <= 8; i++) { const a = i / 8 * Math.PI, o = box(w, green, 0.1, 0.12, 0.14, 0, 0, 0); o.position.set(m + Math.cos(a) * 0.7, 1.95 + Math.sin(a) * 0.7, 0.2); o.rotation.z = a; } box(w, green, 0.24, 0.32, 0.2, m, 2.58, 0.16); for (const b of [-0.58, 0.58]) box(w, green, 0.16, 1.95, 0.34, m + b, 0, 0.08);
       // Iron door with its star grille, small tilted window, and the planters and steps at the foot
-      { const bars = []; for (let i = 0; i < 4; i++) bars.push([m - 0.36 + i * 0.24, 1.15, -0.2, 0.03, 2.3, 0.03]); for (let i = 0; i < 9; i++) bars.push([m, 0.14 + i * 0.27, -0.2, 0.84, 0.03, 0.03]); many(w, new BoxGeometry(1, 1, 1), M.iron, bars); for (let i = 0; i < 4; i++) for (const b of [-0.21, 0.21]) { const o = add(w, new TorusGeometry(0.15, 0.018, 4, 8), M.iron, m + b, 0.35 + i * 0.5, -0.18); o.castShadow = false; } }
+      flat(w, 0.96, 2.5, lattice[1], m, 1.25, -0.2);
       box(w, M.plainWhite, 0.62, 0.72, 0.1, win, 1.57, 0.2); box(w, M.glass, 0.46, 0.56, 0.06, win, 1.65, 0.23); { const o = box(w, M.plainWhite, 0.5, 0.4, 0.03, win, 1.77, 0.36); o.rotation.x = -0.5; } for (const b of [-1.6, 1.6]) box(w, M.slot, 0.12, 0.2, 0.14, b, 2.75, 0.06);
-      box(w, red, 1.2, 1, 1.1, m + k * 0.1 - k * 0.1, 0, 1.05); box(w, tan, 1.25, 0.06, 1.15, m, 1, 1.05); for (let i = 0; i < 4; i++) box(w, red, 0.42, 0.8 - i * 0.2, 1, m - k * (0.8 + i * 0.3), 0, 1.05); box(w, red, 2.2, 0.36, 0.7, k * (V / 2 - 1.15), 0, 0.85); box(w, tan, 2.3, 0.06, 0.8, k * (V / 2 - 1.15), 0.36, 0.85);
+      // As the drone picture, the north gate's own photograph and the film show, on both faces: red steps straight up to the door with a red box on their outer side, and beside the arch a planter whose stone wall runs out, turns in a half circle and comes back
+      for (let i = 0; i < 4; i++) box(w, red, 1.08, 0.64 - i * 0.16, i ? 0.32 : 0.9, m, 0, i ? 0.98 + i * 0.32 : 0.6);
+      box(w, red, 0.6, 0.85, 1.7, m + k * 0.86, 0, 0.9); box(w, M.soil ?? tan, 0.4, 0.02, 1.4, m + k * 0.86, 0.85, 0.9);
+      const c = m - k * 1.6, R = 1, L = 1.9, U = o => [[-R - o, 0], ...row(17, i => [-Math.cos(i * Math.PI / 16) * (R + o), -L - Math.sin(i * Math.PI / 16) * (R + o)]), [R + o, 0]], wall = (o, i, h, y, q) => { const e = new Shape(); [...U(o), ...U(i).reverse()].forEach((v, n) => (n ? e.lineTo(...v) : e.moveTo(...v))); e.closePath(); const g2 = extrude(e, h), v = g2.attributes.position; for (let n = 0; n < v.count; n++) if (v.getZ(n) > h / 2 || y > 0) v.setZ(n, v.getZ(n) + Math.max(0, 1 + Math.max(v.getY(n), -1.05) / 1.05) * 0.4); g2.computeVertexNormals(); add(w, g2, q, c, y, 0.08).rotation.x = -Math.PI / 2; };
+      wall(0, -0.2, 0.5, 0, clad); wall(0.05, -0.25, 0.07, 0.5, tan);
+      { const e = new Shape(); U(-0.18).forEach((v, n) => (n ? e.lineTo(...v) : e.moveTo(...v))); e.closePath(); add(w, new ShapeGeometry(e), M.soil ?? tan, c, 0.36, 0.08).rotation.x = -Math.PI / 2; }
+      many(w, new ConeGeometry(0.035, 0.36, 4), M.leaf, row(26, i => [c + Math.sin(i * 2.4) * 0.7, 0.5, 0.45 + (i * 0.618 % 1) * 1.9]));
+      if (north) { const a = m + k * 1.16, e = k * V / 2; box(w, red, Math.abs(e - a), 0.6, 0.5, (a + e) / 2, 0, 0.5); box(w, tan, Math.abs(e - a) + 0.06, 0.07, 0.6, (a + e) / 2, 0.6, 0.5); }
     }
   }
   for (const k of [-1, 1]) {
-    const s = new Group(); s.position.set(k * W / 2, 0, 0); s.rotation.y = k * Math.PI / 2; g.add(s); box(s, M.white, D - 0.6, H, 0.4, 0, 0, -0.2); crown(s, D - 0.04, H, -D / 2 + 0.02, 0.02); box(s, aqua, D, 0.6, 0.04, 0, 6.65, 0); for (const y of [6.59, H - 0.08]) box(s, green, D + 0.16, 0.12, 0.2, 0, y, 0.02); round(s, green, 0, 5.7);
-    const V = long(k), e = new Group(); e.position.set(k * (W / 2 + V), 0, MID); e.rotation.y = k * Math.PI / 2; g.add(e); box(e, M.white, VD - 0.4, VH, 0.35, 0, 0, -0.18); crown(e, VD - 0.04, VH, -VD / 2 + 0.02, 0.02); box(e, green, VD + 0.1, 0.1, 0.16, 0, VH - 0.06, 0.02); box(e, green, VD + 0.1, 0.1, 0.34, 0, 2.25, 0.06); box(e, red, VD - 0.5, 2.1, 0.2, 0, 0, 0.02); for (const b of [-0.6, 0.6]) { box(e, M.plainWhite, 0.4, 1.3, 0.1, b, 0.7, 0.12); box(e, M.glass, 0.26, 1.12, 0.06, b, 0.8, 0.16); }
+    const s = new Group(); s.position.set(k * W / 2, 0, 0); s.rotation.y = k * Math.PI / 2; g.add(s); box(s, M.white, D - 0.6, H, 0.4, 0, 0, -0.2); crown(s, D - 0.04, H, -D / 2 + 0.02, 0.02); box(s, aqua, D, 0.6, 0.04, 0, 6.65, 0); for (const y of [6.59, H - 0.08]) box(s, rule, D + 0.16, 0.12, 0.2, 0, y, 0.02); round(s, green, 0, 5.7);
+    const V = long(k), e = new Group(); e.position.set(k * (W / 2 + V), 0, MID); e.rotation.y = k * Math.PI / 2; g.add(e); box(e, M.white, VD - 0.4, VH, 0.35, 0, 0, -0.18); crown(e, VD - 0.04, VH, -VD / 2 + 0.02, 0.02); box(e, rule, VD + 0.1, 0.1, 0.16, 0, VH - 0.06, 0.02); box(e, rule, VD + 0.1, 0.1, 0.34, 0, 2.25, 0.06); box(e, ledge, VD - 0.5, 2.1, 0.2, 0, 0, 0.02); for (const b of [-0.6, 0.6]) { box(e, M.plainWhite, 0.4, 1.3, 0.1, b, 0.7, 0.12); box(e, M.glass, 0.26, 1.12, 0.06, b, 0.8, 0.16); }
     box(g, M.slab, V - 0.3, 0.15, VD - 0.4, k * (W / 2 + V / 2), VH - 0.1, MID); box(g, mat('#6d4436'), 0.1, 1.9, D - 0.8, k * 1.55, 0, 0); box(g, M.yellow, 0.08, 1.5, D - 0.8, k * 1.56, 1.9, 0);
-    const leaf = new Group(); leaf.position.set(k * 1.48, 0, 0.6); leaf.rotation.y = k > 0 ? Math.PI / 2 - 0.2 : Math.PI / 2 + 0.2; g.add(leaf); many(leaf, new BoxGeometry(1, 1, 1), M.iron, [...row(8, i => [0.1 + i * 0.2, 1.3, 0, 0.04, 2.6, 0.04]), ...row(10, i => [0.8, 0.1 + i * 0.28, 0, 1.5, 0.04, 0.04])]);
+    if (north) flat(g, 1.5, 3.1, lattice[0], k * 0.75, 1.55, D / 2 - 0.55); // shut, as photographed
+    else { const leaf = new Group(); leaf.position.set(k * 1.48, 0, 0.6); leaf.rotation.y = k > 0 ? Math.PI / 2 - 0.2 : Math.PI / 2 + 0.2; g.add(leaf); flat(leaf, 1.5, 3, lattice[0], 0.75, 1.5, 0); }
   }
-  box(g, M.slab, W - 0.4, 0.2, D - 0.4, 0, H - 0.2, 0); box(g, M.slab, 3.2, 0.14, D - 0.5, 0, 3.22, 0); add(g, new CylinderGeometry(1.05, 1.05, 0.9, 28), M.white, 0, H + 0.4, 0); dome(g, M.dome, 1.05, 0, H + 0.82, 0, 1);
+  box(g, M.slab, W - 0.4, 0.2, D - 0.4, 0, H - 0.2, 0); box(g, M.slab, 3.2, 0.14, D - 0.5, 0, 3.22, 0); add(g, new CylinderGeometry(1.05, 1.05, 0.9, 28), M.white, 0, H + 0.4, 0); dome(g, mat(north ? '#86775c' : '#bfa27d', { roughness: 0.6 }), 1.05, 0, H + 0.82, 0, 1);
 }
 // Kofar Shitta closes the far end of a walled lane. Its place was found by solving one photograph taken at the four pillars against the satellite picture;
 // its shape was solved from two photographs together, one from each side: two leaning legs with the name up them, three shallow mouldings inside, an iron sunburst over a painted steel gate
@@ -1048,8 +1168,24 @@ function shitta(to) {
     for (const [y, w] of [[2.62, 3.2], [2.38, 3.3], [2.12, 3.4], [0.2, 3.6]]) box(g, rib, w * 2, 0.07, 0.06, 0, y, z);
     for (const k of [-1, 1]) { for (let i = 0; i < 10; i++) box(g, rib, 0.04, 1.95, 0.05, k * (0.2 + i * 0.36), 0.2, z); for (const c of [0.75, 2.15, 3.2]) { box(g, rib, 0.5, 0.05, 0.06, k * c, 1.05, z); box(g, rib, 0.5, 0.05, 0.06, k * c, 1.5, z); for (let i = -1; i < 2; i++) { bar(k * c - 0.2 + i * 0.08, 1.07, k * c + 0.2 + i * 0.08, 1.5, 0.012, rib, z * 1.3); bar(k * c + 0.2 + i * 0.08, 1.07, k * c - 0.2 + i * 0.08, 1.5, 0.012, rib, z * 1.3); } bar(k * c, 1.05, k * c - 0.3, 0.22, 0.022, rib, z); bar(k * c, 1.05, k * c + 0.3, 0.22, 0.022, rib, z); } }
   }
-  for (const k of [-0.05, 0.05]) box(g, pale, 0.06, 5.2, 0.07, k, 0, 0); { const tip = new Shape(); tip.moveTo(-0.14, 5.22); tip.lineTo(0.1, 5.22); tip.lineTo(0.04, 5.58); tip.closePath(); add(g, extrude(tip, 0.06), pale, 0, 0, -0.03); }
+  for (const k of [-0.05, 0.05]) box(g, pale, 0.06, 5.3, 0.07, k, 0, 0); { const tip = new Shape(); [[-0.16, 5.28], [0, 5.42], [0.16, 5.28], [0, 5.86]].forEach((v, i) => (i ? tip.lineTo(...v) : tip.moveTo(...v))); tip.closePath(); add(g, extrude(tip, 0.06), pale, 0, 0, -0.03); } // a spearhead on the meeting post
   for (const k of [-1, 1]) { bar(0, 5, k * 2.1, 4.98, 0.03); bar(k * 2.1, 4.98, k * 3.17, T, 0.03); for (let i = 1; i < 18; i++) bar(0.04 * k, T, k * 2.1 * i / 18, 4.99, 0.013); for (let i = 0; i < 19; i++) bar(0.04 * k, T, k * (2.1 + 1.07 * i / 19), 4.98 - 2.28 * i / 19, 0.013); for (let i = 0; i < 7; i++) add(g, new TorusGeometry(0.11, 0.01, 4, 14, 4.6), pale, k * (0.28 + i * 0.28), 5.11, 0); }
+  // The town side, from three photographs by Eukoha: shacks of dark sheet and timber run from the right leg down the lane, with cabinets of goods against the gate, umbrellas, and wires overhead
+  const h = new Group(); h.rotation.y = Math.PI; g.add(h);
+  const dark = ['#3d4a55', '#4b3a30', '#39404a', '#5a4636'].map(c => mat('#ffffff', { roughness: 0.9, map: grain(c, '20,15,12', 90, 0.35) })), tin = mat('#ffffff', { roughness: 0.75, metalness: 0.2, map: grain('#8c8782', '120,70,45', 90, 0.4) }), wood = mat('#6b5240', { roughness: 0.95 }), post = mat('#8d867b', { roughness: 0.95 });
+  for (let i = 0; i < 5; i++) { const z = 1.6 + i * 2.35, H = 2.25 + dice(i * 3.7) * 0.3, X = 4.7 + dice(i * 1.9) * 0.25; box(h, dark[i % 4], 2, H, 2.25, X + 1, 0, z); box(h, M.slot, 0.05, H - 0.55, 1.6, X - 0.005, 0.25, z); const r = box(h, tin, 3.1, 0.05, 2.45, X + 0.65, H + 0.06, z); r.rotation.z = 0.09 + dice(i * 5.3) * 0.05; for (const k of [-1, 1]) box(h, wood, 0.07, H - 0.1, 0.07, X - 0.8, 0, z + k * 1.1); box(h, wood, 0.7, 0.55, 1.7, X - 0.5, 0, z); }
+  { const hues = ['#c23a3a', '#e8c23a', '#2f6fb0', '#e9e4da', '#3a8f5a', '#d9722e'].map(c => mat(c, { roughness: 0.7 })), at = hues.map(() => []); // small goods, one colour a batch
+    for (let i = 0; i < 5; i++) for (let n = 0; n < 16; n++) at[Math.floor(dice(i * 17 + n * 3.3) * 6) % 6].push([4.05 + dice(n * 2.1 + i) * 0.45, 0.64 + Math.floor(n / 8) * 0.18, 0.85 + i * 2.35 + (n % 8) * 0.2]);
+    for (const x of [-2.9, -1.75]) { box(h, M.dark, 1.05, 0.06, 0.45, x, 0.2, 0.55); for (const k of [-1, 1]) for (const z of [0.35, 0.75]) box(h, M.dark, 0.04, 1.75, 0.04, x + k * 0.5, 0, z); for (let j = 0; j < 4; j++) { box(h, M.plainWhite, 1.02, 0.03, 0.42, x, 0.35 + j * 0.42, 0.55); for (let n = 0; n < 6; n++) at[Math.floor(dice(x * 9 + j * 5.1 + n * 2.7) * 6) % 6].push([x - 0.42 + n * 0.165, 0.45 + j * 0.42, 0.6]); } }
+    at.forEach((p, i) => p.length && many(h, new BoxGeometry(0.13, 0.16, 0.13), hues[i], p)); }
+  for (const [x, z, a, b] of [[3.1, 2.3, '#b8405a', '#8d9a96'], [3.2, 7.4, '#d8d4cc', '#4a6fa8']]) { box(h, M.grey, 0.04, 2.15, 0.04, x, 0, z); const A = [a, b].map(c => mat(c, { roughness: 0.85, side: DoubleSide })); for (let i = 0; i < 8; i++) { const o = add(h, new ConeGeometry(1.25, 0.5, 1, 1, true, i * Math.PI / 4, Math.PI / 4), A[i % 2], x, 2.2, z); o.castShadow = true; } }
+  add(h, new CylinderGeometry(0.09, 0.13, 0.26, 10), M.dark, 0, 8.85, 0); // the lamp under the arch
+  { const o = add(h, new CylinderGeometry(0.07, 0.24, 0.4, 16, 1, true), mat('#6f7478', { side: DoubleSide }), -3.88, 3.1, 0.3); o.rotation.x = -Math.PI / 2; add(h, new CylinderGeometry(0.08, 0.08, 0.25, 10), M.dark, -3.88, 3.1, 0.05).rotation.x = Math.PI / 2; } // and a loudspeaker in the left shoulder
+  // Power poles with paired crossarms, and the lines between them
+  const poles = [[7.6, 3.5], [8.4, 12], [7.9, 27]], wire = mat('#2b2a2a'), Y = 8.6;
+  for (const [x, z] of poles) { add(h, new CylinderGeometry(0.11, 0.17, 9, 8), post, x, 4.5, z); box(h, wood, 1.9, 0.1, 0.1, x, Y - 0.05, z); for (const k of [-0.85, 0, 0.85]) add(h, new CylinderGeometry(0.04, 0.05, 0.16, 6), M.dark, x + k, Y + 0.13, z); }
+  for (let i = 1; i < poles.length; i++) for (const k of [-0.85, 0, 0.85]) { const [[x, z], [u, v]] = [poles[i - 1], poles[i]], sag = Math.hypot(u - x, v - z) * 0.03, P = row(9, n => { const t = n / 8; return [x + k + (u - x) * t, Y + 0.2 - sag * 4 * t * (1 - t), z + (v - z) * t]; });
+    for (let n = 1; n < 9; n++) { const [A, B] = [P[n - 1], P[n]].map(p => new Vector3(...p)), o = add(h, new CylinderGeometry(0.012, 0.012, A.distanceTo(B), 4), wire, ...A.clone().lerp(B, 0.5).toArray()); o.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), B.clone().sub(A).normalize()); o.castShadow = false; } }
 }
 // The old mosque's plaque, its hand-cut strokes followed from a photograph and squared up: lines first, then the dots, in thousandths of the panel
 const PLAQUE = ['789,-52 785,-4 627,20|694,-46 695,4|630,-72 630,26|605,-95 584,-84 583,-52 600,-37 584,-26 586,13 605,27|531,-116 533,20|502,-114 501,8 248,-35|419,-17 433,-49 452,-25 452,2|372,-77 373,-10|345,-82 346,-10|318,-71 317,10|248,-35 292,51 194,52|146,17 190,50 150,117|885,142 881,300|806,230 832,179 850,203 847,244 827,255 803,229 674,227|748,191 746,233|676,191 662,308|640,153 637,280|609,153 608,262 568,253|568,253 551,199 569,173 577,207 575,257 566,292 534,340|535,183 506,350|499,188 443,243|340,250 396,226 406,183 391,165 387,210 397,229|340,250 334,272 357,319|293,226 289,312 123,298|266,225 265,308|239,223 241,309|219,316 189,215 163,220 158,305|178,225 190,310|122,277 108,399|879,405 873,528|850,406 844,522|818,398 815,528 707,541 735,467 756,461 776,526|641,436 663,446 672,486 656,536 504,554|540,551 571,470 591,488 612,549|501,397 493,590|399,463 477,507 405,591|334,388 332,563|294,386 292,597 280,587 292,531|239,407 305,593 288,602 279,574|180,453 211,457 220,493 199,541 107,516|107,478 83,582|810,630 806,752 744,753 748,632 810,630|744,753 648,728 707,842 602,779|600,730 590,942|565,726 533,758 531,807 555,830 576,779 565,726|510,716 497,775 422,766|465,734 465,781|425,761 437,826 430,925 404,951 374,915|332,693 332,825|273,693 245,750 256,823 286,842 304,774 295,708 273,693|228,654 217,698 194,687|209,676 191,752 195,884|151,704 138,715|146,703 140,859', '693,-107 280,88 726,279 250,163 270,145 286,164 401,299 191,394 658,622 495,644 537,666 573,666 683,885'];
@@ -1168,12 +1304,12 @@ const near = ([x, z], line, r) => line.some(([a, b], i) => { if (!i) return fals
 const px = list => list.map(p => at(...p));
 function strip(to, m, line, w, y) { const l = [], r = []; line.forEach(([x, z], i) => { const [a, b] = line[Math.max(i - 1, 0)], [c, d] = line[Math.min(i + 1, line.length - 1)], k = Math.hypot(c - a, d - b), u = -(d - b) / k * w / 2, v = (c - a) / k * w / 2; l.push([x + u, z + v]); r.unshift([x - u, z - v]); }); return ground(to, m, [...l, ...r], y); }
 
-const PLOT = [[-130, 699], [0, 612], [335, 346], [345, 378], [372, 378], [395, 352], [612, 438], [606, 474], [595.5, 522], [584, 552], [578, 594], [552, 713], [470, 742], [330, 776], [150, 812], [50, 816], [-17, 822], [-150, 722]];
+const PLOT = [[-121, 692], [0, 612], [335, 346], [345, 378], [372, 378], [395, 352], [612, 438], [606, 474], [595.5, 522], [584, 552], [578, 594], [552, 713], [470, 742], [330, 776], [150, 812], [50, 816], [-17, 822], [-50, 797], [-101, 762], [-124, 747]];
 const FIELD = [[205, 852], [330, 826], [430, 806], [520, 775], [585, 850], [592, 900], [545, 985], [485, 1062], [380, 985], [240, 940], [160, 925]];
 const ragged = (p, y = 0) => { const l = p.map(q => at(...q, y)), o = []; l.forEach(([a, b], i) => { const [c, d] = l[(i + 1) % l.length], L = Math.hypot(c - a, d - b), n = Math.max(1, Math.round(L / 1.1)); for (let k = 0; k < n; k++) { const t = k / n, j = k ? (dice(i * 31 + k) - 0.5) * 0.9 + Math.sin(k * 0.45 + i) * 0.55 : 0; o.push([a + (c - a) * t - (d - b) / L * j, b + (d - b) * t + (c - a) / L * j]); } }); return o; }; // earth wears and drifts, so its edge is never a straight line
 const YARD = [[600, 470], [700, 480], [845, 690], [850, 900], [760, 920], [600, 925], [560, 780]];
 const SQUARE = [[100, 846], [250, 832], [400, 806], [500, 768], [572, 712], [610, 612], [635, 510]];
-const ROADS = [[[-260, 20], [0, 135], [250, 300], [370, 306], [560, 362], [860, 438], [1280, 690], [1600, 900]], [[-250, 735], [0, 527], [200, 379], [290, 316], [370, 304]], [[905, 450], [960, 330], [1060, 130], [1150, -60], [1190, -260]], [[-160, 800], [0, 850], [105, 960], [150, 1080], [155, 1500]], [[150, 985], [250, 965], [350, 1005], [480, 1082], [560, 1020], [640, 975], [660, 1080], [680, 1450]]];
+const ROADS = [[[-260, 20], [0, 135], [250, 300], [370, 306], [560, 362], [860, 438], [1280, 672], [1394, 729], [1536, 794], [1600, 823]], [[-250, 735], [0, 527], [200, 379], [290, 316], [370, 304]], [[905, 450], [960, 330], [1060, 130], [1150, -60], [1190, -260]], [[-160, 800], [0, 850], [105, 960], [150, 1080], [155, 1500]], [[150, 985], [250, 965], [350, 1005], [480, 1082], [560, 1020], [640, 975], [660, 1080], [680, 1450]]];
 
 // The palace stands on a low rise: the ground falls about 0.8 m from the gate to the basin, worked out from the drone picture
 export const RISE = 0.79;
@@ -1194,30 +1330,42 @@ function slope(to) {
   const g = new BufferGeometry(); g.setAttribute('position', new Float32BufferAttribute(v, 3)); g.setAttribute('uv', new Float32BufferAttribute(uv, 2)); g.setIndex(ix); g.computeVertexNormals();
   add(to, g, M.forecourt).castShadow = false;
 }
-// The mosque's court, traced from the satellite picture: pink plots with pale lines nested inside, edged in cream and brown kerb stones
+// The mosque's court: pale bays with double lines nested inside, edged in cream and brown kerb stones
+const onCourt = (e, u) => { const c = Math.cos(0.337), n = Math.sin(0.337); return [0.8 + e * c + u * n, 2.3 + u * c - e * n]; }; // metres east and south of the mosque's middle
 function plots(to) {
-  const all = [[[700, 288], [768, 488], [515, 568], [486, 470]], [[753, 202], [895, 152], [930, 250], [783, 305]], [[793, 345], [950, 290], [990, 415], [835, 465]], [[938, 75], [1030, 45], [1082, 193], [965, 237]], [[1147, 12], [1270, 55], [1293, 110], [1175, 148]], [[868, 530], [1008, 490], [1040, 610], [903, 660]], [[912, 690], [1062, 640], [1086, 718], [945, 752]], [[1108, 635], [1218, 590], [1247, 668], [1140, 708]], [[1308, 512], [1397, 497], [1387, 630], [1345, 632]], [[568, 652], [790, 562], [863, 755], [640, 830]]]
-    .map(p => p.map(([x, y]) => [(x - 1207) * 0.1543, (y - 358) * 0.1543]));
-  // Three of them set again from a film taken straight above the mosque, in metres east and south of its middle
-  const c = Math.cos(0.337), n = Math.sin(0.337), set = p => p.map(([e, s]) => [e * c + s * n, s * c - e * n]);
-  all[3] = set([[-24.7, -57], [-9.6, -57], [-9.4, -34.7], [-28.8, -34.7]]); all[4] = set([[7, -60], [29, -46.7], [29.2, -34.9], [7, -34.9]]); all[8] = set([[24.4, 35], [16.9, 48.9], [9.3, 49.8], [9.3, 35]]);
-  const line = [], kerb = [[], []];
-  for (const p of all) {
-    ground(to, M.pink, p, 0.11); const cx = p.reduce((t, q) => t + q[0], 0) / 4, cz = p.reduce((t, q) => t + q[1], 0) / 4;
-    const ring = (k, w, put) => p.forEach((a, i) => { const b = p[(i + 1) % 4], f = q => [cx + (q[0] - cx) * k, cz + (q[1] - cz) * k], [A, B] = [f(a), f(b)], l = Math.hypot(B[0] - A[0], B[1] - A[1]); put(A, B, l, Math.atan2(A[1] - B[1], B[0] - A[0]), w); });
-    for (const k of [0.86, 0.8, 0.58, 0.5]) ring(k, 0.16, (A, B, l, ry, w) => line.push([(A[0] + B[0]) / 2, 0.118, (A[1] + B[1]) / 2, l + w, 1, w, ry]));
-    // An eight-pointed star in the middle
-    const r = Math.min(...p.map(q => Math.hypot(q[0] - cx, q[1] - cz))) * 0.2; for (const o of [0, Math.PI / 4]) for (let i = 0; i < 4; i++) { const t = 0.337 + o + i * Math.PI / 2; line.push([cx + Math.sin(t) * r, 0.119, cz + Math.cos(t) * r, r * 2, 1, 0.14, t]); }
-    ring(1, 0, (A, B, l, ry) => { const n = Math.round(l / 0.55); for (let i = 0; i < n; i++) { const t = (i + 0.5) / n; kerb[i % 2].push([A[0] + (B[0] - A[0]) * t, 0.17, A[1] + (B[1] - A[1]) * t, l / n, 1, 1, ry]); } });
+  // Kerbed prayer bays. All but the awning's were measured from Mags's drone film, taken straight above the court: pale slabs, double white lines, rounded corners
+  const awning = [[700, 288], [768, 488], [515, 568], [486, 470]].map(([x, y]) => [(x - 1207) * 0.1543, (y - 358) * 0.1543]);
+  const bays = [[awning], [[[-34.2, -5.4], [-60.2, -5.3], [-60.4, -26], [-34.3, -26.4]]], [[[-34.3, 30.6], [-60, 28.4], [-59.6, 6.6], [-34, 7.8]], 1], [[[30.7, -52.5], [30.4, -35], [8.8, -34.4], [9, -60.5]]],
+    [[[-8, -33.4], [-26.4, -32.4], [-27.2, -49], [-23.6, -58.4], [-22.6, -66.8], [-9.4, -68.4]], 1, [[-8, -33.4], [-26.4, -32.4], [-27, -50.5], [-8.5, -51]], [[-8.5, -51.2], [-26, -51], [-22.6, -66], [-9.4, -68]]],
+    [[[-34.3, -34.2], [-60, -32.8], [-59.6, -47.6], [-34.2, -49.6]]], [[[23.8, 35.2], [15.6, 47.8], [8.8, 48.4], [8.8, 34.2]]], [[[-7, 34.5], [-7.5, 46], [-26.5, 45], [-26.5, 34.3]]], [[[-34.6, 36], [-34.2, 47], [-58.4, 43.4], [-58.4, 36]]]].map(([a, star, ...parts], i) => [i ? a.map(q => onCourt(...q)) : a, star, parts.length ? parts.map(q => q.map(v => onCourt(...v))) : null]);
+  const slabs = mat('#ffffff', { map: tiled('#b2a897', '#938a7a') }), line = [], kerb = [[], []], foot = [], pots = [];
+  const spin = p => Math.sign(p.reduce((t, a, i) => { const b = p[(i + 1) % p.length]; return t + a[0] * b[1] - b[0] * a[1]; }, 0));
+  // Every edge moved in by d; nothing once the shape has closed up
+  const inset = (p, d) => { const w = spin(p), E = p.map((a, i) => { const b = p[(i + 1) % p.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; return [a[0] - u[1] * d * w, a[1] + u[0] * d * w, ...u]; }), q = E.map((e, i) => { const f = E[(i + E.length - 1) % E.length], k = f[2] * e[3] - f[3] * e[2], t = ((e[0] - f[0]) * e[3] - (e[1] - f[1]) * e[2]) / k; return [f[0] + f[2] * t, f[1] + f[3] * t]; }); return q.every((a, i) => { const b = q[(i + 1) % q.length]; return (b[0] - a[0]) * E[i][2] + (b[1] - a[1]) * E[i][3] > 2; }) ? q : null; };
+  const cut = (p, r, n) => p.flatMap((a, i) => { const b = p[(i + p.length - 1) % p.length], d = p[(i + 1) % p.length], to = (q, k) => { const l = Math.hypot(q[0] - a[0], q[1] - a[1]); return [a[0] + (q[0] - a[0]) * k / l, a[1] + (q[1] - a[1]) * k / l]; }, A = to(b, r), B = to(d, r); return row(n + 1, k => { const t = k / n, v = 1 - t; return [0, 1].map(o => A[o] * v * v + a[o] * 2 * t * v + B[o] * t * t); }); });
+  const draw = (p, w, put) => p.forEach((a, i) => { const b = p[(i + 1) % p.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]); put((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, l + w, Math.atan2(a[1] - b[1], b[0] - a[0]), (i % 2) * 0.0025); });
+  for (const [p, star, parts] of bays) {
+    const rim = cut(p, 1.7, 5); ground(to, slabs, rim, 0.11);
+    for (const q of parts || [p]) { for (const d of [2.2, 3]) { const o = inset(q, d); if (o) draw(o, 0.13, (x, z, l, a, e) => line.push([x, 0.118 + e, z, l, 1, 0.13, a])); } for (const d of [5.4, 6.2]) { const o = inset(q, d); if (o) draw(cut(o, 1.9, 1), 0.13, (x, z, l, a, e) => line.push([x, 0.118 + e, z, l, 1, 0.13, a])); } const o = inset(q, 2.6); if (o) pots.push(o[0]); }
+    if (star) { const q = (parts || [p])[0], cx = q.reduce((t, a) => t + a[0], 0) / 4, cz = q.reduce((t, a) => t + a[1], 0) / 4, tips = row(16, i => { const a = 0.337 + i * Math.PI / 8, k = i % 2 ? 2.3 : 3; return [cx + Math.sin(a) * k, cz + Math.cos(a) * k]; }); draw(tips, 0.1, (x, z, l, a, e) => line.push([x, 0.118 + e, z, l, 1, 0.13, a])); }
+    // Red and cream kerbstones on a terracotta edge
+    let k = 0; rim.forEach((a, i) => { const b = rim[(i + 1) % rim.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(l / 0.62)), ry = Math.atan2(a[1] - b[1], b[0] - a[0]); if (l < 0.01) return; foot.push([(a[0] + b[0]) / 2, 0.11, (a[1] + b[1]) / 2, l + 0.2, 1, 1, ry]); for (let j = 0; j < n; j++) { const t = (j + 0.5) / n; kerb[k++ % 2].push([a[0] + (b[0] - a[0]) * t, 0.17, a[1] + (b[1] - a[1]) * t, l / n, 1, 1, ry]); } });
   }
-  many(to, new BoxGeometry(1, 0.012, 1), mat('#ead5c6'), line).castShadow = false;
+  many(to, new BoxGeometry(1, 0.012, 1), mat('#e6dcc4'), line).castShadow = false; many(to, new BoxGeometry(1, 0.06, 0.44), mat('#94614a'), foot).castShadow = false;
   many(to, new BoxGeometry(1, 0.2, 0.2), mat('#e6d3a8'), kerb[0]); many(to, new BoxGeometry(1, 0.2, 0.2), mat('#70402f'), kerb[1]);
+  // Square stone planters: one empty in each bay, one round the foot of every small tree
+  for (const [x, z] of [...pots, ...COURT_TREES.filter(q => q[2] < 3).map(([e, u]) => onCourt(e, u))]) { box(to, M.concrete, 1.15, 0.42, 1.15, x, 0.1, z, 0.337); box(to, M.trunk, 0.8, 0.02, 0.8, x, 0.51, z, 0.337); }
+  // The car park at the north-east corner: pale block paving with its lines
+  ground(to, M.pavers, [[57, -26], [51.5, -16.5], [44, -7.5], [36.6, -8.5], [36.6, -28.5], [41, -34.5]].map(q => onCourt(...q)), 0.1);
+  for (let i = 0; i < 7; i++) { const [x, z] = onCourt(39.4, -26 + i * 2.7); box(to, M.brick, 5, 0.012, 0.1, x, 0.106, z, 0.337).castShadow = false; }
 }
+// Trees of the court, from the same film: metres east and south of the mosque's middle, spread of the crown, height of the trunk
+const COURT_TREES = [[-15.5, -59.6, 4.6, 4], [-20.2, -64.4, 4, 4], [-46.1, -40.2, 3.6, 3], [-46.9, -15.5, 3.2, 3], [-16.2, 40.9, 3.9, 3.2], [18, -42.5, 3, 2.6], [-47.6, 42.4, 2.9, 2.6], [-47.1, 18.4, 2.1, 2.2], [-16.7, -42, 1.8, 1.8], [27.5, -44.4, 2.2, 2.2], [11.9, -55.3, 2.3, 2.2], [-22.5, -50.7, 2.2, 2.2], [-36.3, 27.3, 2.4, 2.2], [-57.6, 26.8, 2.5, 2.2], [-57.6, 9.6, 2.2, 2.2], [-56.4, -8.8, 2.2, 2.2], [-55.6, -21, 2, 2.2], [-23.6, -36.2, 1.8, 1.8], [-37.4, -9.4, 1.6, 1.8], [-36.9, 10, 1.7, 1.8], [-37.9, -44.5, 1.7, 1.8], [-55, -35.4, 1.9, 2], [-54.7, -43.5, 2.6, 2.4], [11.6, 36.2, 1.9, 2], [13, 44.2, 1.6, 1.8], [-11, 43.2, 2.3, 2.2], [-24, 43, 2.2, 2.2], [-24, 37, 1.8, 2], [-76.8, -24, 2, 2]];
 // The wall round the mosque, from street pictures: long stone panels, square pillars with a lantern and iron grilles between, two red courses low down, then a hedge and a railing on a brick-red plinth
 function boundary(to, runs, clear) {
   const sand = new MeshStandardMaterial({ roughness: 0.85, map: painted(512, 512, (c, w, h) => { c.fillStyle = '#9c7a4c'; c.fillRect(0, 0, w, h); for (let j = 0; j < 8; j++) for (let i = -1; i < 5; i++) { c.fillStyle = ['#cba873', '#c5a16b', '#d0ae7a', '#c8a56f'][(i * 3 + j * 5 + 20) % 4]; c.fillRect(i * 128 + (j % 2) * 64 + 1.5, j * 64 + 1.5, 125, 61); } }) });
-  const grille = new MeshStandardMaterial({ transparent: true, alphaTest: 0.4, side: DoubleSide, roughness: 0.5, map: painted(256, 256, (c, w) => { c.strokeStyle = '#6d6a66'; c.lineWidth = 12; c.strokeRect(6, 6, w - 12, w - 12); c.lineWidth = 9; const l = (...v) => { c.beginPath(); c.moveTo(v[0], v[1]); for (let i = 2; i < v.length; i += 2) c.lineTo(v[i], v[i + 1]); c.stroke(); }; l(128, 0, 128, 256); l(0, 128, 256, 128); l(0, 0, 256, 256); l(256, 0, 0, 256); l(128, 40, 216, 128, 128, 216, 40, 128, 128, 40); c.strokeRect(66, 66, 124, 124); c.lineWidth = 12; c.beginPath(); c.arc(128, 128, 14, 0, 7); c.stroke(); }) });
-  const panel = [], cap = [], red = [], base = [], iron = [], pillar = [], slit = [], top = [], lamp = [], hedge = [], plinth = [], rail = [];
+  const grille = new MeshStandardMaterial({ transparent: true, alphaTest: 0.4, side: DoubleSide, roughness: 0.5, map: painted(256, 256, (c, w) => { c.strokeStyle = '#4a4947'; c.lineWidth = 12; c.strokeRect(6, 6, w - 12, w - 12); c.lineWidth = 9; const l = (...v) => { c.beginPath(); c.moveTo(v[0], v[1]); for (let i = 2; i < v.length; i += 2) c.lineTo(v[i], v[i + 1]); c.stroke(); }; l(128, 0, 128, 256); l(0, 128, 256, 128); l(0, 0, 256, 256); l(256, 0, 0, 256); l(128, 40, 216, 128, 128, 216, 40, 128, 128, 40); c.strokeRect(66, 66, 124, 124); c.lineWidth = 12; c.beginPath(); c.arc(128, 128, 14, 0, 7); c.stroke(); }) });
+  const panel = [], cap = [], red = [], base = [], iron = [], pillar = [], slit = [], top = [], lamp = [], hedge = [], plinth = [], rail = [], fill = [];
   for (const pts of runs) pts.forEach((b, i) => {
     if (!i) return; const a = pts[i - 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]), ry = Math.atan2(a[1] - b[1], b[0] - a[0]), c = Math.cos(ry), n = Math.sin(ry), units = Math.max(1, Math.round(l / 8.2)), U = l / units;
     // u runs along the wall, v into the court
@@ -1227,30 +1375,40 @@ function boundary(to, runs, clear) {
       put(pillar, o + 0.35, v, 0, 0.7, 2.75, 0.6); put(slit, o + 0.35, v - 0.31, 0.75, 0.16, 1.8, 0.03); put(top, o + 0.35, v, 2.75, 0.86, 0.13, 0.76); put(lamp, o + 0.35, v, 2.88, 1, 1, 1);
       for (const [e, w] of [[1.475, 1.55], [U - 0.775, 1.55]]) { put(base, o + e, v, 0, w, 0.62, 0.3); put(red, o + e, v, 0.62, w, 0.5, 0.31); put(iron, o + e, v, 1.12, w, 1.42, 1); }
       put(panel, o + 2.25 + p / 2, v, 0, p, 2.62, 0.36); put(cap, o + 2.25 + p / 2, v, 2.62, p + 0.14, 0.12, 0.5); for (const y of [0.62, 0.95]) put(red, o + 2.25 + p / 2, v, y, p + 0.01, 0.17, 0.38);
-      for (let q = 0; q < 3; q++) { const e = o + (q + 0.5) * U / 3, w = U / 3; put(hedge, e, 0.75, 0, w, 1.05, 0.85); put(plinth, e, 0, 0, w, 0.48, 0.3); for (const y of [0.6, 1.2]) put(rail, e, 0, y, w, 0.04, 0.04); const m = Math.round(w / 0.16); for (let j = 0; j < m; j++) put(rail, e + ((j + 0.5) / m - 0.5) * w, 0, 0.47, 0.022, 0.8, 0.022); }
+      for (let q = 0; q < 3; q++) { const e = o + (q + 0.5) * U / 3, w = U / 3; put(fill, e, 3.35, 0, w + 0.02, COURT + 0.07, 2.9); put(hedge, e, 0.75, 0, w, 1.05, 0.85); put(plinth, e, 0, 0, w, 0.48, 0.3); for (const y of [0.6, 1.2]) put(rail, e, 0, y, w, 0.04, 0.04); const m = Math.round(w / 0.16); for (let j = 0; j < m; j++) put(rail, e + ((j + 0.5) / m - 0.5) * w, 0, 0.47, 0.022, 0.8, 0.022); }
     }
   });
   const one = new BoxGeometry(1, 1, 1), run = (m, list) => many(to, one, m, list);
-  run(sand, [...panel, ...base, ...pillar]); run(mat('#8a4434'), red); run(M.brick, [...cap, ...top]); run(mat('#7d3f30'), slit); run(mat('#7d4034'), plinth); run(M.iron, rail); run(M.hedge, hedge);
+  run(sand, [...panel, ...base, ...pillar]); run(mat('#8a4434'), red); run(M.brick, [...cap, ...top]); run(mat('#7d3f30'), slit); run(mat('#7d4034'), plinth); run(M.iron, rail); run(M.hedge, hedge); run(M.court, fill);
   many(to, new PlaneGeometry(1, 1), grille, iron).castShadow = false;
   const at1 = (geo, y, m) => many(to, geo.translate(0, y - 0.5, 0), m, lamp);
   at1(new CylinderGeometry(0.17, 0.1, 0.42, 6), 0.42, mat('#4a433b', { roughness: 0.4 })); at1(new ConeGeometry(0.21, 0.3, 6), 0.78, M.dark); at1(new CylinderGeometry(0.03, 0.09, 0.22, 8), 0.11, M.dark); at1(new SphereGeometry(0.035, 8, 6), 0.96, M.dark);
 }
-// A wash house in the court: cut stone, tall narrow windows down both sides, and a porch of striped arches across one end
-function washHouse(to, p, men, women) {
-  const h = 4.9, q = p.map(a => at(...a, h)), l = Math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1]), k = 3 / l, mix = (a, b) => [b[0] + (a[0] - b[0]) * k, b[1] + (a[1] - b[1]) * k], e1 = mix(q[0], q[1]), e2 = mix(q[3], q[2]);
-  block(to, ashlar(), M.slab, [q[0], e1, e2, q[3]], h - 0.06); block(to, M.cream, M.slab, q, 0.12, h - 0.12); ground(to, M.pink, q, 0.14);
-  const arched = (A, B, list, spring) => { const [g, L] = facing(to, A, B), s = new Shape(); s.moveTo(0, 0); s.lineTo(L, 0); s.lineTo(L, h); s.lineTo(0, h); s.closePath(); s.holes = list(L).map(([x, r]) => roundDoor(x, r, spring)); add(g, extrude(s, 0.36), ashlar(), 0, 0, -0.36); for (const [x, r] of list(L)) striped(g, x, 0.02, r, spring, r > 0.9 ? 0.34 : 0.27, 7, 0, false, M.trim); return [g, L]; };
-  const [g, L] = arched(q[2], q[1], women ? w => row(7, i => [w / 2 + (i - 3) * 1.95, 0.72]) : w => { const r = w / 5 * 0.345; return row(5, i => [(i + 0.5) * w / 5, r]); }, women ? 2 : 2.15);
+// A wash house in the court: cut stone, tall narrow windows down both sides, and a porch of striped arches across one end or both
+function washHouse(to, p, men, women, both) { // the one with two porches is measured from a film taken on the road
+  const h = both ? 4.6 : 4.9, q = p.map(a => at(...a, h)), l = Math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1]), k = 3 / l, mix = (a, b) => [b[0] + (a[0] - b[0]) * k, b[1] + (a[1] - b[1]) * k], e1 = mix(q[0], q[1]), e2 = mix(q[3], q[2]), s1 = both ? mix(q[1], q[0]) : q[0], s2 = both ? mix(q[2], q[3]) : q[3], sides = women ? [0.95, 2.2] : both ? [0.64, 2.7] : [1, 2.35];
+  block(to, ashlar(), M.slab, [s1, e1, e2, s2], h - 0.06); block(to, M.cream, M.slab, q, 0.1, h); ground(to, M.pink, q, 0.14);
+  const arched = (A, B, list, spring) => { const [g, L] = facing(to, A, B), s = new Shape(), e = 0.005; s.moveTo(e, 0); s.lineTo(L - e, 0); s.lineTo(L - e, h); s.lineTo(e, h); s.closePath(); s.holes = list(L).map(([x, r]) => roundDoor(x, r, spring)); add(g, extrude(s, 0.36), ashlar(), 0, 0, -0.36); for (const [x, r] of list(L)) striped(g, x, 0.02, r, spring, r > 0.9 ? 0.34 : 0.27, 7, 0, false, M.trim); return [g, L]; };
+  for (const [A, B] of both ? [[q[2], q[1]], [q[0], q[3]]] : [[q[2], q[1]]]) {
+  const [g, L] = arched(A, B, women ? w => row(7, i => [(i + 0.5) * w / 7, w / 7 * 0.35]) : w => { const r = w / 5 * 0.345; return row(5, i => [(i + 0.5) * w / 5, r]); }, women ? 2.5 : both ? 2.7 : 2.15);
   if (women) { box(g, mat('#9a8671'), L - 0.8, h - 0.4, 0.1, L / 2, 0.1, -2.94); box(g, M.slot, 1.1, 2.3, 0.1, L / 2, 0.14, -2.88); } // the shaded back of the porch, with its door behind the middle arch
-  if (men || women) { flat(g, 4.2, 0.62, label(men ? 'مكان الوضوء للرجال' : 'مكان الوضوء للنساء', '700 112px "Geeza Pro","Noto Naskh Arabic",serif', '#2a211c', 1024, 160), L / 2, 4.28, 0.05); flat(g, 3.4, 0.5, label(men ? 'MEN ABLUTION' : 'WOMEN ABLUTION', '700 110px "Instrument Sans",sans-serif', '#2a211c', 1024, 150), L / 2, 3.72, 0.05); }
-  arched(q[1], e1, w => [[w / 2, 1]], 2.35); arched(e2, q[2], w => [[w / 2, 1]], 2.35);
+  if (men || women) { flat(g, 4.2, 0.62, label(men ? 'مكان الوضوء للرجال' : 'مكان الوضوء للنساء', '700 112px "Geeza Pro","Noto Naskh Arabic",serif', '#2a211c', 1024, 160), L / 2, both ? 4.26 : 4.28, 0.05).scale.setScalar(both ? 0.8 : 1); flat(g, 3.4, 0.5, label(men ? 'MEN ABLUTION' : 'WOMEN ABLUTION', '700 110px "Instrument Sans",sans-serif', '#2a211c', 1024, 150), L / 2, both ? 3.86 : 3.72, 0.05).scale.setScalar(both ? 0.8 : 1); }
+  }
+  for (const [A, B] of [[q[1], e1], [e2, q[2]], ...(both ? [[s1, q[0]], [q[3], s2]] : [])]) arched(A, B, w => [[w / 2, sides[0]]], sides[1]);
   const frame = mat('#8d6f55');
-  for (const [A, B] of [[e1, q[0]], [q[3], e2]]) { const [f, W] = facing(to, A, B), n = Math.floor((W - 1) / 1.75); for (let i = 0; i < n; i++) { const x = W / 2 + (i - (n - 1) / 2) * 1.75; box(f, frame, 0.74, 2.2, 0.05, x, 1.95, 0); box(f, M.glass, 0.5, 2.05, 0.04, x, 2.02, 0.02); box(f, frame, 0.84, 0.12, 0.14, x, 4.12, 0.02); } }
-  q.forEach((a, i) => { const b = q[(i + 1) % 4], w = Math.hypot(b[0] - a[0], b[1] - a[1]), ry = Math.atan2(a[1] - b[1], b[0] - a[0]); for (const [y, t, d] of [[0, 0.14, 0.36], [0.14, 0.16, 0.56], [0.3, 0.12, 0.74]]) box(to, M.brick, w + d, t, d, (a[0] + b[0]) / 2, h + y, (a[1] + b[1]) / 2, ry); });
+  for (const [A, B] of [[e1, s1], [s2, e2]]) { const [f, W] = facing(to, A, B), n = both ? 13 : Math.floor((W - 1) / 1.75); if (both) for (let i = 0; i < n; i++) { const x = women ? W / 2 + ((i - 6) + (i < 3 ? -0.45 : i > 9 ? 0.45 : 0)) * (W - 0.8) / 13.9 : (i + 0.5) * W / n; box(f, frame, 0.54, 1.5, 0.04, x, 1.87, 0); box(f, M.dark, 0.42, 1.4, 0.04, x, 1.92, 0.01); } else for (let i = 0; i < n; i++) { const x = W / 2 + (i - (n - 1) / 2) * 1.75; box(f, frame, 0.74, 2.2, 0.05, x, 1.95, 0); box(f, M.glass, 0.5, 2.05, 0.04, x, 2.02, 0.02); box(f, frame, 0.84, 0.12, 0.14, x, 4.12, 0.02); } }
+  q.forEach((a, i) => { const b = q[(i + 1) % 4], w = Math.hypot(b[0] - a[0], b[1] - a[1]), ry = Math.atan2(a[1] - b[1], b[0] - a[0]); for (const [y, t, d] of [[0, 0.14, 0.36], [0.14, 0.16, 0.56], [0.3, 0.12, 0.74]]) box(to, M.brick, w + d - 0.008, t, d, (a[0] + b[0]) / 2, h + y + (i % 2) * 0.004, (a[1] + b[1]) / 2, ry); });
+}
+// The small stone rooms beside Gates 4 and 5: places from the satellite picture, look from a film taken on the road. The court side is a guess
+function guardRoom(to, [x, z]) {
+  const g = new Group(), W = 4.7, D = 4, h = 3.4, frame = mat('#8d5a40'), p = new Shape(); g.position.set(x, 0, z); g.rotation.y = 0.68 + Math.PI; to.add(g); // z looks to the road
+  p.moveTo(-W / 2, 0); p.lineTo(W / 2, 0); p.lineTo(W / 2, h); p.lineTo(-W / 2, h); p.closePath(); add(g, extrude(p, D), ashlar(), 0, 0, -D / 2);
+  for (const [y, o, t] of [[0, 0.1, 0.14], [0.14, 0.2, 0.16], [0.3, 0.29, 0.12]]) box(g, M.brick, W + o * 2, t, D + o * 2, 0, h + y, 0); box(g, M.slab, W, 0.04, D, 0, h + 0.4, 0);
+  const hole = (turn, off, u, w, y, t) => { const f = new Group(); f.rotation.y = turn; g.add(f); box(f, frame, w + 0.3, t + 0.3, 0.06, u, y - 0.15, off); box(f, frame, w + 0.56, 0.2, 0.16, u, y + t + 0.04, off + 0.03); box(f, M.glass, w, t, 0.05, u, y, off + 0.03); };
+  for (const u of [-1.1, 1.1]) hole(0, D / 2, u, 0.9, 1.05, 1.35); for (const k of [-1, 1]) hole(k * Math.PI / 2, W / 2, 0, 0.9, 1.05, 1.35); hole(Math.PI, D / 2, 0, 1, 0.05, 2.25);
 }
 // The women's hall. Its size is from the satellite picture; the order of its parts is from the architects' floor plans (Madandola, Kahera and Boussaa, 2026);
-// the stone, the bands and the tall stair windows are from Adunni12's photograph of its south-east corner. The look of the other windows is a guess.
+// the stone, the bands and the tall stair windows are from Adunni12's photograph of its south-east corner. The windows on the court side and the two ends are a guess.
 function womensHall(to) {
   const H = 7.5, [nw, ne, se, sw] = [[-56, 673], [10, 650], [49, 760], [-17, 783]].map(a => at(...a, H)), [g, L] = facing(to, se, ne), W = Math.hypot(sw[0] - se[0], sw[1] - se[1]), OUT = 1.3, IN = 2.2, PLAN = 868;
   const stone = colour => { const m = ashlar().clone(); m.color.set(colour); return skin(m, 'stone'); }, low = stone('#f1ddcf'), high = stone('#dcc5b0'), pale = stone('#fbf4ea'), grey = mat('#a79c8e'), frame = mat('#96583a', { roughness: 0.7 }), jamb = mat('#5d3826', { roughness: 0.7 });
@@ -1261,7 +1419,7 @@ function womensHall(to) {
   for (const [m, y0, y1, e] of [[grey, 3.6, 4.05, 0.02], [high, 4.05, 6.95, 0], [pale, 6.95, H, 0.02]]) { solid(m, -e, L + e, -W - e, e, y0, y1); for (const [a, b] of [[0, stair], shelf]) solid(m, a - e, b + e, 0, OUT + e, y0, y1); }
   for (const [a, b, c, d] of [[0, L, -W, 0], [0, stair, 0, OUT], [...shelf, 0, OUT]]) box(g, M.tealRoof, b - a, 0.06, d - c, (a + b) / 2, H, (c + d) / 2);
   const rim = [[0, OUT], [stair, OUT], [stair, 0], [shelf[0], 0], [shelf[0], OUT], [shelf[1], OUT], [shelf[1], 0], [L, 0], [L, -W], [0, -W]];
-  rim.forEach((a, i) => { const b = rim[(i + 1) % rim.length], w = Math.abs(b[0] - a[0]), d = Math.abs(b[1] - a[1]); for (const [y, t, k] of [[0, 0.16, 0.36], [0.16, 0.18, 0.62], [0.34, 0.14, 0.86]]) box(g, M.brick, w + k, t, d + k, (a[0] + b[0]) / 2, H + y, (a[1] + b[1]) / 2); });
+  rim.forEach((a, i) => { const b = rim[(i + 1) % rim.length], w = Math.abs(b[0] - a[0]), d = Math.abs(b[1] - a[1]); for (const [y, t, k] of [[0, 0.16, 0.36], [0.16, 0.18, 0.62], [0.34, 0.14, 0.86]]) box(g, M.brick, w + k, t, d + k, (a[0] + b[0]) / 2, H + y + (i % 2) * 0.004, (a[1] + b[1]) / 2); });
   // Verandas under the upper floor, on square posts: ten on the court side, five at the south end
   solid(M.pink, 0, shelf[0], -W, 0, 0.02, 0.16); for (let i = 1; i <= 10; i++) box(g, M.cream, 0.36, 3.5, 0.36, stair + (shelf[0] - stair) * i / 11, 0.1, -0.2); for (let i = 0; i < 5; i++) box(g, M.cream, 0.36, 3.5, 0.36, 0.2, 0.1, -W + 0.2 + (W - foot) * i / 5);
   const one = (f, x, y, w, t, z = 0) => { box(f, frame, w + 0.36, t + 0.36, 0.1, x, y - 0.18, z + 0.02); box(f, frame, w + 0.62, 0.16, 0.2, x, y + t + 0.1, z + 0.05); box(f, M.glass, w, t, 0.06, x, y, z + 0.06); box(f, M.slot, 0.05, t, 0.05, x, y, z + 0.09); };
@@ -1271,8 +1429,23 @@ function womensHall(to) {
   for (const [y, t] of [[0.4, 3.05], [4.35, 2.4]]) { box(g, jamb, 0.74, t + 0.1, 0.08, stair / 2, y - 0.05, OUT); box(g, M.glass, 0.5, t, 0.06, stair / 2, y, OUT + 0.02); for (let i = 0; i <= 4; i++) box(g, M.greyRoof, 0.5, 0.05, 0.05, stair / 2, y + (t - 0.05) * i / 4, OUT + 0.04); }
   { const [f] = facing(to, sw, se); for (const v of [887, 832, 773, 715]) one(f, W * (918 - v) / 323, 4.75, 1.2, 1.4); door(f, W - foot - 1.4, -IN); }
   { const [f] = facing(to, ne, nw); for (const v of [715, 773, 832, 887]) one(f, W * (v - 595) / 323, 4.75, 1.2, 1.4); }
-  { const [f, D] = facing(to, nw, sw), n = p => D * (p - 1024) / PLAN; for (const p of [1250, 1335, 1420, 1505, 1590, 1675]) one(f, n(p), 1, 1.3, 1.6); for (const p of [1169, 1253, 1337, 1421, 1505, 1589, 1672, 1757, 1851]) one(f, n(p), 4.75, 1.3, 1.4);
-    for (const p of [1166, 1759]) { for (const k of [-1, 1]) box(f, low, 0.25, 3.2, 2.7, n(p) + k * 1.0, 0, 1.35); box(f, M.cream, 2.3, 0.22, 2.8, n(p), 3.2, 1.4); box(f, M.brick, 2.5, 0.18, 3, n(p), 3.42, 1.4); door(f, n(p), 0); for (let i = 0; i < 2; i++) box(f, M.pink, 1.75, 0.16, 0.35, n(p), i * 0.16, 2.85 - i * 0.35); } }
+  // The west front, measured from a film taken on the road (SirVick TV, 2023), with the camera solved from three minarets. A wall hides its south end, which here mirrors the north
+  { const [f, D] = facing(to, nw, sw), white = M.plainWhite, tint = mat('#3b2f29', { roughness: 0.3 }), first = 8.85, pitch = 2.5, R = 0.94, UP = 6.6 - R, half = Math.asin(0.8 / R);
+    const cut = (r0, r1, a, b) => { const q = new Shape(); q.absarc(0, 0, r1, a, b, false); q.absarc(0, 0, r0, b, a, true); q.closePath(); return q; };
+    for (let i = 0; i < 8; i++) { const x = first + i * pitch, q = new Shape(), spring = UP + R * Math.cos(half); q.moveTo(-0.8, 5); q.lineTo(0.8, 5); q.lineTo(0.8, spring); q.absarc(0, UP, R, Math.PI / 2 - half, Math.PI / 2 + half, false); q.closePath(); add(f, new ShapeGeometry(q), tint, x, 0, 0.03);
+      for (let k = 0; k < 5; k++) { const t = Math.PI / 2 - half - 0.06 + (half + 0.06) * 2 * k / 5, e = (half + 0.06) * 0.4; add(f, extrude([cut(R + 0.02, R + 0.34, t, t + e)], 0.1), k % 2 ? M.cream : M.brick, x, UP, 0); }
+      add(f, extrude([cut(R - 0.05, R + 0.02, Math.PI / 2 - half, Math.PI / 2 + half)], 0.08), white, x, UP, 0);
+      for (const u of [-0.8, -0.27, 0.27, 0.8]) box(f, white, 0.05, spring - 5, 0.07, x + u, 5, 0.04); for (const y of [4.98, spring - 0.03]) box(f, white, 1.65, 0.05, 0.08, x, y, 0.04);
+      for (const k of [-1, 1]) { const o = box(f, white, 0.04, 0.5, 0.06, 0, 0, 0); o.position.set(x + k * 0.2, spring + 0.21, 0.05); o.rotation.z = -k * 0.75; }
+      if (i < 7) box(f, M.cream, pitch - 1.86, 0.3, 0.1, x + pitch / 2, spring - 0.16, 0.03); }
+    for (const x of [first - 1.1, first + 7 * pitch + 1.1]) box(f, M.cream, 0.36, 0.3, 0.1, x, 6.0, 0.03);
+    for (const x of [6.4, D - 6.4]) { box(f, tint, 1.6, 1.62, 0.04, x, 5, 0.02); for (const u of [-0.8, -0.27, 0.27, 0.8]) box(f, white, 0.05, 1.62, 0.07, x + u, 5, 0.04); for (const y of [4.98, 6.6]) box(f, white, 1.65, 0.05, 0.08, x, y, 0.04); }
+    flat(f, 1.65, 0.36, label('LIBRARY', '800 120px "Instrument Sans",sans-serif', '#1d1a18', 640, 140), 6.4, 7.18, 0.06);
+    { const o = add(f, new CylinderGeometry(0.34, 0.34, 0.06, 30), jamb, 11.6, 3.83, 0.04); o.rotation.x = Math.PI / 2; const c = add(f, new CylinderGeometry(0.28, 0.28, 0.06, 30), M.cream, 11.6, 3.83, 0.06); c.rotation.x = Math.PI / 2; flat(f, 0.42, 0.36, label('محمد', '700 210px "Diwan Thuluth","Geeza Pro",serif', '#4a2a1a', 256, 220), 11.6, 3.83, 0.1); }
+    box(f, mat('#6d6a5c'), 2.3, 0.52, 0.06, 16.6, 3.57, 0.03); flat(f, 2.1, 0.46, label('مصلى النساء', '700 130px "Geeza Pro","Noto Naskh Arabic",serif', '#f6f2e8', 760, 170), 16.6, 3.83, 0.08);
+    for (let i = 1; i < 7; i++) one(f, first + i * pitch, 1, 1.5, 1.75);
+    // Two porches with a striped arch under a brown cornice, over the doors
+    for (const x of [6.4, D - 6.4]) { const q = new Shape(), h = 3.85; q.moveTo(-1.45, 0); q.lineTo(1.45, 0); q.lineTo(1.45, h); q.lineTo(-1.45, h); q.closePath(); q.holes = [roundDoor(0, 0.88, 2.25)]; add(f, extrude(q, 0.3), low, x, 0, 2.3); striped(f, x, 2.62, 0.88, 2.25, 0.32, 7, 0, false, M.trim); for (const k of [-1, 1]) box(f, low, 0.25, h, 2.3, x + k * 1.325, 0, 1.15); box(f, M.slab, 2.9, 0.1, 2.6, x, h - 0.1, 1.3); for (const [y, e, t] of [[h, 0.14, 0.14], [h + 0.14, 0.34, 0.16]]) box(f, M.brick, 2.9 + e, t, 2.6 + e / 2, x, y, 1.3 + e / 4); door(f, x, 0); for (let i = 0; i < 2; i++) box(f, M.pink, 1.75, 0.16, 0.35, x, i * 0.16, 2.95 - i * 0.35); } }
 }
 // The mosque's Administrative Block beside Sheikh Alimi Gate, from a film of 2026: two floors of brown windows, a patterned frieze, and a small guard house at its north end
 function adminBlock(to) {
@@ -1288,55 +1461,71 @@ function adminBlock(to) {
   const x = L * 0.84; box(g, M.cream, 3, 0.4, 1.7, x, 3.05, 0.85); box(g, M.brick, 3.3, 0.2, 2, x, 3.45, 0.85); for (const e of [-1.2, 0.5, 1.2]) box(g, M.cream, 0.32, 3.05, 0.32, x + e, 0, 1.45); box(g, M.slot, 1.1, 2.3, 0.05, x + 0.3, 0.1, 0.03); box(g, M.pink, 3.4, 0.14, 2, x, 0, 1);
   { const b = new Group(); b.position.set(-3.4, 0, -2.2); g.add(b); const p = new Shape(); p.moveTo(-2, 0); p.lineTo(2, 0); p.lineTo(2, 3.5); p.lineTo(-2, 3.5); p.closePath(); add(b, extrude(p, 3.2), ashlar(), 0, 0, -1.6); for (const [o, y] of [[0.15, 3.45], [0.4, 3.6]]) box(b, M.brick, 4 + o * 2, 0.17, 3.2 + o * 2, 0, y, 0); add(b, new ShapeGeometry(new Shape(roundDoor(0.9, 0.5, 2.1).getPoints())), M.slot, 0, 0, 1.63); box(b, frame, 1.25, 1.6, 0.08, -0.8, 1.1, 1.62); box(b, M.glass, 0.95, 1.3, 0.06, -0.8, 1.25, 1.66); }
 }
-function setting(scene) {
+// The mosque's court stands about 0.6 m above the roads round it: its gates have steps or a ramp, and a film taken on the road shows its houses that much higher over the wall
+const COURT = 0.6;
+// The court's edge, drawn in behind the wall where the wall stands on the plot's own line
+const courtEdge = () => { const p = px(PLOT), E = p.map((a, i) => { const c = p[(i + 1) % p.length], l = Math.hypot(c[0] - a[0], c[1] - a[1]), u = (c[0] - a[0]) / l, v = (c[1] - a[1]) / l, d = i < 6 ? 0 : 3; return [a[0] - v * d, a[1] + u * d, u, v]; }); return E.map((e, i) => { const f = E[(i + E.length - 1) % E.length], k = f[2] * e[3] - f[3] * e[2], t = ((e[0] - f[0]) * e[3] - (e[1] - f[1]) * e[2]) / k; return Math.abs(k) < 0.02 ? [e[0], e[1]] : [f[0] + f[2] * t, f[1] + f[3] * t]; }); };
+function setting(scene, art) {
+  const raised = new Group(); raised.position.y = COURT; scene.add(raised);
   const g = ground(scene, M.ground, row(48, i => [Math.cos(i / 24 * Math.PI) * 780, Math.sin(i / 24 * Math.PI) * 780]).reverse(), -0.06); g.castShadow = false;
   ground(scene, M.forecourt, px(YARD), 0);
   ROADS.forEach((r, i) => strip(scene, M.road, px(r), i < 2 ? 15 : i < 4 ? 11 : 6, 0.02 + i * 0.002));
-  for (const r of ROADS.slice(0, 2)) strip(scene, M.path, px(r), 0.9, 0.06);
+  strip(scene, M.path, px(ROADS[1]), 0.9, 0.06);
+  // The market road's low kerbed middle, with its gaps before the north gate and past the junction, from the satellite picture and a film of December 2026
+  { const l = px(ROADS[0]), stones = [], shut = [[684, 727], [818, 870]].map(q => q.map(v => (v - 433) * 0.2953)); l.slice(1).forEach(([c, d], i) => { const [a, b] = l[i], L = Math.hypot(c - a, d - b), n = Math.round(L / 1.2); for (let k = 0; k < n; k++) { const t = (k + 0.5) / n, x = a + (c - a) * t; if (shut.every(([u, v]) => x < u || x > v)) stones.push([x, 0.1, b + (d - b) * t, L / n * 0.995, 1, 1, Math.atan2(b - d, c - a)]); } }); many(scene, new BoxGeometry(1, 0.24, 1.6), M.concrete, stones); }
   // The road between mosque and palace
-  strip(scene, M.road, px(SQUARE), 11, 0.03); ground(scene, M.earth, ragged(FIELD), 0.035); ground(scene, M.forecourt, ragged([[556, 700], [628, 690], [606, 780], [640, 900], [585, 860], [520, 772]]), 0.028);
+  strip(scene, M.road, px(SQUARE), 11, 0.03); ground(scene, M.earth, ragged(FIELD), 0.035); ground(scene, M.forecourt, ragged([[556, 700], [628, 690], [606, 780], [640, 900], [568, 868], [512, 786], [520, 768]]), 0.028);
   // The mosque's plot: paving, lawns, boundary wall with its black and white kerb
-  ground(scene, M.court, px(PLOT), 0.08);
-  plots(scene);
-  const gates = px([[484, 733], [571, 565], [367, 389], [166, 478], [158, 466], [24, 599], [14, 585], [8, 808], [367, 378], [364, 352]]), clear = (x, z) => gates.every(([a, b]) => Math.hypot(a - x, b - z) > 9.4);
+  ground(scene, M.court, px(PLOT), 0.08); block(scene, M.concrete, M.court, courtEdge(), COURT + 0.08);
+  plots(raised);
+  const gates = px([[486.7, 721], [571, 565], [370, 380], [166, 478], [158, 466], [20, 601], [10, 588], [8.8, 799], [367, 378], [364, 352]]), clear = (x, z) => gates.every(([a, b]) => Math.hypot(a - x, b - z) > 10);
   const verge = px([[-130, 697], [-9, 598], [324, 332]]), east = px([[398, 342], [616, 429]]);
   ground(scene, M.court, px([[0, 612], [335, 346], [328, 337], [-5, 603]]), 0.08); ground(scene, M.court, px([[395, 352], [612, 438], [615, 433], [397, 346]]), 0.08);
   for (const l of [verge, east]) strip(scene, M.concrete, l.map(([x, z]) => [x - (l === verge ? 1.4 : -0.6), z - 1.9]), 3, 0.05);
-  boundary(scene, [verge, east, px([...PLOT.slice(6), PLOT[0]])], clear);
+  boundary(scene, [px([[-101, 763], [-124, 748], [-121, 690.5], [-9, 598], [324, 332]]), east, px(PLOT.slice(6, -2))], clear); // at the west corner the wall turns in behind an open paved corner, as the satellite picture and SirVick TV's film show
+  ground(scene, M.forecourt, px([[-121, 689], [-131, 697], [-152, 722], [-127, 750]]), 0.06);
   const kerb = new CatmullRomCurve3(px([[612, 470], [590, 600], [558, 730], [480, 758], [330, 792], [160, 828]]).map(p => new Vector3(p[0], 0, p[1]))).getSpacedPoints(190), k = many(scene, new BoxGeometry(0.98, 0.2, 0.22), mat('#ffffff'), kerb.slice(1).map((p, i) => [(p.x + kerb[i].x) / 2, 0.12, (p.z + kerb[i].z) / 2, 1, 1, 1, Math.atan2(kerb[i].z - p.z, p.x - kerb[i].x)])), c = new Color();
   for (let i = 0; i < 190; i++) k.setColorAt(i, c.set(i % 2 ? '#22211f' : '#f0efec'));
   // Ablution houses, offices, fountain and the checkered awning
-  washHouse(scene, [[205, 444], [262, 396], [284, 420], [228, 468]], true); washHouse(scene, [[60, 564], [122, 514], [140, 540], [82, 588]]); washHouse(scene, [[52, 822], [52, 788], [130, 788], [130, 822]], false, true); womensHall(scene);
-  for (const [p, h] of [[[[568, 548], [594, 468], [606, 472], [584, 552]], 7.2], [[[-48, 651], [1, 625], [10, 650], [-48, 671]], 4.2]]) { const q = p.map(a => at(...a, h)); block(scene, ashlar(), h > 7.3 ? M.tealRoof : M.slab, q, h); q.forEach((a, i) => { const b = q[(i + 1) % q.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]), ry = Math.atan2(a[1] - b[1], b[0] - a[0]); box(scene, M.brick, L + 0.5, 0.35, 0.5, (a[0] + b[0]) / 2, h, (a[1] + b[1]) / 2, ry); }); }
-  adminBlock(scene);
-  for (const [a, b] of [[-40, 690], [-2, 672], [3, 700], [30, 740]]) { const [x, z] = at(a, b, 7.9); box(scene, M.plainWhite, 1, 0.75, 0.42, x, 7.5, z, 0.34); const o = add(scene, new CylinderGeometry(0.26, 0.26, 0.03, 16).rotateX(Math.PI / 2), M.dark, x - 0.08 + 0.07, 7.9, z + 0.22, 0.34); o.castShadow = false; } // cooling units on the women's hall
+  washHouse(raised, [[205, 444], [262, 396], [284, 420], [228, 468]], true); washHouse(raised, [[60, 564], [122, 514], [140, 540], [82, 588]], true, false, true); guardRoom(raised, at(147, 505, 3.6)); guardRoom(raised, at(52, 585, 3.6)); washHouse(raised, [[58, 781], [136, 781], [136, 813], [58, 813]], false, true, true); for (const [a, b] of [[143, 783], [144, 791], [144.5, 799]]) { const [x, z] = at(a, b, 1), t = mat('#1b1c1e', { roughness: 0.45 }); add(raised, new CylinderGeometry(1.05, 1.05, 1.9, 28), t, x, 1.25, z); add(raised, new CylinderGeometry(0.32, 1.05, 0.42, 28), t, x, 2.41, z); add(raised, new CylinderGeometry(0.3, 0.3, 0.12, 20), t, x, 2.68, z); box(raised, M.concrete, 2.3, 0.3, 2.3, x, 0, z); } // water tanks behind it, as filmed from the palace side
+  womensHall(raised);
+  for (const [p, h] of [[[[568, 548], [594, 468], [606, 472], [584, 552]], 7.2], [[[-48, 651], [1, 625], [10, 650], [-48, 671]], 4.2]]) { const q = p.map(a => at(...a, h)); block(raised, ashlar(), h > 7.3 ? M.tealRoof : M.slab, q, h); q.forEach((a, i) => { const b = q[(i + 1) % q.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]), ry = Math.atan2(a[1] - b[1], b[0] - a[0]); box(raised, M.brick, L + 0.5, 0.35, 0.5, (a[0] + b[0]) / 2, h + (i % 2) * 0.006, (a[1] + b[1]) / 2, ry); }); }
+  { const [f, L] = facing(raised, at(-82, 736, 6.5), at(-101, 765, 6.5)); for (let i = 0; i < 4; i++) { const x = 2.6 + i * 2.55; if (x + 1.1 < L) { box(f, M.slot, 2.2, 0.75, 0.04, x, 2.85, 0.01); many(f, new TorusGeometry(0.24, 0.025, 4, 8), M.greyRoof, row(4, k => [x - 0.8 + k * 0.53, 3.22, 0.05])); } } } // the generator house: high, blank, with wide low openings behind iron stars
+  adminBlock(raised);
+  for (const [a, b] of [[-40, 690], [-2, 672], [3, 700], [30, 740]]) { const [x, z] = at(a, b, 7.9); box(raised, M.plainWhite, 1, 0.75, 0.42, x, 7.5, z, 0.34); const o = add(raised, new CylinderGeometry(0.26, 0.26, 0.03, 16).rotateX(Math.PI / 2), M.dark, x - 0.08 + 0.07, 7.9, z + 0.22, 0.34); o.castShadow = false; } // cooling units on the women's hall
   // The generator house at the plot's west corner, and the three-sided room against Sheikh Alimi Gate
-  for (const [q, h, lip] of [[[[-151.6, 48.5], [-135.7, 58.4], [-142.3, 68.7], [-157.6, 58.5]], 4, M.brick], [[[550, 588], [574, 594], [563, 628]].map(a => at(...a, 3.6)), 3.6, M.cream]]) { block(scene, ashlar(), M.slab, q, h); q.forEach((a, i) => { const b = q[(i + 1) % q.length]; box(scene, lip, Math.hypot(b[0] - a[0], b[1] - a[1]) + 0.2, 0.4, 0.35, (a[0] + b[0]) / 2, h - 0.05, (a[1] + b[1]) / 2, Math.atan2(a[1] - b[1], b[0] - a[0])); }); }
+  for (const [q, h, lip] of [[[[-81, 732], [-34, 766], [-51, 794], [-100, 761]].map(a => at(a[0] - 1, a[1] + 4, 6.5)), 6.5, M.concrete], [[[550, 588], [574, 594], [563, 628]].map(a => at(...a, 3.6)), 3.6, M.cream]]) { block(raised, ashlar(), M.slab, q, h); q.forEach((a, i) => { const b = q[(i + 1) % q.length]; box(raised, lip, Math.hypot(b[0] - a[0], b[1] - a[1]) + 0.2, h > 5 ? 0.1 : 0.4, 0.35, (a[0] + b[0]) / 2, h - 0.05 + (i % 2) * 0.006, (a[1] + b[1]) / 2, Math.atan2(a[1] - b[1], b[0] - a[0])); }); }
   // The big screen that stands behind the wall by Gate 6
-  { const [g, L] = facing(scene, [-27, -54.5], [-33.3, -51.9]); box(g, M.slot, L, 4.2, 0.35, L / 2, 3.6, 0); box(g, mat('#1b1c20', { roughness: 0.45 }), L - 0.12, 4.08, 0.02, L / 2, 3.66, 0.19); for (const x of [0.8, L / 2, L - 0.8]) box(g, M.greyRoof, 0.25, 3.6, 0.25, x, 0, 0); }
+  { const [g, L] = facing(raised, [-27, -54.5], [-33.3, -51.9]); box(g, M.slot, L, 4.2, 0.35, L / 2, 3.6, 0); box(g, mat('#1b1c20', { roughness: 0.45 }), L - 0.12, 4.08, 0.02, L / 2, 3.66, 0.19); for (const x of [0.8, L / 2, L - 0.8]) box(g, M.greyRoof, 0.25, 3.6, 0.25, x, 0, 0); }
   for (const [fx, fz, big] of [[...at(228, 645, 1.5), 1], [...at(57, 704, 1.5), 0.78]]) {
     // Curved granite steps between four piers, round an eight-sided slatted cone
-    const g = new Group(); g.position.set(fx, 0, fz); g.scale.setScalar(big); g.rotation.y = 0.337; scene.add(g); const slats = mat('#ffffff', { map: painted(512, 32, (c, w, h) => { c.fillStyle = '#6e6a70'; c.fillRect(0, 0, w, h); c.fillStyle = '#4a474d'; for (let i = 0; i < 64; i++) c.fillRect(i * 8, 0, 1.6, h); }) });
+    const g = new Group(); g.position.set(fx, 0, fz); g.scale.setScalar(big); g.rotation.y = 0.337; raised.add(g); const slats = mat('#ffffff', { map: painted(512, 32, (c, w, h) => { c.fillStyle = '#6e6a70'; c.fillRect(0, 0, w, h); c.fillStyle = '#4a474d'; for (let i = 0; i < 64; i++) c.fillRect(i * 8, 0, 1.6, h); }) });
     const turn = (m, r0, r1, h, y, n = 40) => add(g, new CylinderGeometry(r1, r0, h, n).rotateY(Math.PI / n), m, 0, y + h / 2, 0);
     turn(M.pink, 5, 5, 0.12, 0.02); turn(M.granite, 3.9, 3.9, 0.72, 0.1); turn(M.granite, 3.35, 3.35, 1.25, 0.1); turn(M.slot, 3.05, 3.05, 0.03, 1.33); turn(M.greyRoof, 2.35, 2.35, 0.42, 1.2, 8); turn(slats, 2.4, 1, 0.62, 1.62, 8); turn(M.greyRoof, 0.85, 0.85, 0.34, 2.24, 24);
     for (let i = 0; i < 4; i++) { const q = new Group(); q.rotation.y = Math.PI / 4 + i * Math.PI / 2; g.add(q); box(q, M.granite, 0.5, 1.5, 1.35, 0, 0.1, 3.55); }
   }
   // The awning: seven bays by four, less two by two at its south-west corner, in brown and cream cloth
-  { const cell = (i, j) => at(98 + i * 15.57 + j * 8.75, 714 - i * 5.57 + j * 24.25, 3.5), on = (i, j) => i >= 0 && j >= 0 && i < 7 && j < 4 && !(i < 2 && j > 1), cap = new ConeGeometry(Math.SQRT1_2, 1, 4, 1, true).rotateY(Math.PI / 4), all = row(28, n => [n % 7, Math.floor(n / 7)]).filter(q => on(...q));
-    for (const [k, m] of [[0, '#8c7068'], [1, '#e9e3d8']]) many(scene, cap, mat(m, { side: DoubleSide }), all.filter(([i, j]) => (i + j) % 2 === k).map(([i, j]) => { const [x, z] = cell(i + 0.5, j + 0.5); return [x, 3.85, z, 4.9, 0.9, 7.6, 0.345]; }));
-    many(scene, new CylinderGeometry(0.06, 0.06, 3.4), M.slot, row(40, n => [n % 8, Math.floor(n / 8)]).filter(([i, j]) => on(i, j) || on(i - 1, j) || on(i, j - 1) || on(i - 1, j - 1)).map(q => { const [x, z] = cell(...q); return [x, 1.7, z]; })); }
+  { const cell = (i, j) => at(98 + i * 15.57 + j * 8.75, 714 - i * 5.57 + j * 24.25, 3.5), on = (i, j) => i >= 0 && j >= 0 && i < 7 && j < 4 && !(i < 2 && j > 1), cap = (() => { const o = new PlaneGeometry(1, 1, 8, 10).rotateX(-Math.PI / 2), v = o.attributes.position; for (let i = 0; i < v.count; i++) { const a = v.getX(i) * 2, b = v.getZ(i) * 2; v.setY(i, (1 - a * a) ** 0.8 * (1 - b ** 4) - 0.4 - 0.12 * (1 - b * b) * a ** 4); } o.computeVertexNormals(); return o; })(), all = row(28, n => [n % 7, Math.floor(n / 7)]).filter(q => on(...q));
+    for (const [k, m] of [[0, '#85707a'], [1, '#e2d9cb']]) many(raised, cap, mat(m, { side: DoubleSide }), all.filter(([i, j]) => (i + j) % 2 === k).map(([i, j]) => { const [x, z] = cell(i + 0.5, j + 0.5); return [x, 3.85, z, 4.9, 0.9, 7.6, 0.345]; }));
+    many(raised, new CylinderGeometry(0.06, 0.06, 3.4), M.greyRoof, row(40, n => [n % 8, Math.floor(n / 8)]).filter(([i, j]) => on(i, j) || on(i - 1, j) || on(i, j - 1) || on(i - 1, j - 1)).map(q => { const [x, z] = cell(...q); return [x, 1.7, z]; })); }
+  for (const q of [[[205, 444], [262, 396], [284, 420], [228, 468]], [[60, 564], [122, 514], [140, 540], [82, 588]], [[52, 822], [52, 788], [130, 788], [130, 822]], [[568, 548], [594, 468], [606, 472], [584, 552]], [[-56, 673], [10, 650], [49, 760], [-17, 783]]]) block(scene, ashlar(), M.slab, q.map(a => at(...a, 5)), COURT + 0.05);
+  block(scene, ashlar(), M.slab, [[-151.6, 48.5], [-135.7, 58.4], [-142.3, 68.7], [-157.6, 58.5]], COURT + 0.05); block(scene, ashlar(), M.slab, [[550, 588], [574, 594], [563, 628]].map(a => at(...a, 3.6)), COURT + 0.05);
   // The gates
-  const face = 0.337; [[484, 741, face - 0.1, 'باب الشيخ ذو القرنين الغمبري', 'SHEIKH SULU GAMBARI GATE', 2], [571.1, 574.9, 1.309, 'باب الشيخ عالم', 'SHEIKH ALIMI GATE', 1], [367, 397, 0.05, 'باب الدكتور أبوبكر سركي', 'DR. ABUBAKAR SARAKI GATE', 6], [168, 487, 0.7, 'باب الشيخ آدم عبد الله الإلوري', 'SHEIKH ADAM ABDULLAHI AL-ILORY GATE', 5], [24, 608, 0.7, 'باب الشيخ محمد كمال الدين', 'SHEIKH MOHAMMAD KAMALDEEN GATE', 4], [8, 815, Math.PI / 2, '', '', 3]].forEach(([a, b, ...q]) => mosqueGate(scene, at(a, b, 7), ...q));
-  kofar(scene, at(126, 862, 8.6), Math.PI / 2, 'KOFAR SHEIKH ALIMI'); kofar(scene, at(656, 508, 8), -0.28, 'KOFAR SHEIKH ABDULSALAMI'); shitta(scene); lane(scene); lanePast(scene);
-  palms(scene, [[180, 498, 6], [240, 542, 6], [270, 522, 5.5], [288, 462, 6], [330, 500, 5], [350, 494, 5], [322, 562, 6.5], [350, 662, 6], [342, 692, 5.5], [332, 720, 5.5], [402, 694, 5], [420, 688, 5.5], [382, 745, 6], [490, 418, 6], [522, 488, 5], [520, 466, 5], [70, 754, 7], [160, 664, 5.5], [535, 672, 5], [505, 678, 4.5], [305, 618, 4.5]].map(([a, b, h]) => [...at(a, b, 4), h]));
-  trees(scene, [[300, 392, 4, 4], [318, 400, 4.6, 4], [240, 496, 3.2, 2.6], [210, 486, 2, 2], [268, 576, 2.8, 2.6], [332, 458, 1.8, 2], [440, 420, 2.2, 2.2], [466, 406, 2.2, 2.2], [405, 388, 2.2, 2.2], [425, 722, 3.8, 3.2], [280, 718, 2.2, 2.2], [304, 680, 1.9, 2], [258, 664, 1.9, 2], [137, 608, 1.8, 2], [38, 650, 2.6, 2.4], [42, 672, 2.4, 2.4], [300, 764, 2, 2], [215, 608, 2, 1.6], [240, 692, 1.8, 1.8], [525, 672, 1.5, 1.8]].map(([a, b, r, h]) => [...at(a, b, 3), r, h]), 3);
-  for (const [a, b, l, r] of [[208, 590, 14, 1.35], [152, 663, 12, -0.3], [105, 690, 11, -0.3], [248, 712, 12, 1.2], [268, 766, 5, 1.4], [265, 632, 5, -0.3], [308, 618, 7, -0.3], [385, 432, 13, 1.35]]) { const [x, z] = at(a, b, 1); const g = new Group(), n = Math.round(l / 1.1); g.position.set(x, 0, z); g.rotation.y = -r - 0.05; scene.add(g);
-    const o = box(g, M.hedge, l, 1.1, 1.7, 0, 0.08, 0), u = o.geometry.attributes.uv; for (let i = 0; i < u.count; i++) u.setX(i, u.getX(i) * (i < 8 ? 0.6 : l / 2.4));
-    const top = many(g, leafShell(), M.leaves, row(Math.round(l / 0.55) * 3, i => [(Math.floor(i / 3) + 0.5) * 0.55 - l / 2, 1.1, (i % 3 - 1) * 0.6, 0.42, 0.2, 0.42, i])); const tint = new Color(); for (let i = 0; i < top.count; i++) top.setColorAt(i, tint.set(['#5f9238', '#74a746', '#4f7f30', '#86b552'][i * 7 % 4])); top.userData.web = true; top.castShadow = false;
-    for (const k of [0, 1]) many(g, new BoxGeometry(1, 0.2, 0.2), mat(k ? '#d9bf83' : '#633a2c'), row(n * 2, i => [((i % n) + 0.5) * l / n - l / 2, 0.16, i < n ? 1.1 : -1.1, l / n]).filter((_, i) => (i + (i >= n ? 1 : 0)) % 2 === k)); }
+  const face = 0.337; [[486, 731.2, face, 'باب الشيخ ذو القرنين الغمبري', 'SHEIKH SULU GAMBARI GATE', 2], [571.1, 574.9, 1.309, 'باب الشيخ عالم', 'SHEIKH ALIMI GATE', 1], [369.2, 390, face + Math.PI, 'باب الدكتور أبوبكر سركي', 'DR. ABUBAKAR SARAKI GATE', 6], [168, 487, 0.7 + Math.PI, 'باب الشيخ آدم عبد الله الإلوري', 'SHEIKH ADAM ABDULLAHI AL-ILORY GATE', 5], [19.4, 611.2, 0.76 + Math.PI, 'باب الشيخ محمد كمال الدين', 'SHEIKH MUHAMMAD KAMALDEEN GATE', 4], [8, 809.2, 0, 'باب الإمام محمد الثاني', 'IMAM MUHAMMAD THANI GATE', 3]].forEach(([a, b, ...q]) => mosqueGate(scene, art, at(a, b, 7), ...q));
+  kofar(scene, at(126, 862, 8.6), Math.PI / 2, 'KOFAR SHEIKH ALIMI'); kofar(scene, at(656, 508, 8), -0.28, 'KOFAR SHEIKH ABDULSALAMI', true); pavedWall(scene); shitta(scene); lane(scene); lanePast(scene);
+  palms(raised, [...[[33, -40.5, 6], [15.3, -32.3, 5], [22, -32.3, 5], [0.4, -46.8, 5.5], [0.2, -40, 5.5], [-14, -30.6, 5], [-20.6, -30.6, 5.5], [-30.2, -14.9, 6.5], [-30, -38, 5.5], [-30, -46.4, 6], [-40.5, -30.2, 5.5], [-53.8, -30.2, 6], [-30.2, 18, 6], [-42, 33.2, 6], [-38.5, 0.9, 4.5], [-66.5, -36, 5.5], [-83.7, 0.8, 5.5], [-13.4, 31.2, 5], [-20.3, 31.4, 5.5], [-30, 42.5, 6], [20, 31.6, 5], [32.7, -15.9, 5], [33.2, -22.3, 5]].map(([e, u, h]) => [...onCourt(e, u), h]), [...at(70, 754, 4), 7]]);
+  trees(raised, [...COURT_TREES.map(([e, u, r, h]) => [...onCourt(e, u), r, h]), ...[[38, 650, 2.6, 2.4], [42, 672, 2.4, 2.4]].map(([a, b, r, h]) => [...at(a, b, 3), r, h])], 3);
+  // Hedged beds of the court: middle, length east to west or north to south, width
+  for (const [e, u, l, w, turn] of [[-65.8, -17, 17.2, 3.6, 1], [-66.2, 19.4, 16.2, 4, 1], [-40.1, 1.1, 11.4, 3.2, 0], [-53.4, 1.4, 6.8, 3.2, 0], [0.6, -43.6, 13.4, 3.2, 1], [-66.8, -35.4, 10.2, 3.8, 1], [-83, 1.4, 15.2, 3.8, 0], [-103.7, 1.4, 11, 2.6, 0]]) { const [x, z] = onCourt(e, u); const g = new Group(), n = Math.round(l / 0.62); g.position.set(x, 0, z); g.rotation.y = 0.337 + (turn ? Math.PI / 2 : 0); raised.add(g);
+    // A clipped hedge round the rim, bare soil and palms inside
+    box(g, mat('#4a3628'), l, 0.14, w, 0, 0.04, 0); const T = 0.95; for (const [bl, bw, bx, bz] of [[l - 0.5, T, 0, w / 2 - 0.25 - T / 2], [l - 0.5, T, 0, T / 2 + 0.25 - w / 2], [T, w - 0.5 - T * 2, l / 2 - 0.25 - T / 2, 0], [T, w - 0.5 - T * 2, T / 2 + 0.25 - l / 2, 0]]) {
+      const o = box(g, M.hedge, bl, 1.05, Math.max(bw, 0.05), bx, 0.08, bz), u = o.geometry.attributes.uv; for (let i = 0; i < u.count; i++) u.setX(i, u.getX(i) * Math.max(0.5, (bl > bw ? bl : bw) / 2.4)); }
+    const top = many(g, leafShell(), M.leaves, row(Math.round(l / 0.55) * 4, i => [(Math.floor(i / 4) + 0.5) * 0.55 - l / 2 + 0.1, 1.06, [-1, -0.62, 0.62, 1][i % 4] * (w / 2 - 0.42), 0.4, 0.18, 0.4, i])); const tint = new Color(); for (let i = 0; i < top.count; i++) top.setColorAt(i, tint.set(['#5f9238', '#74a746', '#4f7f30', '#86b552'][i * 7 % 4])); top.userData.web = true; top.castShadow = false;
+    const m = Math.max(2, Math.round(w / 0.62)), side = [...row(n * 2, i => [((i % n) + 0.5) * l / n - l / 2, 0.16, i < n ? w / 2 : -w / 2, l / n]), ...row(m * 2, i => [i < m ? l / 2 : -l / 2, 0.16, ((i % m) + 0.5) * w / m - w / 2, w / m, 1, 1, Math.PI / 2])];
+    for (const k of [0, 1]) many(g, new BoxGeometry(1, 0.2, 0.2), mat(k ? '#d9bf83' : '#633a2c'), side.filter((_, i) => i % 2 === k)); }
   // Solar street lights, as they stand along the road and the court
-  const lamps = [[596, 655], [595, 769.5], [541, 770], [470, 780], [420, 796], [360, 808], [300, 818], [240, 826], [560, 860], [598, 880], [345, 636], [280, 640], [240, 640], [360, 480], [455, 700], [500, 690]].map(p => at(...p));
-  many(scene, new CylinderGeometry(0.06, 0.09, 6.4, 8), M.greyRoof, lamps.map(([x, z]) => [x, 3.2 + lift(x, z), z])); many(scene, new BoxGeometry(1.5, 0.06, 0.95).rotateX(0.3), M.slot, lamps.map(([x, z], i) => [x, 6.5 + lift(x, z), z, 1, 1, 1, i])); many(scene, new BoxGeometry(0.2, 0.09, 0.8).translate(0, 0, 0.6), M.plainWhite, lamps.map(([x, z], i) => [x, 5.7 + lift(x, z), z, 1, 1, 1, i]));
+  const lamps = [[596, 655], [595, 769.5], [420, 796], [360, 808], [300, 818], [240, 826], [560, 860], [598, 880], [240, 640]].map(p => at(...p)), many0 = lamps.length - 1, inner = i => i >= many0 ? COURT : 0; lamps.push(...[[1.4, -38.4], [-9.6, -30.4], [-25.2, -30.4], [-30.2, -34.8], [-34.9, -30.2], [-30.3, -10.8], [-48.5, -30.2], [-30, 27.6], [-47.1, 33.2], [-44.6, 1.2], [-55.6, 1.2], [-65.9, -10], [-65.8, 24], [-76.6, 1.2], [22.7, 31.6], [10.9, 31.6], [-24.6, 31.2], [9.4, -32.4], [26, -32.4], [33.2, -18.3]].map(q => onCourt(...q)));
+  many(scene, new CylinderGeometry(0.06, 0.09, 6.4, 8), M.greyRoof, lamps.map(([x, z], i) => [x, 3.2 + lift(x, z) + inner(i), z])); many(scene, new BoxGeometry(1.5, 0.06, 0.95).rotateX(0.3), M.slot, lamps.map(([x, z], i) => [x, 6.5 + lift(x, z) + inner(i), z, 1, 1, 1, i])); many(scene, new BoxGeometry(0.2, 0.09, 0.8).translate(0, 0, 0.6), M.plainWhite, lamps.map(([x, z], i) => [x, 5.7 + lift(x, z) + inner(i), z, 1, 1, 1, i]));
   grass(scene, [[[500, 962], [512, 950], [525, 962], [538, 985], [522, 1005], [512, 1025], [488, 1058], [470, 1052], [440, 1030], [466, 1032], [488, 1030], [508, 1000], [498, 980]], [[465, 975], [488, 968], [496, 990], [486, 1014], [462, 1012], [452, 994]], [[200, 925], [240, 925], [282, 945], [330, 960], [342, 985], [325, 978], [280, 952], [240, 950], [205, 955]]]);
   trees(scene, [[...at(572, 948, 5), 6, 5], [...at(592, 958, 5), 6.4, 5.6], [...at(584, 975, 5), 4.8, 4.6]]);
   acrossTheField(scene); beere(scene); cars(scene); beyond(scene); town(scene); stables(scene); chalet(scene); yard(scene); tennis(scene);
@@ -1403,8 +1592,9 @@ function town(to) {
   const walls = [], roofs = [], tone = [], c = new Color(), own = px([[-120, 690], [0, 608], [150, 640], [150, 806], [-17, 816], [-140, 722]]);
   for (let i = 0; i < ROOFS.length; i += 6) {
     const [x, z, w, d, a, k] = ROOFS.slice(i, i + 6), W = w / 10, D = d / 10, pink = COLORS[k] === '#e79078', big = pink || (W * D > 110 && COLORS[k] > '#a'), h = x === LOW ? 3.2 : big ? 5.6 + rnd() : 2.8 + rnd() * 0.9, ry = a * Math.PI / 180;
-    const tall = D * (0.13 + rnd() * 0.05); if (inside([x / 10, z / 10], own)) continue; // the mosque's own buildings are drawn by hand
-    walls.push([x / 10, h / 2 - 0.2, z / 10, W - 0.7, h + 0.4, D - 0.7, ry]); roofs.push([x / 10, h, z / 10, W + 1, tall, D + 1, ry]); tone.push(COLORS[k]);
+    const tall = D * (0.13 + rnd() * 0.05); if (inside([x / 10, z / 10], own) || x === -209 && z === -616) continue; // the mosque's own buildings are drawn by hand; the other is red paving before Gate 6, not a roof
+    const sunk = x === 568 && z === -359 || x === -1455 && z === 252 ? 30 : 0; // open paving before the north gate and the mosque's own yard, not roofs: put out of sight, so the rest of the town keeps its colours
+    walls.push([x / 10, h / 2 - 0.2 - sunk, z / 10, W - 0.7, h + 0.4, D - 0.7, ry]); roofs.push([x / 10, h - sunk, z / 10, W + 1, tall, D + 1, ry]); tone.push(COLORS[k]);
   }
   // A low hipped roof, one metre square before scaling
   const hip = new BufferGeometry(), v = [[-0.5, 0, -0.5], [0.5, 0, -0.5], [0.5, 0, 0.5], [-0.5, 0, 0.5], [-0.4, 1, 0], [0.4, 1, 0]]; hip.setAttribute('position', new Float32BufferAttribute([[3, 2, 5], [3, 5, 4], [1, 0, 4], [1, 4, 5], [2, 1, 5], [0, 3, 4]].flat().flatMap(i => v[i]), 3)); hip.computeVertexNormals();
@@ -1460,12 +1650,13 @@ export function build(onArt = () => {}, shadow = 4096) {
   scene.fog = new Fog('#cfd8dd', 190, 640); scene.add(dome, soft, sun, sun.target);
   Object.assign(sun.shadow.camera, { left: -135, right: 135, top: 105, bottom: -105, near: 10, far: 400 }); sun.target.position.set(20, 0, 45);
   sun.shadow.mapSize.set(shadow, shadow); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.06;
-    setting(scene);
-  const m = mosque(art); m.rotation.y = 0.337; scene.add(m); seed = 871137739; // so a change to the mosque never reshuffles the town window.__seed = seed;
+    setting(scene, art);
+  const m = mosque(art); m.rotation.y = 0.337; m.position.set(0.8, COURT, 2.3); scene.add(m); // the feet of its four minarets, on the ground, give this place
+  seed = 871137739; // so a change to the mosque never reshuffles the town
   const up = new Group(); up.position.y = RISE; scene.add(up); slope(scene);
   northBlock(up);
-  const left = wing(up, at(629.2, 673, 7.4), at(611.2, 773, 7.4), 6.8, { n: 17, low: row(8, i => [3.1 + i * 3.27, 3.27]), hall: 'SHEHU ABDULSALAM HALL' });
-  const right = wing(up, at(618.4, 814.3, 7.4), at(646.4, 885.3, 7.4), 6, { n: 13, low: [[0.1, 1.75], ...row(6, i => [1.85 + i * 3.42, 3.42])], grille: true, open: 5, sign: label('SHEHU SHITTA CHAMBERS', '800 100px "Instrument Sans",sans-serif', '#a5835f', 1400, 120) });
+  const left = wing(up, at(629.2, 673, 7.4), at(611.2, 773, 7.4), 6.8, { n: 17, low: row(8, i => [3.1 + i * 3.27, 3.27]), hall: 'SHEHU ABDULSALAM HALL', steps: [2.6, 1, 1.9] });
+  const right = wing(up, at(618.4, 814.3, 7.4), at(646.4, 885.3, 7.4), 6, { n: 13, low: [[0.1, 1.75], ...row(6, i => [1.85 + i * 3.42, 3.42])], grille: true, open: 5, steps: [21.2, -1, 2.9], sign: label('SHEHU SHITTA CHAMBERS', '800 100px "Instrument Sans",sans-serif', '#a5835f', 1400, 120) });
   pitched(left.g, M.blueRoof, left.L - 0.5, 6.1, left.L / 2, 6.77, -3.4); pitched(right.g, M.blueRoof, right.L - 0.5, 5.3, right.L / 2, 6.77, -3);
   { const e = new Group(); e.position.set(right.L, 0, 0); e.rotation.y = Math.PI / 2; right.g.add(e); battlements(e, 6, 7.2, -0.2); const hole = o => { const s = new Shape(); s.moveTo(2.9 - o, 3.3 - o); s.lineTo(5.3 + o, 3.3 - o); s.lineTo(5.3 + o, 5); s.quadraticCurveTo(5.25 + o, 5.45 + o * 0.6, 4.1, 5.85 + o); s.quadraticCurveTo(2.95 - o, 5.45 + o * 0.6, 2.9 - o, 5); s.closePath(); return s; }; add(e, extrude(hole(0.1), 0.05), M.green, 0, 0, 0.01); add(e, new ShapeGeometry(hole(0)), M.blue, 0, 0, 0.07); box(e, M.slot, 0.8, 0.5, 0.03, 4.2, 4.85, 0.07); box(e, M.green, 0.16, 2.4, 0.2, 2.6, 2.9, 0.05); box(e, M.green, 2.9, 0.4, 0.1, 4.1, 2.9, 0.02); }
   { const ochre = mat('#ffffff', { map: grain('#dcb75c', '110,80,40', 60, 0.12) }), H = 6.9; for (const [A, B] of [[[666, 887], [709, 890]], [[660, 862], [666, 887]]]) { const [g, L] = facing(up, at(...A, H), at(...B, H)); box(g, ochre, L, H, 0.35, L / 2, 0, -0.18); scallops(g, L, H, -0.3, 1.05, ochre, 0.3, 0.12); if (L > 9) for (const x of [0.2, L / 2, L - 0.2]) box(g, ochre, 0.4, H + 0.55, 0.5, x, 0, -0.1); } }

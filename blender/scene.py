@@ -1,6 +1,7 @@
 """Renders the palace model in Blender, with no window.
-blender --background --python-exit-code 1 --python blender/scene.py -- MODEL.glb OUT_FOLDER [--clay] [--size 1600x900] [--samples 96] [--blend FILE] view [view ...]
-A view is name=x,y,z,X,Y,Z[,lens]: the camera, then the point it looks at, in the web model's metres (y is up)."""
+blender --background --python-exit-code 1 --python blender/scene.py -- MODEL.glb OUT_FOLDER [--clay] [--light] [--size 1600x900] [--samples 96] [--blend FILE] view [view ...]
+A view is name=x,y,z,X,Y,Z[,lens]: the camera, then the point it looks at, in the web model's metres (y is up).
+--light drops the fine relief and most of the leaves, so a file saved with --blend can be explored by hand (see explore.py)."""
 import bpy, sys, math
 from mathutils import Vector
 
@@ -10,6 +11,8 @@ def opt(name, default=None):
     i = args.index(name); v = args[i + 1]; del args[i:i + 2]; return v
 clay = '--clay' in args
 if clay: args.remove('--clay')
+light = '--light' in args
+if light: args.remove('--light')
 W, H = map(int, opt('--size', '1600x900').split('x')); samples = int(opt('--samples', '96')); blend = opt('--blend')
 model, out, *views = args
 up = lambda x, y, z: Vector((x, -z, y))  # the web model is y-up, Blender is z-up
@@ -48,6 +51,7 @@ def wear(m):
         mp = node('ShaderNodeMapping'); mp.inputs['Scale'].default_value = squash; L.new(pos, mp.inputs[0])
         n = node('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = scale; n.inputs['Detail'].default_value = detail; L.new(mp.outputs[0], n.inputs['Vector']); return n.outputs['Fac']
     def relief(height, strength, distance, r=0.0):
+        if light: return
         p = node('ShaderNodeBump'); p.inputs['Strength'].default_value = strength; p.inputs['Distance'].default_value = distance; L.new(height, p.inputs['Height'])
         if r: v = node('ShaderNodeBevel', samples=4); v.inputs['Radius'].default_value = r; L.new(v.outputs[0], p.inputs['Normal'])
         L.new(p.outputs[0], b.inputs['Normal'])
@@ -66,6 +70,9 @@ def wear(m):
         else: mul.inputs[0].default_value = base.default_value[:3]
         L.new(mul.outputs[0], base)
         grey = node('ShaderNodeRGBToBW'); L.new(near, grey.inputs[0]); relief(grey.outputs[0], 1.0, height * 4, 0.018 if kind in PLASTER | PAINT else 0.0)
+    if light:
+        if kind == 'glass': b.inputs['Base Color'].default_value = (0.02, 0.028, 0.033, 1); b.inputs['Roughness'].default_value = 0.06
+        return
     plain = relief if 'skin' not in m else (lambda *a: None)
     if kind in PLASTER | PAINT:
         ao = node('ShaderNodeAmbientOcclusion', samples=6, only_local=True); ao.inputs['Distance'].default_value = 0.55
@@ -91,6 +98,7 @@ def wear(m):
 
 # Leaves: the web model's smooth puffs and box hedges get small leaf cards over them. Trees share meshes, so this is cheap.
 def leaves(me, n, size, rng, core=0.93):
+    if light: n //= 14; size *= 2.6
     tris = [(Vector(me.vertices[p.vertices[0]].co), Vector(me.vertices[p.vertices[i]].co), Vector(me.vertices[p.vertices[i + 1]].co), p.normal.copy()) for p in me.polygons for i in range(1, len(p.vertices) - 1)]
     area = [((b - a).cross(c - a)).length for a, b, c, _ in tris]; vs, fs = [], []
     for a, b, c, nrm in rng.choices(tris, area, k=n):

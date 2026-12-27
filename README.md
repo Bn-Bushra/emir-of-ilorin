@@ -23,6 +23,12 @@ npx esbuild blender/export.mjs --bundle --format=esm --outfile=dist/export.js &&
 blender --background --python-exit-code 1 --python blender/scene.py -- palace.glb out --size 1920x1080 --samples 128 front=22.1,3.6,80.9,45.8,5,66.1
 ```
 
+To explore the model by hand, save a lighter Blender file and open it (about seven minutes to build; git ignores it). `views.json` is a list of `[name, [x, y, z, X, Y, Z]]`, taken from the stops in `src/tour.mjs`:
+
+```bash
+blender --background --python-exit-code 1 --python blender/scene.py -- palace.glb out --light --blend "$PWD/blender/palace.blend" && blender --background blender/palace.blend --python-exit-code 1 --python blender/explore.py -- views.json
+```
+
 Add `--clay` to judge the shapes alone. The pictures on the tour page are in `public/media/renders/`.
 
 ## Changing the 3D model
